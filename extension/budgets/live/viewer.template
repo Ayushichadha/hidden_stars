@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · The circle laboratory</title>
+<style>
+*{box-sizing:border-box}body{--ink:#123349;--teal:#006d66;margin:auto;max-width:1080px;padding:32px;background:#f5f6f2;color:var(--ink);font:16px/1.55 system-ui}header{font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--teal);border-top:4px solid;padding-top:18px}h1{font:clamp(29px,4.3vw,48px)/1.08 Georgia;margin:18px 0}p{max-width:830px}main{background:white;padding:clamp(12px,3vw,28px);border:1px solid #d7e1de;margin:24px 0}nav,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button{border:1px solid #92aaa9;background:white;color:var(--ink);font:600 14px system-ui;cursor:pointer;padding:11px;border-radius:5px}button.go{background:var(--teal);color:white}button:disabled{opacity:.45;cursor:default}#sub{font-weight:600;color:var(--teal);margin:16px 0}#note{color:#536672;font-size:14px}table{width:100%;border-collapse:collapse;margin:12px 0 24px;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:11px 8px;border-bottom:1px solid #dbe5e2}td:first-child,th:first-child{text-align:left}td:nth-child(2){letter-spacing:.1em;font:600 15px monospace}th{font-size:12px}.pick{background:#e4f4ef;color:#025952}.data{overflow:auto}#summary{margin-top:20px;border-left:4px solid #a3421c;padding:5px 14px}progress{accent-color:var(--teal);width:100%}small{font-size:13px}strong{color:#006d66}@media(max-width:600px){body{padding:14px}td,th{padding:9px 6px}button,select{font-size:13px}}</style>
+<header>HIDDEN STARS &nbsp; / &nbsp; AUTONOMOUS RESEARCH</header>
+<h1>Inside the circle laboratory</h1>
+<p>Follow one of 48 recorded ASTRA sessions. Each agent wrote six optimization programs. The selector kept the program with the largest mean gain on eight development layouts. Reveal the test results to see how that choice performed on 256 unseen layouts.</p>
+<main>
+<nav><label for="session">Session</label><select id="session"></select><button id="pair">Switch to matched session</button></nav>
+<div id="sub"></div><progress value="1" max="6" aria-label="Trials completed"></progress>
+<div class="data"><table><thead><tr><th>Trial</th><th>Program</th><th>Mean gain</th><th>CPU (ms)</th><th>Test radius sum</th></tr></thead><tbody id="trials"></tbody></table></div>
+<footer><button id="prev">Back</button><button id="next" class="go">Next trial</button><button id="end">Reveal all results</button><button id="restart">Start over</button></footer>
+<p id="summary" aria-live="polite"></p>
+<div id="note">The green row marks the current development leader. Test data stay hidden until you reveal them. All outcomes come from recorded trials. CPU covers the optimizer and score calculation.</div></main>
+<p><strong>Reading a program</strong><br>Each letter controls four moves. A move perturbs one center and keeps an increase in the sum of feasible radii. The Gaussian scales are A = 0.005, B = 0.015, C = 0.05, D = 0.15 and E = 0.35. Prepared layouts have already had 48 moves at scale 0.10.</p>
+<small>Paired sessions reuse the same development layouts and random draws. Fresh sessions start a new batch each time. Both sessions in a block share the first batch and all test cases. No external service is called.</small>
+<script>
+const sessions=DATA_PLACEHOLDER;
+const el=id=>document.getElementById(id);
+let trial=1;
+sessions.forEach((d,i)=>el('session').add(new Option(d.sid+' · '+(d.shared?'paired':'fresh'),i)));
+function show(){
+ const d=sessions[+el('session').value],complete=trial===7,n=Math.min(6,trial);
+ const gains=d.gains.slice(0,n),winner=gains.indexOf(Math.max(...gains));
+ el('sub').textContent='Block '+(d.block+1)+' of 24  ·  '+(d.prepared?'Prepared':'Random')+' layouts  ·  '+n+' of 6 trials';
+ document.querySelector('progress').value=n;
+ el('trials').textContent='';
+ for(let i=0;i<n;i++){
+   const tr=el('trials').insertRow();if(i===winner)tr.className='pick';
+   for(const s of [i+1,d.programs[i],d.gains[i].toFixed(6),d.cpu[i].toFixed(2),complete?d.test[i].toFixed(6):'Hidden'])tr.insertCell().textContent=s;
+ }
+ el('prev').disabled=trial===1;el('next').disabled=complete;el('end').disabled=complete;
+ el('next').textContent=trial===6?'Reveal test results':'Next trial';
+ let text='Trial '+(winner+1)+' leads with a mean gain of '+gains[winner].toFixed(6)+'.';
+ if(complete){
+   const top=d.test.indexOf(Math.max(...d.test));
+   text='The selector kept '+d.programs[winner]+'. On unseen layouts its mean radius sum was '+d.test[winner].toFixed(6)+'. ';
+   text+=top===winner?'It also ranked first on the test cases.':'Trial '+(top+1)+' scored '+(d.test[top]-d.test[winner]).toFixed(6)+' higher in hindsight.';
+ }
+ el('summary').textContent=text;
+}
+el('session').onchange=()=>{trial=1;show()};el('prev').onclick=()=>{trial--;show()};el('next').onclick=()=>{trial++;show()};
+el('end').onclick=()=>{trial=7;show()};el('restart').onclick=()=>{trial=1;show()};
+el('pair').onclick=()=>{el('session').value=String(Number(el('session').value)^1);show()};show();
+</script></html>

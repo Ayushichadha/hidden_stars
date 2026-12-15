@@ -1,0 +1,27 @@
+\subsection{Budget and replication ledger}
+We use a campaign to denote a matched set of runs with the same task, preparation and evaluation cases. A trial is one program proposal or one allocation decision. A program evaluated on eight cases consumes eight program--case evaluations. These units have different costs in each domain. In particular, the twelve mathematical searches in a campaign share potential outcomes and cannot supply twelve independent estimates of a treatment effect.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Study & Matched blocks & Searches per block & Evaluations per search & New test cases per block\\
+\midrule
+Mathematical programs & 384 & 12 & 32 & 16\\
+BabyAI & 96 & 4 & 72 & 320 per level\\
+ASTRA & 24 & 2 & 48 & 256\\
+Automatic editing & 192 & 9 & 48 & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The BabyAI test set is shared across 24 blocks within a level. The ASTRA counts exclude the two automated controls, reranking, and the retrospective maximum. For automatic editing, three proposal rules cross with three protocols. The two final readouts of the confirmation protocol reuse the same observations.
+
+\paragraph{What a controller may observe.}
+The mathematical race receives only the improvement on its requested path. In particular, a cache hit does not expose another policy's reward. Navigation decisions use mission success, with the planner restricted to the observed map. Live experimenters receive a cumulative list of mean gains, one per submitted program, displayed to nine decimal places. Selection uses full precision. The automatic editor has access to its own trial history. None of the controllers sees the training records of another campaign or the held-out rankings.
+
+\paragraph{Independent checks.}
+For navigation, the archive records the reset seed and action sequence of every episode, allowing the simulator to reproduce the outcome and duration. For live circle packing, the independent checker computes all boundary distances and all 66 pair distances by scalar arithmetic, reconstructs each radius and compares the sum to the vectorized score within $10^{-12}$. Reconstructing all six candidates is necessary for the list maximum. Checking only the winner would miss errors in the decomposition.
+
+\paragraph{Contact with the earlier study.}
+The earlier study of score acquisition asks when to change a worker's strategy within a run. Here the intervention changes the evidence available between runs. We reuse the mathematical objective definitions and the navigation worker. The program search campaigns, test streams and 48 live contexts reported here are new. The navigation clock and mathematical archive baselines explicitly use historical outcomes. We never pool these sessions with earlier experiments.

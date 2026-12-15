@@ -112,3 +112,7 @@ The optional figure uses Matplotlib 3.10.8. The supplied collection was run on L
 - [Test data](test.npz) contains an array named values with shape 384 × 16 × 17. Each row begins with the handoff score followed by outcomes for programs 0 through 15.
 - [Summary](summary.csv) includes standardized test gain, the campaign's largest single gain (discovery), selected program's development mean, optimism (the latter minus selected test gain), and mean resource counts. Counts exclude preparation unless explicitly stated. Missing development columns denote controls outside the trial budget.
 - [Paired contrasts](contrasts.csv) subtract b from a. The two protocol comparisons are marked primary. The [factorial contrasts](factorial.csv) and [variance ratios](variance.csv) are secondary. Protocol and archive digests are local consistency checks without an independent timestamp.
+
+## How exceptional was the four-program menu?
+
+After observing the strong result for four programs, we checked all 1,820 menus of that size on the saved evaluation trees. Split each campaign's 16 starts into halves. Select the best average gain in one half and score it on the other, reverse the roles and average the two. This gives each menu 32 comparison trials per fold. The specified menu scored 0.46393, against 0.42268 on average across menus. Only 17 did better. This is a descriptive sensitivity check on already inspected data. Run `python menus.py` to reproduce [the calculation](menus.json).

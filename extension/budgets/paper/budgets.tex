@@ -1,0 +1,307 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.94in,bottom=.93in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{titlesec,caption}
+\usepackage[round,authoryear]{natbib}
+\definecolor{ink}{HTML}{123349}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Ayushi Chadha}]{hyperref}
+\setlength{\columnsep}{.26in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period}
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\thesection}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{sea}}{\thesubsection}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{sea}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\small\sffamily\thepage}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\obs}{\widehat P}
+\newcommand{\fixed}{\widehat C}
+\newcommand{\oracle}{\widehat O}
+\newcommand{\frontmatter}[2]{\twocolumn[{\centering
+{\color{sea}\rule{\linewidth}{1.4pt}}\par\vspace{10pt}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}
+\vspace{5pt}{\sffamily\large\color{sea}#2\par}
+\vspace{10pt}{\large Ayushi Chadha\par}\vspace{7pt}
+{\color{ink}\rule{\linewidth}{.6pt}}\par\vspace{13pt}}]\thispagestyle{plain}}
+\newcommand{\shorttitle}{Autonomous Research Under Computational Budgets}
+\hypersetup{pdftitle={Autonomous Research Under Computational Budgets}}
+\begin{document}
+\frontmatter{Autonomous Research Under Computational Budgets}{When should competing programs face the same test cases?}
+\begin{abstract}
+A research agent can spend its next experiment testing a new idea on a familiar case or trying it on a fresh one. Which design yields a better program? We vary how cases are assigned while keeping the number of evaluations fixed. Across eight mathematical search tasks, a sequential race on common cases selects programs that gain 0.02883 more on unseen starts in task-normalized units (95\% bootstrap range 0.02093 to 0.03686). Fresh cases produce the larger single improvement during search. A fixed comparison of four carefully chosen programs outperforms the race. In BabyAI, pairing cuts the variance of pairwise comparisons by 68.1\%, with little change in the performance of the selected policy. We also run 48 live language-agent sessions that write and revise circle-packing programs. Their estimated advantage from common cases is small and uncertain. We distinguish the best trial observed, the quality of the ideas proposed, and the quality of the program ultimately recommended.
+\end{abstract}
+
+\section{Introduction}
+Consider two changes to an optimizer. The first improves a poor starting solution by a large amount. The second makes a smaller improvement to a solution that has already been refined. An agent has enough budget for two more evaluations. It can test both changes on a common start or give each a different one. Which choice is useful depends on what the agent will keep when its budget runs out.
+
+If the objective is to find a single large improvement, trying many different starting points can expose opportunities that a small set of common cases misses. If the objective is to deliver an optimizer for future use, variation between starts can obscure which method works better. Even when the agent subtracts the initial score, some starts offer every method more room for improvement.
+
+We study the second objective and record the first separately. A research campaign proposes programs, executes experiments, remembers results, and recommends a program for unseen cases. We use short executable programs so we can inspect every decision and run alternative experiments under controlled conditions. The mathematical and navigation studies vary both how often an idea is tested and which cases it sees. A third study allows language agents to invent their own schedules. A fourth uses a simple automated editor to test the value of retaining the strongest idea and of reserving budget for confirmation.
+
+Our principal result is a reversal. On the mathematical tasks, the experimental design that produces the larger single gain selects a weaker program. Our second result is a limit on how far that lesson travels. On navigation tasks, pairing makes individual comparisons considerably more precise but leaves the average quality of the recommendation nearly unchanged. A third finding concerns the candidate set. When a small fixed menu outperforms adaptive allocation, it matters which four candidates it contains. We check all 1,820 possibilities in a separate sensitivity analysis.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{loop.pdf}
+\caption{The experimenter controls proposals and sampling within a budget. Each run adds a record to memory. The experimenter must freeze its recommendation before seeing the evaluation cases. The biggest gain in the log and the mean performance of the exported program answer different questions.}
+\label{fig:loop}
+\end{figure*}
+
+\section{The research decision}
+\subsection{What the agent controls}
+Let $x$ denote a candidate program and $\omega$ a case, including the initial state and a tape of random draws. For mathematical search the reward $G(x,\omega)$ is the improvement from the initial objective to the terminal one, with signs chosen so larger is better. For navigation it is binary mission success. Write $\mu(x)=\E_\omega G(x,\omega)$.
+
+At trial $t$ the controller has access to the previous programs and observations, a memory of the outcomes and a remaining budget. It may select a previously tested program, modify one, or propose a new program. The experimental interface assigns cases and reports outcomes. The experimenter receives no test results until it has committed to a recommendation $\hat x$ (Figure~\ref{fig:loop}). We count one program evaluated on one case as one unit. A development batch of eight therefore costs eight units.
+
+For a fixed menu, \emph{paired} evaluation assigns the $k$th trial of each program the same case $\omega_k$. Under \emph{independent} evaluation every program has its own stream $\omega_{x,k}$. For proposed lists without repetition we analogously share an entire batch or replace it on each proposal. The experimenter sees fewer distinct cases when it shares them. That difference is part of the intervention.
+
+\subsection{What to measure}
+The development record gives a maximum observed gain $M=\max_t G(x_t,\omega_t)$ for individual trials. It also gives the apparent performance of the winner, its development average $\bar G_{\rm dev}(\hat x)$. An independent evaluation set $T$ estimates deployment performance
+\[
+ V_T(\hat x)=|T|^{-1}\sum_{\omega\in T}G(\hat x,\omega).
+\]
+The difference $\bar G_{\rm dev}(\hat x)-V_T(\hat x)$ measures apparent optimism in that campaign. Its average includes the effects of selection and any adaptive sampling. When reporting circle packing we use the final sum of radii for $V_T$ throughout a block. All programs share the same test starts, so their differences are unchanged by subtracting initial scores.
+
+For an agent-generated list $L$, define the retrospective value $H_T(L)=\max_{x\in L} V_T(x)$ and the selection loss $R_T=H_T(L)-V_T(\hat x)$. For two treatments the following accounting identity is exact:
+\[
+ \Delta V_T = \Delta H_T-\Delta R_T .
+\]
+It locates a difference in the submitted list or in how the winner was chosen. The maximum uses the test data and can overstate the value of the best proposal in the population. A second evaluation of the frozen list under a different case assignment helps us study selection without changing the proposals.
+
+\section{When precision helps}
+For two fixed programs evaluated on $m$ cases each, let $X$ and $Y$ denote their rewards on the same random case. Write their variances as $\sigma_X^2$ and $\sigma_Y^2$. With independent cases across repetitions, the variance of the paired difference of means is
+\[
+ \frac{\sigma_X^2+\sigma_Y^2-2\operatorname{Cov}(X,Y)}{m}.
+\]
+Independent streams remove the covariance term. Positive covariance reduces uncertainty about the difference \citep{crn}. In optimization the relevant variables here are gains. Two raw terminal scores may be strongly correlated because both inherit the same starting score.
+
+\begin{proposition}
+With two programs and one binary observation per program, choosing the observed winner with a uniform tie break gives the same expected deployment quality for every coupling of the two outcomes with fixed marginals.
+\end{proposition}
+\begin{proof}
+Let $p$ and $q$ be the two success probabilities and $r$ the probability of joint success. The first program wins outright with probability $p-r$. The probability of a tie is $1-p-q+2r$. Consequently the probability of selecting the first program is $(1+p-q)/2$. Neither this probability nor the expected quality $q+(p-q)(1+p-q)/2$ depends on $r$.
+\end{proof}
+
+For example, take $p=0.6$ and $q=0.4$. Under independence the variance of the observed difference is 0.48. If every success of the second implies a success of the first, it falls to 0.16. Both experiments select the better program 60\% of the time. This example explains why a precision diagnostic alone cannot establish a decision benefit. It does not predict the size of the effect for eight programs and many observations.
+
+The distinction can also reverse the preferred design. Suppose two hypothetical programs have gains $X=1+Z$ and $Y=Z$ where $Z$ is equally likely to be zero or two. With one common draw the better program always wins and the expected maximum is two. With independent draws the weaker program wins one quarter of the time, and the expected maximum rises to 2.25. The value of the deployed program falls from two to 1.75. Our experiments ask whether comparable effects occur in sequential searches.
+
+\section{Eight mathematical search tasks}
+\subsection{Workers and budgets}
+We use restricted instances of eight objectives from the AlphaEvolve repository \citep{alpha}. Each worker proposes random changes and retains strict improvements. A program has four stages of six proposals each. At each stage it chooses a wide perturbation (W) or a fine one (F). There are 16 programs. Before a campaign, we set the amount of preparation to 0, 30, 120 or 480 greedy wide moves. The controller sees the gain from the handoff state and does not receive the preparation count. All cases within a campaign share this preparation level.
+
+For each task and preparation level we generate twelve independent campaigns. In each of the 384 campaigns we execute six allocation rules under each seed design. Each run has a budget of 32 program evaluations. The experimenter chooses a program, executes the requested path and receives the gain. We freeze the recommendations before evaluating all sixteen programs on sixteen new cases per campaign. This gives 6,144 distinct test cases. We reuse the test cases across methods to measure paired differences. The study evaluates restricted search behavior and makes no claim about mathematical records.
+
+\paragraph{Allocation.}
+The race starts with eight programs. It evaluates each twice, keeps the four highest means, evaluates each survivor twice more, then gives four more trials to each of the two finalists. The best cumulative mean among the finalists wins. This is a form of successive halving \citep{halving}. The matched uniform control gives the same eight programs four trials each. Two additional allocations give all sixteen programs two trials each or four programs eight trials each. Greedy and an upper-confidence heuristic each start with one visit to each of the eight programs. They then allocate one experiment at a time. Appendix~\ref{app:protocol} specifies the menus and scores.
+
+\paragraph{Units and uncertainty.}
+We divide each gain by the task's average gain across all programs on a separate archive of 128 unprepared starts. We average the resulting units equally over tasks and preparation levels. A gain of one equals the task-specific archive mean. The two planned contrasts compare the paired race to its independent counterpart and to uniform allocation on the same paired menu. We use 10,000 paired bootstrap samples of campaigns within each task and preparation level. Intervals are nominal 95\% percentile ranges conditional on these workers and scales.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{../allocation/allocation.pdf}
+\caption{Mathematical search. A, mean held-out improvement in units of the task-specific archive scale. B, the development mean of the selected program minus its held-out mean. A fixed allocation of $n$ trials to each of $m$ programs is labeled $m\times n$. C, variance of paired differences divided by the variance with independent cases, averaged over 28 program pairs before division. The dashed line denotes equal variance.}
+\label{fig:allocation}
+\end{figure*}
+
+\subsection{The largest trial and the best recommendation}
+Independent cases produced a mean best single improvement of 1.28462, compared with 1.02419 under pairing. The difference for paired minus independent was $-0.26042$ $[-0.42379,-0.13900]$. The independent race saw 32 distinct starts and the paired race saw eight. A particularly large improvement can reflect an unusually poor starting solution.
+
+The ordering reversed when we evaluated the selected programs. The paired race scored 0.45897 against 0.43015, a difference of $+0.02883$ $[0.02093,0.03686]$. It won 192 campaigns, tied 115 and lost 77. The mean difference favored pairing on all eight tasks. Its apparent optimism fell from 0.12390 to 0.02509. Across all six allocation rules the paired design had a higher mean held-out score in this sample (Figure~\ref{fig:allocation}).
+
+The paired race also beat uniform allocation on the same eight programs by 0.01082 $[0.00504,0.01719]$. In 302 of the 384 campaigns their held-out scores tied. A separate factorial comparison on this menu averages over both allocation rules. The pairing effect was $+0.02593$ $[0.01831,0.03341]$, positive in every task mean. It fell from 0.07250 on unprepared starts to 0.00626 after 480 moves. The interaction between pairing and racing was 0.00579 $[-0.00394,0.01550]$. Averaging pairwise variances on the held-out cases gave a paired-to-independent ratio of 0.2745.
+
+\begin{table}[t]
+\caption{Mean normalized gain of the exported program. All searches spend 32 trials. Older controls reuse prior experiments.}
+\label{tab:math}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Allocation & Paired & Independent\\
+\midrule
+Race & .45897 & .43015\\
+Uniform $8\times4$ & .44816 & .42512\\
+Uniform $16\times2$ & .43420 & .40996\\
+Uniform $4\times8$ & .46757 & .44430\\
+Greedy & .44286 & .42435\\
+Upper confidence & .44897 & .42981\\
+\midrule
+Archive recommendation & \multicolumn{2}{c}{.45327}\\
+Archive with initial score & \multicolumn{2}{c}{.44475}\\
+Retrospective maximum & \multicolumn{2}{c}{.48419}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How much depends on the menu?}
+Among the six budgeted searches, the highest mean in Table~\ref{tab:math} came from testing four programs eight times each. This fixed design beat the paired race by 0.00860 $[0.00446,0.01303]$. The contrast changes coverage as well as replication. To assess sensitivity, we performed a post hoc check using the stored test trees. Within each campaign we split the sixteen cases in half. For every four-program subset, the first half selects a winner and the other scores it. We exchange halves and average the two scores.
+
+The specified menu scored 0.46393 in this exercise. Only 17 of 1,820 menus scored higher. The mean across menus was 0.42268 and the central 90\% spanned 0.37734 to 0.45928. Menus containing both constant programs averaged 0.46205, compared with 0.41182 for menus containing neither. This analysis reuses outcomes. It suggests that the strength of the four-program baseline depends on its coverage of qualitatively different search strategies. It provides little support for shrinking an arbitrary menu.
+
+\section{Navigation under a deadline}
+BabyAI provides a different test of selection \citep{baby}. The worker follows a natural-language goal to a matching object using an egocentric view and a remembered map. We allow 40 primitive actions per mission. If it knows a route to the target, the worker takes it. Otherwise, eight programs determine how to prioritize unvisited doors and unexplored frontiers. Four use fixed times. The rest depend on stalled exploration, path distances, alternating windows or revisits.
+
+We use GoToObjMazeS4, GoToObjMazeS6, GoToOpen and GoTo. Each level has 24 independent search blocks. A block crosses shared versus separate missions with uniform allocation versus a race. Uniform selection gives each program nine missions. The race starts with three missions per program, keeps four for six more each and two for twelve more each. Cumulative success ranks programs, with a random priority order shared across conditions for ties. Each search costs 72 episodes. Shared uniform selection sees nine unique resets and the shared race sees 21. Each separate condition sees 72.
+
+After sealing all 384 choices, we run every program on the same 320 new missions per level. We average success equally across levels. To reflect both sources of uncertainty, each of 20,000 bootstrap replicates draws search blocks and test missions independently within level, preserving all methods within each sampled unit.
+
+\begin{table}[t]
+\caption{BabyAI success rates in percent. Development averages use the episodes of the selected program. Each test rate averages over 96 recommendations on 1,280 distinct held-out missions.}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Allocation & Resets & Development & Test\\
+\midrule
+Uniform & Shared & 72.11 & 65.60\\
+Uniform & Separate & 82.52 & 65.32\\
+Race & Shared & 67.56 & 65.61\\
+Race & Separate & 74.85 & 65.95\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pairing reduced the mean variance of a single pairwise success difference from 0.4474 to 0.1426 across the 28 pairs per level. Development optimism for uniform allocation fell from 17.20 to 6.51 percentage points. Yet the primary shared-minus-separate test difference, averaging the two allocation rules, was $-0.033$ points $[-0.850,0.752]$. The race gained 0.322 points over uniform allocation $[-0.236,0.907]$. The sign of the pairing effect differed across these allocation rules (Figure~\ref{fig:outcomes}).
+
+Choosing a program uniformly without testing gives 64.73\%. A previously fitted clock per level scores 68.98\%. Those clocks used 2,400 training missions per level, a substantially larger historical budget. They show what this experimenter might already have available before paying for another search. They also reveal a limitation of allocating 72 episodes across eight closely related programs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{outcomes.pdf}
+\caption{A, apparent performance of the selected navigation program (open circles) and success on new missions (filled circles). B, differences between paired and fresh ASTRA sessions on the same held-out layouts. Each small point is one matched block. Diamonds mark stratum means. Vertical offsets separate overlapping points.}
+\label{fig:outcomes}
+\end{figure*}
+
+\section{Language agents as experimenters}
+\subsection{A laboratory for proposing programs}
+The fixed-menu studies tell the controller which programs exist. We next let the experimenter write its own. We use twelve circles inside a unit square. For a center $x_i$, we assign a conservative radius
+\[
+ r_i=(1-10^{-12})\min\bigl\{d(x_i,\partial[0,1]^2),
+                  \tfrac12\min_{j\ne i}\|x_i-x_j\|_2\bigr\}.
+\]
+Every proposed layout is therefore feasible. The objective is $\sum_i r_i$. Conservative radii can leave usable space between circles. The task tests the optimizer under this fixed construction rule.
+
+A six-letter string specifies the standard deviations used in six stages. The alphabet A through E corresponds to $0.005,0.015,0.05,0.15,0.35$. Each stage proposes four moves. A move perturbs one randomly selected center by independent Gaussian offsets in each coordinate, clips it to $[.001,.999]^2$, and retains a strict increase in total radius. There are $5^6=15{,}625$ possible programs.
+
+We launched 48 fresh Codex contexts in the role of experimenter, which we call ASTRA. Each context had six trials, one submitted program per trial and eight starts per program. After each submission the interface returned all earlier programs and their mean gains. The agent could adapt the next program. The selector retained the highest mean development gain, breaking ties by submission order.
+
+We assigned two contexts to each of 24 blocks. One received common starts and the same random move tapes across all programs. The other received a new batch on each trial. The first batch matched within a pair. We randomized the order of the two conditions within block. Agents knew their assignment. All layouts began with centers sampled independently and uniformly from $[.04,.96]^2$. Twelve blocks used these directly and twelve used layouts prepared by 48 moves at scale 0.10. We fixed the protocol before launching the first session and recorded all 288 programs before scoring any on the final cases.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{example.pdf}
+\caption{A complete research decision in the first paired session, R02. Left and center, the first unseen layout before and after applying the selected program. Right, the six gains reported during development and their independently measured test gains. Only development outcomes were available to the agent. One example illustrates the protocol and does not estimate the average effect.}
+\label{fig:layout}
+\end{figure*}
+
+\subsection{What changed in the live experiment?}
+All agents submitted six distinct valid programs. Across contexts they proposed only 61 different strings. Of 1,728 letters, 920 were C and 703 were D. None was A. The agent population here consists of contexts of one service using one interface. Similar choices across sessions limit the range of hypotheses tested.
+
+We evaluated every list on 256 unseen starts per block, with a separate distance calculation for every terminal layout. Figure~\ref{fig:layout} illustrates the program selected by the first paired context. That agent tried DDDDCC, then DDDDDD. Its second trial raised the development mean gain from 0.25658 to 0.26708. Four further trials did not displace it.
+
+\begin{table}[t]
+\caption{Final sum of radii on the live study's 6,144 held-out starts. A sweep tries five constant programs and EDCBAA. The retrospective maximum chooses from the agent list using test outcomes.}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Program & Common & Fresh\\
+\midrule
+Agent, first trial & 1.13596 & 1.13622\\
+Agent, last trial & 1.13512 & 1.13452\\
+Agent, selected & 1.13729 & 1.13542\\
+Agent, retrospective maximum & 1.14096 & 1.14080\\
+Fixed sweep, selected & 1.13684 & 1.13078\\
+Random list, selected & 1.10971 & 1.10905\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired agent won 14 comparisons, tied three and lost seven. The mean difference in radius sum was $+0.00187$, with a 95\% range of $[-0.00155,0.00484]$. The two-sided randomization test over $2^{24}$ label flips gives $p=0.312$ under the sharp null, assuming no interference. We form descriptive percentile ranges by resampling whole blocks within preparation strata 20,000 times. The test layouts quantify program quality. The independent units for the treatment comparison are the 24 randomized pairs.
+
+The paired list's retrospective advantage was 0.00016. Its selection loss was 0.00367 against 0.00538 for fresh batches. Most of the observed difference therefore came from which entry was retained, although both contributions are uncertain. We checked this interpretation by reranking each frozen list twice, using new common batches and new independent batches. The average difference in test score under these two selections was $-0.00004$ $[-0.00155,0.00144]$. Even for exactly the proposals the agents wrote, an advantage from common cases was difficult to establish.
+
+The estimated live effect was $+0.00503$ on unprepared starts and $-0.00129$ after preparation. Both ranges include zero. The disclosed condition can influence how an agent proposes a program as well as the measurements available to the selector. The reranking comparison addresses only the second channel.
+
+\section{An editor with explicit memory}
+We used a second experiment to ask whether a controller benefits from keeping a record of its strongest idea. The editor begins with two distinct random programs and writes four more. At each step it copies the best program so far and changes two randomly chosen letters, rejecting duplicates. A comparison editor copies the most recent program instead. A third procedure samples six random programs without replacement. All three start with the same two programs. We match mutation randomness by round.
+
+We ran 192 further campaigns, balanced between the two starting regimes. Each search spends 48 program evaluations. One design uses eight common starts per trial. A second draws eight fresh starts per trial. A third initially evaluates six programs on six common starts each. It spends the remaining twelve evaluations checking the two leaders on six new common starts each. We consider selection by confirmation alone and by the pooled mean. Both choices use the same confirmation experiments. We score all recommendations on 128 untouched cases per campaign.
+
+\begin{table}[t]
+\caption{Mean test radius sum over 192 automatic editing campaigns. The last two columns use identical trials and different final selection rules.}
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Parent & Common & Fresh & Check only & Pooled\\
+\midrule
+Best so far & 1.11190 & 1.10909 & 1.11183 & 1.11154\\
+Most recent & 1.11007 & 1.10834 & 1.10966 & 1.11020\\
+Random list & 1.11145 & 1.10964 & 1.11134 & 1.11224\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither planned improvement was decisive. With the best-so-far editor, reserving a confirmation batch and pooling the two estimates changed the mean by $-0.00036$ $[-0.00230,0.00161]$ relative to a single common batch. Copying the best program instead of the latest gained 0.00182 $[-0.00012,0.00377]$ with a common batch. We used 10,000 paired bootstrap draws within preparation strata.
+
+In a secondary comparison, the best-so-far editor gained 0.00280 $[0.00097,0.00467]$ from common cases versus fresh ones. Its advantage over a random list on common cases was only 0.00045 $[-0.00195,0.00284]$. These editors explore a different region of program space from the live agents. We did not randomize editor type against agent type and use separate blocks, so cross-study differences have no paired interpretation.
+
+\section{What did the computation cost?}
+The budget unit in these experiments is an executed program on a case. It is easy to count and does not depend on machine speed. The wall time of one unit can vary substantially. We separately recorded process CPU and elapsed time on a shared Linux host with a Xeon Platinum 8573C. The automatic studies ran on pinned logical CPUs with one numerical thread. Timing excludes analysis and independent verification unless stated otherwise.
+
+\paragraph{Mathematical workers.}
+The 4,608 searches made 147,456 program calls, each with 25 objective evaluations. The development run took 472.19 CPU seconds and 477.55 elapsed seconds. Generating the 35,967 distinct cached starts consumed 306.30 CPU seconds. The paths themselves took 161.29 seconds and control and dispatch took 2.86. A cache shared across methods within a campaign avoids repeated preparation. Its total describes the measurement run. Charging each method for creating every start in isolation would produce a different comparison. Evaluation of the frozen programs took another 57.32 CPU seconds.
+
+\paragraph{Navigation and editing.}
+Navigation used 27,648 development episodes and 730,565 primitive actions in 338.01 CPU seconds. The 10,240 held-out episodes took 125.79 CPU seconds. Our best-so-far editor consumed 16.08 ms of CPU per common-batch search and 17.85 ms with confirmation. Both spend 48 evaluations. The confirmation design requires two additional calls on smaller batches.
+
+\paragraph{Live agents.}
+The 288 live proposals consumed 2,304 program evaluations. Mean evaluator CPU was 296.49 ms per common session and 269.56 ms per fresh session. These measurements include construction and scoring, with no live thread cap. The corresponding elapsed times from instructions ready to final evaluation were 23.47 and 24.63 seconds. They include scheduling and tool latency. Sessions overlapped. We lack model-side token counts, accelerator time, energy and billing. The measured CPU values quantify the laboratory's cost and cannot estimate end-to-end model cost.
+
+\input{related}
+\section{Discussion}
+Our results suggest three questions to ask before choosing a research policy. First, will the system retain a single outcome or export a program? The ranking of evaluation designs reversed on these objectives. Second, how much of the observed variation is shared across candidates? Common cases removed substantial noise in both navigation and optimization, yet a deployment benefit was evident only in some settings. Third, does the menu already contain a strong alternative? A carefully chosen fixed comparison can outperform a more elaborate controller on a different menu.
+
+The most direct extension is to let a controller choose whether to share a case at each step. Its decision should account for the expected reduction in uncertainty between the current leaders, the opportunity to explore different starts, and the cost of preparing a new case. The experiments here compare endpoints of that choice. They do not establish that either endpoint is universally preferable.
+
+\paragraph{Scope and limitations.}
+The tasks and worker implementations were chosen deliberately. Bootstrap ranges describe variability within these settings. They exclude uncertainty over task selection, model versions and available search primitives. We kept the planned primary contrasts separate from the exploratory breakdowns and report nominal intervals without a family-wide correction. The protocols and file digests in the research archive document the order of work locally. There was no external preregistration. The live sessions used separate conversation contexts on a shared filesystem with instructions restricting access. Protocol compliance relies on those instructions and the recorded submissions. The small program languages allow exact replay but restrict what an autonomous researcher can discover.
+
+\section*{Impact and research assistance}
+A controller that rewards a single successful trial may encourage unrepeatable experiments. Keeping the complete log and independently checking the exported program makes this failure visible. These studies use finite mathematical and simulated navigation tasks and make no record claims. OpenAI Codex contributed to study design, software, literature review, analysis and drafting. Separate contexts served as the live experimental participants. The accompanying logs make the submitted programs and their measured consequences available for independent review.
+
+\bibliographystyle{plainnat}
+\bibliography{budgetrefs}
+\clearpage
+\onecolumn
+\appendix
+\section{Reproducing the decisions}\label{app:protocol}
+\subsection{The mathematical search space}
+Represent W by zero and F by one. Read each four-bit program from most significant to least significant bit. The race and uniform eight-program design use indices $0,1,3,5,10,12,14,15$. The smaller menu uses $0,3,7,15$. Ties favor smaller indices. Greedy and the upper-confidence heuristic visit each of the eight programs once. Greedy then samples the largest empirical mean. At trial $t$ the heuristic adds $s\sqrt{2\log(t)/n_x}$, where $s$ is the population standard deviation of the eight first gains and $n_x$ is the number of trials of program $x$. Final selection uses means. Correlated observations preclude a direct interpretation as independent confidence bounds.
+
+\input{native}
+The archive-only recommendation chooses the highest mean improvement on an equal mixture of unprepared starts and starts prepared by 240 moves. A second reference uses the first starting score to pick the closer of the two archival means and returns the corresponding program. These are prior recommendations with no new program trials. The retrospective maximum uses all sixteen programs and the test outcomes and serves only as an empirical reference.
+
+\subsection{What the programs change}
+The convolution tasks perturb one coordinate of a normalized nonnegative vector by a multiplicative log-normal factor and renormalize. The Thomson, Tammes and hull workers perturb one three-dimensional point and normalize it back to the sphere. The hull worker leaves four fixed vertices in place. The circle worker moves a center and clips it inside the square. The ring worker perturbs a pair of nonnegative loads and projects their sum back below one as needed. Comparisons use signed utility with smaller values preferred for the original Sidon and Thomson objectives. The ring worker follows the interior-cut convention in the archived notebook. The implementation and task sizes are fixed in \texttt{autoresearch/loop.py}.
+
+\subsection{One live session}
+For each program, Table~\ref{tab:trial} gives the information returned to the agent and the later test result. The development batches in this session are identical across the six trials. In the fresh condition, only the first batch matches its paired session. The two reranking designs use a separate set of cases. A common batch of 256 test layouts is reserved within each block. Across the 48 contexts the trial selector chose DDDDDD eight times. The uniform random list control samples six distinct strings per block using a seed of 56,780 plus block index.
+
+\input{example}
+\input{supplement}
+\subsection{Verification}
+The accompanying archive contains the study protocols, executable search loops, measured times, trial histories, session prompts, candidate programs, held-out scores and paired analyses. The offline command \texttt{bash budgets/verify.sh} checks the digests and replays the recorded choices. Simulator regeneration requires the environment versions listed with the BabyAI worker. Replaying a recorded agent session verifies its consequences. A new model session could propose a different sequence.
+\end{document}
