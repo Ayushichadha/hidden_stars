@@ -1,0 +1,18 @@
+{
+  "blocks": 384,
+  "jobs": 4608,
+  "trials": 147456,
+  "trial_evaluations": 3686400,
+  "distinct_starts": 35967,
+  "startup_evaluations": 5829957,
+  "test_starts": 6144,
+  "test_evaluations": 1112064,
+  "test_preparation": 967680,
+  "startup_cpu_s": 306.299116632,
+  "worker_cpu_s": 161.292143231,
+  "controller_and_dispatch_cpu_s": 2.8588238919999753,
+  "development_cpu_s": 472.189670804,
+  "development_wall_s": 477.551772413,
+  "test_cpu_s": 57.316890017,
+  "test_wall_s": 57.864870995
+}

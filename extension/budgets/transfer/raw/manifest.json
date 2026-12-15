@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "protocol.md": "d787d6c8b453b6b15df1b072951fda57a83cd0e744888f6fb20cacbf07d45664",
+    "navigate.py": "54c97db6604c3c9ed9fe1f7ff4299af4be01d42f7453fdfcf62f4b109dcdc0b9",
+    "worker.py": "1253e356d63353668e793a2d607826315441852e7672bf881c6b16eff9a88fec",
+    "collect.py": "d72d83b0f4f20a5986ebbfcbc2e43469258e16ce425b1dffc42311ea240a5b05"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "gym": "1.4.0",
+  "minigrid": "3.0.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "core": 2,
+  "levels": [
+    "BabyAI-GoToObjMazeS4-v0",
+    "BabyAI-GoToObjMazeS6-v0",
+    "BabyAI-GoToOpen-v0",
+    "BabyAI-GoTo-v0"
+  ]
+}
