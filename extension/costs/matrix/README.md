@@ -26,7 +26,7 @@ The first experiment produced terminal discrepancies of two and four. We therefo
 | W | 9 → 5.353 | 2.635 → 0.833 | 1.803 [1.753, 1.852] | 1.1363 | 1,754 (42.8%) |
 | T | 9 → 7.669 | 0.920 → 0.801 | 0.119 [0.107, 0.132] | 0.9084 | 746 (18.2%) |
 
-W saved 68.4% of mean CPU while eliminating 40.5% of evaluations. T saved 13.0% of mean CPU. No primary discrepancy changed on any start. Assuming independent streams, zero losses gives a one-sided 95% exact upper loss-probability bound of 1 − 0.05^(1/4096), or 0.0732% rounded up, for each tactic separately. Four is an empirical stopping target. A higher discrepancy could be missed on other inputs. Early termination often leaves more minimizing witnesses, so a user who values that secondary criterion incurs a real tradeoff. The measured savings apply to this worker and this primary objective. The controller requires no model call or additional evaluation.
+W saved 68.4% of mean CPU while eliminating 40.5% of evaluations. T saved 13.0% of mean CPU. No primary discrepancy changed on any start. After timing, we found a [covering-code certificate](../proof/) that guarantees preservation of the primary score on every 10 × 10 sign matrix. Early termination often leaves more minimizing witnesses, so a user who values that secondary criterion incurs a real tradeoff. The measured savings apply to this worker and this primary objective. The controller requires no model call or additional evaluation.
 
 ## Could an independent timer do as well?
 
