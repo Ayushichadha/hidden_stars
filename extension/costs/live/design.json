@@ -1,0 +1,242 @@
+{
+  "S01": {
+    "block": 0,
+    "key": "DTLWR",
+    "known": true,
+    "feedback": false
+  },
+  "S02": {
+    "block": 0,
+    "key": "DTLWR",
+    "known": false,
+    "feedback": false
+  },
+  "S03": {
+    "block": 0,
+    "key": "DTLWR",
+    "known": true,
+    "feedback": true
+  },
+  "S04": {
+    "block": 0,
+    "key": "DTLWR",
+    "known": false,
+    "feedback": true
+  },
+  "S05": {
+    "block": 1,
+    "key": "LTRDW",
+    "known": false,
+    "feedback": false
+  },
+  "S06": {
+    "block": 1,
+    "key": "LTRDW",
+    "known": true,
+    "feedback": true
+  },
+  "S07": {
+    "block": 1,
+    "key": "LTRDW",
+    "known": false,
+    "feedback": true
+  },
+  "S08": {
+    "block": 1,
+    "key": "LTRDW",
+    "known": true,
+    "feedback": false
+  },
+  "S09": {
+    "block": 2,
+    "key": "WLTRD",
+    "known": true,
+    "feedback": true
+  },
+  "S10": {
+    "block": 2,
+    "key": "WLTRD",
+    "known": false,
+    "feedback": false
+  },
+  "S11": {
+    "block": 2,
+    "key": "WLTRD",
+    "known": true,
+    "feedback": false
+  },
+  "S12": {
+    "block": 2,
+    "key": "WLTRD",
+    "known": false,
+    "feedback": true
+  },
+  "S13": {
+    "block": 3,
+    "key": "LDRWT",
+    "known": false,
+    "feedback": false
+  },
+  "S14": {
+    "block": 3,
+    "key": "LDRWT",
+    "known": true,
+    "feedback": false
+  },
+  "S15": {
+    "block": 3,
+    "key": "LDRWT",
+    "known": false,
+    "feedback": true
+  },
+  "S16": {
+    "block": 3,
+    "key": "LDRWT",
+    "known": true,
+    "feedback": true
+  },
+  "S17": {
+    "block": 4,
+    "key": "RTDWL",
+    "known": true,
+    "feedback": true
+  },
+  "S18": {
+    "block": 4,
+    "key": "RTDWL",
+    "known": true,
+    "feedback": false
+  },
+  "S19": {
+    "block": 4,
+    "key": "RTDWL",
+    "known": false,
+    "feedback": true
+  },
+  "S20": {
+    "block": 4,
+    "key": "RTDWL",
+    "known": false,
+    "feedback": false
+  },
+  "S21": {
+    "block": 5,
+    "key": "TRDWL",
+    "known": true,
+    "feedback": false
+  },
+  "S22": {
+    "block": 5,
+    "key": "TRDWL",
+    "known": true,
+    "feedback": true
+  },
+  "S23": {
+    "block": 5,
+    "key": "TRDWL",
+    "known": false,
+    "feedback": false
+  },
+  "S24": {
+    "block": 5,
+    "key": "TRDWL",
+    "known": false,
+    "feedback": true
+  },
+  "S25": {
+    "block": 6,
+    "key": "LRDTW",
+    "known": true,
+    "feedback": false
+  },
+  "S26": {
+    "block": 6,
+    "key": "LRDTW",
+    "known": false,
+    "feedback": false
+  },
+  "S27": {
+    "block": 6,
+    "key": "LRDTW",
+    "known": false,
+    "feedback": true
+  },
+  "S28": {
+    "block": 6,
+    "key": "LRDTW",
+    "known": true,
+    "feedback": true
+  },
+  "S29": {
+    "block": 7,
+    "key": "LDRWT",
+    "known": true,
+    "feedback": true
+  },
+  "S30": {
+    "block": 7,
+    "key": "LDRWT",
+    "known": true,
+    "feedback": false
+  },
+  "S31": {
+    "block": 7,
+    "key": "LDRWT",
+    "known": false,
+    "feedback": false
+  },
+  "S32": {
+    "block": 7,
+    "key": "LDRWT",
+    "known": false,
+    "feedback": true
+  },
+  "S33": {
+    "block": 8,
+    "key": "TDRLW",
+    "known": false,
+    "feedback": true
+  },
+  "S34": {
+    "block": 8,
+    "key": "TDRLW",
+    "known": false,
+    "feedback": false
+  },
+  "S35": {
+    "block": 8,
+    "key": "TDRLW",
+    "known": true,
+    "feedback": true
+  },
+  "S36": {
+    "block": 8,
+    "key": "TDRLW",
+    "known": true,
+    "feedback": false
+  },
+  "S37": {
+    "block": 9,
+    "key": "WDTLR",
+    "known": true,
+    "feedback": false
+  },
+  "S38": {
+    "block": 9,
+    "key": "WDTLR",
+    "known": false,
+    "feedback": true
+  },
+  "S39": {
+    "block": 9,
+    "key": "WDTLR",
+    "known": true,
+    "feedback": true
+  },
+  "S40": {
+    "block": 9,
+    "key": "WDTLR",
+    "known": false,
+    "feedback": false
+  }
+}
