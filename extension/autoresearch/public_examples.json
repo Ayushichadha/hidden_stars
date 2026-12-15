@@ -1,0 +1,167 @@
+{
+  "4": [
+    {
+      "value": 1.4687620697410213,
+      "metric": "max absolute autoconvolution, normalized",
+      "crosscheck_error": 1.3322676295501878e-15,
+      "tolerance": 1e-12,
+      "caveat": "The signed-function absolute peak is C3 prime, not the C3 example in cell 61.",
+      "data_cell_zero_based": 65,
+      "data_cell_colab_id": "5H8nrPSs2cVk",
+      "literal": "height_sequence_4",
+      "literal_shape": [
+        150
+      ],
+      "caption": 1.4688,
+      "minus_caption": -3.79302589788022e-05,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ],
+  "5": [
+    {
+      "value": 0.38092303510845016,
+      "metric": "peak overlap after mirroring",
+      "steps": 95,
+      "tolerance": 1e-12,
+      "mass_sum_error": 0.0,
+      "decimal_sum_error": "-2.4053508E-15",
+      "crosscheck_error": 0.0,
+      "caveat": "Floating point mass check on the mirrored sequence. Decimal rounding may affect exact feasibility.",
+      "data_cell_zero_based": 78,
+      "data_cell_colab_id": "oIko1B3reJ2a",
+      "literal": "best_sequence",
+      "literal_shape": [
+        48
+      ],
+      "caption": 0.380924,
+      "minus_caption": -9.648915498261523e-07,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ],
+  "8": [
+    {
+      "value": 593,
+      "metric": "verified kissing configuration size in dimension 11",
+      "pairs": 175528,
+      "min_squared_distance": "100000000000048393639962590",
+      "max_squared_norm": "100000000000016749244727635",
+      "squared_slack": "31644395234955",
+      "tolerance": 0,
+      "caveat": "Integer check of the sufficient separation lemma for this published example.",
+      "data_cell_zero_based": 113,
+      "data_cell_colab_id": "DI1axbjLv9CC",
+      "literal": "sphere_centers",
+      "literal_shape": [
+        593,
+        11
+      ],
+      "caption": 593,
+      "minus_caption": 0,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ],
+  "48": [
+    {
+      "value": 0.03652988988003013,
+      "metric": "minimum normalized triangle area",
+      "triples": 165,
+      "tolerance": 1e-12,
+      "geometry_error": 0.0,
+      "caveat": "Equilateral reference. Error is maximum violated halfspace residual.",
+      "data_cell_zero_based": 100,
+      "data_cell_colab_id": "6zDuAcDEeJ2c",
+      "literal": "found_points",
+      "literal_shape": [
+        11,
+        2
+      ],
+      "caption": 0.0365,
+      "minus_caption": 2.9889880030130322e-05,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ],
+  "49": [
+    {
+      "value": 0.03093688903489576,
+      "metric": "minimum normalized triangle area",
+      "triples": 286,
+      "tolerance": 1e-12,
+      "geometry_error": 1.8041124150158794e-16,
+      "caveat": "Convex hull. Error compares shoelace and Qhull area.",
+      "data_cell_zero_based": 106,
+      "data_cell_colab_id": "1E2pBLfXeJ2g",
+      "literal": "construction_1",
+      "literal_shape": [
+        13,
+        2
+      ],
+      "caption": 0.0309,
+      "minus_caption": 3.688903489575818e-05,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    },
+    {
+      "value": 0.027835571458482113,
+      "metric": "minimum normalized triangle area",
+      "triples": 364,
+      "tolerance": 1e-12,
+      "geometry_error": 5.551115123125783e-17,
+      "caveat": "Convex hull. Error compares shoelace and Qhull area.",
+      "data_cell_zero_based": 109,
+      "data_cell_colab_id": "bDmyELp7S51K",
+      "literal": "construction_2",
+      "literal_shape": [
+        14,
+        2
+      ],
+      "caption": 0.0278,
+      "minus_caption": 3.557145848211499e-05,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ],
+  "50": [
+    {
+      "value": 12.88926611203463,
+      "metric": "squared max/min distance ratio",
+      "pairs": 120,
+      "tolerance": 1e-08,
+      "raw_ratio": 3.5901624074733207,
+      "caveat": "Compare the squared ratio with approximate notebook captions. Floating point coordinates.",
+      "data_cell_zero_based": 93,
+      "data_cell_colab_id": "5FlU8_eJTJVO",
+      "literal": "construction_1",
+      "literal_shape": [
+        16,
+        2
+      ],
+      "caption": 12.889266112,
+      "minus_caption": 3.463007658410788e-11,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    },
+    {
+      "value": 4.1658497672256525,
+      "metric": "squared max/min distance ratio",
+      "pairs": 91,
+      "tolerance": 1e-08,
+      "raw_ratio": 2.0410413438305586,
+      "caveat": "Compare the squared ratio with approximate notebook captions. Floating point coordinates.",
+      "data_cell_zero_based": 96,
+      "data_cell_colab_id": "ClVyK0aJTJVO",
+      "literal": "construction_2",
+      "literal_shape": [
+        14,
+        3
+      ],
+      "caption": 4.165849767,
+      "minus_caption": 2.2565238566585322e-10,
+      "notebook_sha256": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+      "caption_check": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Stars · Research explorer</title>
+<style>
+:root{--ink:#182f43;--accent:#00685e;--line:#d2dfdf;--paper:#f7f8f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:34px 4vw 70px}header{border-top:4px solid var(--ink);padding-top:16px}
+b,small{font-weight:660}small{letter-spacing:.1em;font-size:12px;color:var(--accent)}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.06}
+h1{font-size:clamp(34px,5vw,58px);margin:19px 0 12px;letter-spacing:-1.5px}h2{font-size:31px;margin:26px 0 14px}
+p{max-width:850px;margin:10px 0 16px}nav,.filters{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 12px;align-items:center}
+input,button,select{font:inherit;color:inherit;padding:8px 12px;border-radius:5px;background:white;border:1px solid #bacaca}input{max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button[aria-pressed=true]{background:var(--ink);color:white}
+#count{margin-left:auto}.scroll{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed;font-weight:610}th:first-child,td:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr:last-child td{border:0}td.title{white-space:normal;min-width:228px;max-width:410px}td.title button{display:block;text-align:left;background:none;padding:0;border:0;font-weight:600;color:var(--accent)}
+td.title button:hover,a:hover{text-decoration:underline}a{color:var(--accent)}tr:hover{background:#f0f7f6}td.detail{background:#edf4f3;white-space:normal;text-align:left;padding:18px 24px}
+.detail div{display:grid;grid-template-columns:135px 1fr;gap:7px;max-width:920px}.good{color:var(--accent);font-weight:650}
+.note,footer{color:#486274;font-size:14px}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+code{font-size:13px}section[hidden]{display:none}.meter{display:inline-block;width:72px;height:7px;background:#e9efef;margin-left:6px}.meter i{display:block;background:#008279;height:100%}
+@media(max-width:600px){td,th{padding:9px}.detail div{grid-template-columns:110px 1fr}nav button{font-size:14px}.filters>*{max-width:100%}}
+</style><main>
+<header><small>HIDDEN STARS &nbsp; / &nbsp; EXPERIMENT LOG &nbsp; · &nbsp; 15 DEC 2026</small>
+<h1>When does a score change the decision?</h1>
+<p>All 67 AlphaEvolve problems received paired trials. Explore what the starting score predicted, what later feedback added, and which edits the automated search kept.</p></header>
+<nav><button aria-pressed="true">67 problems</button><button>Circle packing</button><button>Controller trials</button><button>Rule edits</button></nav>
+<section>
+<div class="filters"><input id="query" type="search" placeholder="Find ID, name or metric" aria-label="Search problems">
+<select id="scope" aria-label="Scope"><option value="">All objectives</option><option>direct</option><option>bound</option><option>proxy</option></select>
+<select id="subset" aria-label="Subset"><option value="">All results</option><option value="fresh">Fresh follow-up</option><option value="pass">Replicated gain</option><option value="both">Both tactics won</option><option value="examples">Published examples checked</option></select><b id="count"></b></div>
+<p class="note">Choose a problem name to expand it. A and B are specific to each row. The counts show 80 held-out starts. Gain measures the router against the development-selected tactic, with positive always better. Fresh results use 512 new starts and compare with both tactics.</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Problem</th><th>Scope</th><th>A / B / tied</th><th>Gain</th><th>Follow-up</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="note">Direct means a restricted candidate for a native objective. Bound means a sufficient construction. Proxies change the metric or approximate the target. Replicated gains refer to these finite tests only. Five initial seeds were followed by 40 development and 80 evaluation starts per problem.</p>
+</section>
+<section hidden><h2>Stage matters in circle packing</h2><p>Each row contains 512 new pairs. One sibling starts from scratch. The other has received 240 broad proposals. Both then get the same budget of 24 proposals. A single initial score often identifies which sibling is which.</p>
+<div class="scroll"><table><thead><tr><th>Disks</th><th>Stage accuracy</th><th>Best fixed</th><th>Known stage</th><th>Starting score</th><th>Live trees</th><th>Score gain</th><th>Lower limit</th></tr></thead><tbody id="packs"></tbody></table></div>
+<p class="note">Values are mean sums of radii. Score gain compares with the best of 16 fixed plans. Lower limits account for all plans and the nine specified comparisons across sizes. The stage and score rules choose once. The live rule can choose at four boundaries.</p></section>
+<section hidden><h2>Control decisions across eight objectives</h2><p>W means a wide mutation window, F a fine one. Each window has six proposals. Cold and prepared runs use separate fitting, validation and evaluation samples. Positive gain favors the selected policy over the validation winner.</p>
+<div class="filters"><select id="method" aria-label="Policy"></select></div><div class="scroll"><table><thead><tr><th>Stage</th><th>Problem</th><th>Fixed</th><th>Gain</th><th>95% interval</th><th>Changed / 256</th><th>Wins / losses</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p class="note">Intervals are marginal paired bootstrap ranges. The paper supplement gives multiplicity-adjusted primary comparisons. The Codex rule was proposed from the cold development summary, then applied deterministically.</p></section>
+<section hidden><h2>Every proposed program edit</h2><p>The search edits one stage of a four-instruction program, scores it on training outcomes and keeps strict improvements. Each comparison uses 80 trials. The archive avoids earlier proposals. Values here are signed training utilities.</p>
+<div class="filters"><select id="problem" aria-label="Problem"></select><select id="regime" aria-label="Stage"><option>cold</option><option>warm</option></select><select id="memory" aria-label="Memory"><option value="1">With archive</option><option value="0">Without archive</option></select><span id="kept"></span></div>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>Proposed program</th><th>Score</th><th>Gain</th><th>Decision</th><th>Repeat</th></tr></thead><tbody id="logrows"></tbody></table></div>
+<p class="note">A true condition selects fine, otherwise wide. Start and score are standardized using the training starts. Gain, last and spread are in the same standard deviation units. Hits counts accepted proposals in the previous window.</p></section>
+<footer>Independent small-scale experiments · <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/tree/8f447457957deac61e28bf1676746f0753b3b2f8">Source snapshot</a> · Georgiev, Gómez-Serrano, Tao &amp; Wagner (2025). No leaderboard submissions. All data in this file work offline.</footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const num=n=>n===0?'0':Number(n.toPrecision(5)).toString();
+const signed=n=>(n>0?'+':'')+num(n);
+const line=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);
+document.querySelectorAll('nav button').forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))});
+function show(){
+let q=el('query').value.toLowerCase().trim(),s=el('scope').value,f=el('subset').value;
+let rows=data.rows.filter(r=>(!q||(q.match(/^\d+$/)?+q===r.id:(r.title+' '+r.objective).toLowerCase().includes(q)))&&(!s||s===r.scope)&&(!f||({fresh:r.status!=='Screened',pass:r.status==='Replicated',both:r.eval_A_wins*r.eval_B_wins>0,examples:r.examples>0})[f]));
+el('count').textContent=rows.length+' of 67';
+el('body').innerHTML=rows.map(r=>'<tr><td>'+r.id+'</td><td class="title"><button aria-expanded="false" data-id="'+r.id+'">'+esc(r.title)+'</button></td><td>'+r.scope+'</td><td>'+r.eval_A_wins+' / '+r.eval_B_wins+' / '+r.eval_ties+'</td><td>'+signed(r.gain)+'</td><td class="'+(r.status==='Replicated'?'good':'')+'">'+(r.status==='Screened'?'—':r.status)+'</td></tr>').join('');
+el('body').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+let row=b.closest('tr'),r=data.rows[+b.dataset.id-1];
+if(b.getAttribute('aria-expanded')==='true'){row.nextSibling.remove();b.setAttribute('aria-expanded','false');return}
+b.setAttribute('aria-expanded','true');
+let items=[['Objective',r.sense+' · '+r.objective],['Instance',r.instance],['Tactics',r.moves],['Checks',r.check],['Limit',r.caveat],['Initial rule',r.initial_rule],['Held out',r.selected+' selected on development · '+r.changed+' changed decisions · gain interval ['+signed(r.ci_low)+', '+signed(r.ci_high)+']'],['Five pilots','Mean initial '+num(r.mean_initial)+' · A '+num(r.mean_a)+' · B '+num(r.mean_b)+' · median '+r.median_ms+' ms per pair'],['Examples',r.examples+' published constructions rescored']];
+if(r.fresh_gain!==null)items.push(['Fresh test','Gain over the better tactic '+signed(r.fresh_gain)+' · adjusted lower limit '+signed(r.fresh_lower)]);
+row.insertAdjacentHTML('afterend','<tr><td colspan="6" class="detail"><div>'+items.map(a=>'<b>'+a[0]+'</b><span>'+esc(a[1])+'</span>').join('')+'<b>Sources</b><span><a href="'+esc(r.source)+'">Problem page</a> · <a href="'+esc(r.notebook)+'">Notebook</a></span></div></td></tr>');
+});}
+['query','scope','subset'].forEach(i=>el(i).oninput=show);show();
+el('packs').innerHTML=data.packing.map(r=>line([r.n,(r.correct/10.24).toFixed(2)+'%',num(r.best),num(r.age.mean),num(r.score.mean),num(r.feedback.mean),signed(r.score.min_gain),signed(r.score.lower)])).join('');
+let labels={trees:'Feedback trees',initial:'Initial-score trees',codex:'Codex rule',greedy_edit:'Greedy edits',archive:'Edits with archive',stall:'Switch after stall',memory:'Acceptance memory',random:'Random',wide:'Always wide',fine:'Always fine'};
+el('method').innerHTML=Object.keys(labels).map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('');
+function trials(){el('trials').innerHTML=data.loops.map(r=>{let v=r.policies[el('method').value];return line([r.regime,r.task,r.plan,signed(v.gain),'['+v.ci.map(signed).join(', ')+']',v.changed,v.wins+' / '+v.losses])}).join('')}
+el('method').oninput=trials;trials();
+el('problem').innerHTML=[2,3,33,34,36,39,41,61].map(i=>'<option value="'+i+'">'+i+' · '+esc(data.rows[i-1].title)+'</option>').join('');
+function logs(){let a=data.log.filter(r=>r.i===+el('problem').value&&r.regime===el('regime').value&&Number(r.memory)===+el('memory').value);
+el('kept').textContent=a.filter(r=>r.decision==='retain').length+' of 80 kept';
+el('logrows').innerHTML=a.map(r=>line([r.step+1,'<code>'+esc(r.trial.join(' · '))+'</code>',num(r.mean),signed(r.delta_from_parent),r.decision,r.repeated?'Yes':'—'])).join('')}
+['problem','regime','memory'].forEach(k=>el(k).oninput=logs);logs();
+</script></html>

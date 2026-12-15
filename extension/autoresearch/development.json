@@ -1,0 +1,170 @@
+{
+  "2": {
+    "task": "Sidon convolution",
+    "initial_mean": -2.832089815538424,
+    "initial_sd": 0.45531249563071635,
+    "top4": {
+      "WWWW": 0.947,
+      "WFWW": 0.896,
+      "WWWF": 0.874,
+      "FWWW": 0.844
+    },
+    "gain_sd": {
+      "wide": 0.947,
+      "fine": 0.449,
+      "clock": 0.947,
+      "random": 0.741,
+      "initial": 0.947,
+      "trees": 0.941,
+      "stall": 0.897,
+      "memory": 0.756
+    }
+  },
+  "3": {
+    "task": "Indicator convolution",
+    "initial_mean": 0.5389001314954396,
+    "initial_sd": 0.057896940100240935,
+    "top4": {
+      "WWWW": 1.303,
+      "WWWF": 1.241,
+      "WWFW": 1.239,
+      "WWFF": 1.208
+    },
+    "gain_sd": {
+      "wide": 1.303,
+      "fine": 0.647,
+      "clock": 1.303,
+      "random": 0.95,
+      "initial": 1.303,
+      "trees": 1.298,
+      "stall": 1.315,
+      "memory": 1.135
+    }
+  },
+  "33": {
+    "task": "Thomson energy",
+    "initial_mean": -117.85980649923192,
+    "initial_sd": 10.362727924262588,
+    "top4": {
+      "WWWW": 1.604,
+      "WWFW": 1.483,
+      "WWWF": 1.472,
+      "FWWW": 1.449
+    },
+    "gain_sd": {
+      "wide": 1.604,
+      "fine": 0.649,
+      "clock": 1.604,
+      "random": 1.259,
+      "initial": 1.604,
+      "trees": 1.604,
+      "stall": 1.576,
+      "memory": 1.35
+    }
+  },
+  "34": {
+    "task": "Tammes distance",
+    "initial_mean": 0.1698308011087643,
+    "initial_sd": 0.08183344024739808,
+    "top4": {
+      "WWWW": 1.775,
+      "WWWF": 1.572,
+      "FWWW": 1.523,
+      "WWFW": 1.443
+    },
+    "gain_sd": {
+      "wide": 1.775,
+      "fine": 0.722,
+      "clock": 1.775,
+      "random": 1.154,
+      "initial": 1.775,
+      "trees": 1.762,
+      "stall": 1.276,
+      "memory": 1.218
+    }
+  },
+  "36": {
+    "task": "Circle radii",
+    "initial_mean": 0.7869731420488231,
+    "initial_sd": 0.12222185614432562,
+    "top4": {
+      "WWWW": 1.961,
+      "WWFW": 1.925,
+      "WWWF": 1.91,
+      "WWFF": 1.827
+    },
+    "gain_sd": {
+      "wide": 1.961,
+      "fine": 1.25,
+      "clock": 1.961,
+      "random": 1.691,
+      "initial": 1.961,
+      "trees": 1.927,
+      "stall": 1.935,
+      "memory": 1.786
+    }
+  },
+  "39": {
+    "task": "Beat the average",
+    "initial_mean": 0.24302785767141902,
+    "initial_sd": 0.05738412119803446,
+    "top4": {
+      "WWWW": 0.941,
+      "WFWW": 0.874,
+      "WWFW": 0.864,
+      "WWWF": 0.804
+    },
+    "gain_sd": {
+      "wide": 0.941,
+      "fine": 0.272,
+      "clock": 0.941,
+      "random": 0.617,
+      "initial": 0.941,
+      "trees": 0.941,
+      "stall": 0.91,
+      "memory": 0.684
+    }
+  },
+  "41": {
+    "task": "Inscribed hull",
+    "initial_mean": 2.060234829019498,
+    "initial_sd": 0.1698403485780111,
+    "top4": {
+      "WWWW": 2.375,
+      "WWWF": 2.163,
+      "WWFW": 2.13,
+      "FWWW": 2.05
+    },
+    "gain_sd": {
+      "wide": 2.375,
+      "fine": 0.605,
+      "clock": 2.375,
+      "random": 1.656,
+      "initial": 2.375,
+      "trees": 2.375,
+      "stall": 2.313,
+      "memory": 2.0
+    }
+  },
+  "61": {
+    "task": "Ring loading",
+    "initial_mean": 0.4916337835545216,
+    "initial_sd": 0.12801589292965682,
+    "top4": {
+      "WWWW": 2.217,
+      "WWWF": 2.161,
+      "WWFW": 2.13,
+      "WWFF": 2.068
+    },
+    "gain_sd": {
+      "wide": 2.217,
+      "fine": 1.073,
+      "clock": 2.217,
+      "random": 1.658,
+      "initial": 2.161,
+      "trees": 2.238,
+      "stall": 2.138,
+      "memory": 1.923
+    }
+  }
+}

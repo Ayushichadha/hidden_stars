@@ -1,0 +1,1136 @@
+[
+  {
+    "id": 1,
+    "title": "Kakeya and Nikodym sets in finite fields",
+    "statement": "<p> Let $d \\\\geq 1$, and let $q$ be a prime power. Let $\\\\mathbb{F}_q$ be a finite field of order $q$. A <em>Kakeya set</em> is a set $K$ that contains a line in every direction, and an <em>Nikodym set</em> $N$ is a set with the property that every point $x$ in $\\\\mathbb{F}_q^d$ is contained in a line that is contained in $N \\\\cup \\\\{x\\\\}$. Let $C^K(d,q), C^N(d,q)$ denote the least size of a Kakeya or Nikodym set in $\\\\mathbb{F}_q^d$ respectively. </p>",
+    "page_hash": "b89661360a9be3913286bda2115bd00db8ec57cbd01a364c3d9e9d58f30cf0bf",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/1.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/finite_field_kakeya_problem/finite_field_kakeya.ipynb",
+    "notebook_hash": "bc445b9a522ee1b0ea78e66536c90ca7e3b67071e07065b0d878e313852ce65b",
+    "source": "local",
+    "code_cells": 14,
+    "scoring_name_hints": [
+      "calculate_score",
+      "evaluate"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 2,
+    "title": "An autocorrelation problem related to Sidon sets",
+    "statement": "<p> Let $C$ denote the largest constant for which one has $$ \\\\max_{-1/2 \\\\leq t \\\\leq 1/2} \\\\int_\\\\mathbb{R} f(t-x) f(x)\\ dx \\\\geq C \\\\left(\\\\int_{-1/4}^{1/4} f(x)\\ dx\\\\right)^2 $$ for all non-negative $f \\\\colon \\\\mathbb{R} \\\\to \\\\mathbb{R}$. What is $C$? </p>",
+    "page_hash": "646585d70e1605f6c8693450ec7921b8b38313ebd0f18a5f1b8da565a3bbd3d1",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/2.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+    "notebook_hash": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+    "source": "local",
+    "code_cells": 45,
+    "scoring_name_hints": [
+      "evaluate",
+      "evaluate_sequence",
+      "evaluate_sequence_1",
+      "evaluate_sequence_2",
+      "get_score",
+      "get_score_hidden_hamster_archipelago_iqDhf"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 3,
+    "title": "How much can an autocorrelation of a non-negative function resemble an indicator function? ",
+    "statement": "<p> Let $C$ be the best constant for which one has $$ \\\\|f\\ * f\\\\|_{L^2(\\\\mathbb{R})}^2 \\\\leq C \\\\|f*f\\\\|_{L^1(\\\\mathbb{R})} \\\\|f * f\\\\|_{L^\\\\infty(\\\\mathbb{R})}$$ for non-negative $f \\\\colon \\\\mathbb{R} \\\\to \\\\mathbb{R}$. What is $C$? </p>",
+    "page_hash": "ec6e9ad7e42f71456cba200070899e007126d5436fe771d7a0d0220a01cb6feb",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/3.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+    "notebook_hash": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+    "source": "local",
+    "code_cells": 45,
+    "scoring_name_hints": [
+      "evaluate",
+      "evaluate_sequence",
+      "evaluate_sequence_1",
+      "evaluate_sequence_2",
+      "get_score",
+      "get_score_hidden_hamster_archipelago_iqDhf"
+    ],
+    "upstream_status": "former_record"
+  },
+  {
+    "id": 4,
+    "title": "An autocorrelation problem with functions that can take negative values",
+    "statement": "<p> Let $C$ be the best constant for which one has $$ \\\\max_{-1/2 \\\\leq t \\\\leq 1/2}\\\\left |\\\\int_\\\\mathbb{R} f(t-x) f(x)\\ dx\\\\right| \\\\geq C \\\\left(\\\\int_{-1/4}^{1/4} f(x)\\ dx\\\\right)^2$$ for all $f \\\\colon [-1/4,1/4] \\\\to \\\\mathbb{R}$ (note $f$ can take negative values). What is $C$? </p>",
+    "page_hash": "a0c53173c842a90801f8d8187ffd065355a4ad4c3256768df47eb027caed8221",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/4.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 5,
+    "title": "Erdős minimum overlap problem",
+    "statement": "<p> Let $C$ be the largest constant for which $$ \\\\sup_{x \\\\in [-2,2]} \\\\int_{-1}^1 f(t) g(x+t)\\ dt\\\\geq C$$ for all non-negative $f,g: [-1,1] \\\\to [0,1]$ with $f+g=1$ on $[-1,1]$ and $\\\\int_\\\\mathbb{R} f = 1$, where we extend $f,g$ by zero outside of $[-1,1]$. What is $C$? </p>",
+    "page_hash": "237765d9009c938a6bb101e0d7e11e10fb3e8c270cc485e71f822d4e9d60bb25",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/5.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 6,
+    "title": "An autocorrelation problem related to difference bases",
+    "statement": "<p> Let $C$ be the smallest constant such that $$ \\\\min_{0 \\\\leq t \\\\leq 1} \\\\int_\\\\mathbb{R} f(x) f(x+t)\\ dx \\\\leq C \\\\|f\\\\|_{L^1(\\\\mathbb{R})}^2 $$ for $f \\\\in L^1(\\\\mathbb{R})$. What is $C$? </p>",
+    "page_hash": "505e673dba6e7c1906f95bbddaea64e138de55859b63c71b6d27e9fd39f89daf",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/6.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/autocorrelation_difference_bases/autocorrelation_difference_bases.ipynb",
+    "notebook_hash": "e627fcd27c8863b200d7715abefccb42a693a9a76744f90ed557d3a8da828433",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "score_all_function_shifts",
+      "score_function"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 7,
+    "title": "Difference Bases",
+    "statement": "<p> For any natural number $n$, let $\\\\Delta(n)$ be the size of the smallest set $B$ of integers such that every natural number from $1$ to $n$ is expressible as a difference of two elements of $B$ (such sets are known as <em>difference bases</em> for the interval $\\\\{1,\\\\dots,n\\\\}$). Write $C(n) \\\\coloneqq \\\\Delta^2(n)/n$, and $C \\\\coloneqq \\\\inf_{n \\\\geq 1} C(n)$. Establish upper and lower bounds on $C$ that are as strong as possible. </p>",
+    "page_hash": "a41d53032e293a190a6069603c2b25be7f04dfb7fa80675a29ac25d41beb9169",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/7.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/difference_bases/difference_bases.ipynb",
+    "notebook_hash": "e5bd224563055caf53c0fef9b9c67620c7124a14aa77094cce456d9927b65489",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 8,
+    "title": "Kissing numbers",
+    "statement": "<p> For a dimension $n \\\\geq 1$, define the <em>kissing number</em> $C(n)$ to be the maximum number of non-overlapping unit spheres that can be arranged to simultaneously touch a central unit sphere in $n$-dimensional space. Establish upper and lower bounds on $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "ce81f9adaab67df783dfc587b0f457493e5eeff31c818881084da715468cad6b",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/8.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 9,
+    "title": "Kakeya needle problem",
+    "statement": "<p> Let $n \\\\geq 2$. Let $C^T(n)$ denote the minimal area $|\\\\bigcup_{j=1}^n T_j|$ of a union of triangles $T_j$ with vertices $(x_j,0)$, $(x_j + 1/n, 0)$, $(x_j + j/n, 1)$ for some real numbers $x_1,\\\\dots,x_n$, and similarly define $C^P(n)$ denote the minimal area $|\\\\bigcup_{j=1}^n P_j|$ of a union of parallelograms $P_j$ with vertices $(x_j,0), (x_j+1/n,0), (x_j+j/n,1), (x_j+(j+1)/n,0)$ for some real numbers $x_1,\\\\dots,x_n$. Finally, define $S^T(n)$ to be the maximal \"score\" $$ \\\\frac{\\\\sum_{i=1}^n |T_i|}{\\\\left(\\\\sum_{i=1}^n \\\\sum_{j=1}^n |T_i \\\\cap T_j|\\\\right)^{1/2} |\\\\bigcup_{i=1}^n T_i|^{1/2}}$$ over triangles $T_i$ as above, and define $S^P(n)$ similarly. Establish upper and lower bounds for $C^T(n)$, $C^P(n)$, $S^T(n)$, $S^P(n)$ that are as strong as possible. </p>",
+    "page_hash": "401d94597707a735a75f86597d90a52ebb2b11ef2f5d04808d361cc258f687f0",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/9.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/kakeya_needle_2d/kakeya_needle_2d.ipynb",
+    "notebook_hash": "cee72a338df6f26a46813962b113daaf1c1d6a4210ac2af39e3becb758ca3810",
+    "source": "local",
+    "code_cells": 13,
+    "scoring_name_hints": [
+      "get_score_no_shapely",
+      "get_score_shapely"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 10,
+    "title": "3D Kakeya problem",
+    "statement": "<p> Let $n \\\\geq 2$. Let $C(n)$ denote the minimal volume $|\\\\bigcup_{j=1}^n \\\\bigcup_{k=1}^n P_{j,k}|$ of prisms $P_{j,k}$ with vertices $$\\\\begin{align*} \\&\\\\quad (x_{j,k},y_{j,k},0), \\\\left(x_{j,k}+\\\\frac{1}{n},y_{j,k},0\\\\right), \\\\left(x_{j,k},y_{j,k}+\\\\frac{1}{n},0\\\\right), \\\\left(x_{j,k}+\\\\frac{1}{n},y_{j,k}+\\\\frac{1}{n},0\\\\right),\\\\ &\\\\left(x_{j,k}+\\\\frac{j}{n},y_{j,k}+\\\\frac{k}{n},1\\\\right), \\\\left(x_{j,k}+\\\\frac{j+1}{n},y_{j,k}+\\\\frac{k}{n},1\\\\right), \\\\left(x_{j,k}+\\\\frac{j}{n},y_{j,k}+\\\\frac{k+1}{n},0\\\\right), \\\\left(x_{j,k}+\\\\frac{j+1}{n},y_{j,k}+\\\\frac{k+1}{n},1\\\\right) \\\\end{align*}$$ for some real numbers $x_{j,k}, y_{j,k}$. Establish upper and lower bounds for $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "b0f013739a79ead72e305f6098ffaf940ffe49d4b86e9a9b6940a048b33bae92",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/10.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/kakeya_needle_3d/kakeya_needle_3d.ipynb",
+    "notebook_hash": "2a503d78432fb1d7c218e9c53538e2e260e137fabf4dcc54eb6d1a51fa1c3652",
+    "source": "local",
+    "code_cells": 7,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 11,
+    "title": "Uncertainty principle",
+    "statement": "<p> Given a function $f \\\\in L^1(\\\\mathbb{R})$, set $$ A(f) \\\\coloneqq \\\\inf \\\\{r > 0: f(x) \\\\geq 0 \\\\hbox{ for all } |x| \\\\geq r \\\\}.$$ Let $C$ be the largest constant for which one has $$ A(f) A(\\\\hat f) \\\\geq C$$ for all even $f$ with $f(0), \\\\hat f(0) < 0$. Establish upper and lower bounds for $C$ that are as strong as possible. </p>",
+    "page_hash": "b0b30a161c5870cba1fcc5aaf2789f84a6512525aec5052d0642b00a9df7e9b5",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/11.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sphere_packing_uncertainty_principles/sphere_packing_uncertainty_principles.ipynb",
+    "notebook_hash": "5ce6c2d79fbaa9babd235cf69fbbc14247091baec041551ed3d79645088b179e",
+    "source": "local",
+    "code_cells": 9,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 12,
+    "title": "Sphere Packing",
+    "statement": "<p> For any dimension $n$, let $C(n)$ denote the maximal density of a packing of $\\\\mathbb{R}^n$ by unit spheres. Establish upper and lower bounds on $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "6c946e1577113386b20b0177fd03020218d32258f36e4dc640fd06265d4cabc6",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/12.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sphere_packing_uncertainty_principles/sphere_packing_uncertainty_principles.ipynb",
+    "notebook_hash": "5ce6c2d79fbaa9babd235cf69fbbc14247091baec041551ed3d79645088b179e",
+    "source": "local",
+    "code_cells": 9,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 13,
+    "title": "A Linear Programming Bound",
+    "statement": "<p> For any dimension $n$, let $C(n)$ denote the quantity $$ C(n) \\\\coloneqq \\\\frac{\\\\pi^{n/2}}{\\\\Gamma(n/2+ 1)} \\\\inf_{f} \\\\frac{(r/2)^n f(0)}{\\\\hat f(0)}$$ where $f$ ranges over integrable continuous functions $f \\\\coloneqq \\\\mathbb{R}^n \\\\to \\\\mathbb{R}$, not identically zero, with $\\\\hat f(\\\\xi) \\\\geq 0$ for all $\\\\xi$ and $f(x) \\\\leq 0$ for all $|x| \\\\geq r$ for some $r>0$. Establish upper bounds for $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "46e6c69cb09f94fdc5f67083d0c513d63e9b07d5acc2ff59bc1c479e4e3ca50a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/13.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sphere_packing_uncertainty_principles/sphere_packing_uncertainty_principles.ipynb",
+    "notebook_hash": "5ce6c2d79fbaa9babd235cf69fbbc14247091baec041551ed3d79645088b179e",
+    "source": "local",
+    "code_cells": 9,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 14,
+    "title": "Hausdorff-Young Inequality",
+    "statement": "<p> For $1 \\\\leq p \\\\leq 2$, let $C(p)$ be the best constant such that $$ \\\\| \\\\hat f \\\\|_{L^{p'}(\\\\mathbb{R})} \\\\leq C(p) \\\\| f \\\\|_{L^p(\\\\mathbb{R})} $$ holds for all test functions $f \\\\colon \\\\mathbb{R} \\\\to \\\\mathbb{R}$. Here $p' \\\\coloneqq \\\\frac{p}{p-1}$ is the dual exponent of $p$. What is $C(p)$? </p>",
+    "page_hash": "1ba6026cb829469078afb2d71fc30ba0ae2d8457e1e9b520812820f8e9cc718a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/14.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/classical_inequalities/classical_inequalities.ipynb",
+    "notebook_hash": "b51091f45790eb89b72cd05c344febe7d7571f2370a7a90e1d77294c5eefc03d",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_candidate_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 15,
+    "title": "Gagliardo-Nirenberg Inequality",
+    "statement": "<p> Let $1 \\\\leq q \\\\leq \\\\infty$, and let $j$ and $m$ be non-negative integers such that $j < m$. Furthermore, let $1 \\\\leq r \\\\leq \\\\infty, p \\\\geq 1$ be real and $\\\\theta \\\\in [0, 1]$ such that the following relations hold: $$\\\\frac{1}{p} = j + \\\\theta \\\\left( \\\\frac{1}{r} - m \\\\right) + \\\\frac{1 - \\\\theta}{q}, \\\\quad \\\\frac{j}{m} \\\\leq \\\\theta < 1.$$ Let $C(j,p,q,r,m)$ be the best constant such that $$\\\\|D^j u\\\\|_{L^p(\\\\mathbb{R})} \\\\leq C(j,p,q,r,m) \\\\|D^m u\\\\|_{L^r(\\\\mathbb{R})}^\\\\theta \\\\|u\\\\|_{L^q(\\\\mathbb{R})}^{1-\\\\theta}$$ for all test functions $u$, where $D$ denotes the derivative operator $\\\\frac{d}{dx}$. Establish upper and lower bounds for $C(j,p,q,r,m)$ that are as strong as possible. </p>",
+    "page_hash": "e558f5ed9f1a91a3d918a3324b2f31a525e93a39f45cc3534939c7db50bcb31b",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/15.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/classical_inequalities/classical_inequalities.ipynb",
+    "notebook_hash": "b51091f45790eb89b72cd05c344febe7d7571f2370a7a90e1d77294c5eefc03d",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_candidate_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 16,
+    "title": "Special Case of Gagliardo-Nirenberg Inequality",
+    "statement": "<p> Let $2 < p < \\\\infty$. Let $C(p)$ denote the supremum of the quantities $$ Q(f) \\\\coloneqq \\\\frac{\\\\|f\\\\|_{L^p(\\\\mathbb{R})}^{4p}}{\\\\|f\\\\|_{L^2(\\\\mathbb{R})}^{2(p+2)} \\|f'\\|_{L^2(\\\\mathbb{R})}^{2(p-2)}}$$ for all smooth rapidly decaying $f$, not identically zero. Establish upper and lower bounds for $C(p)$ that are as strong as possible. </p>",
+    "page_hash": "49eae5bdb9746302e4ac7908df2ee052c77f4d3ff817fe128847f6db58bf64d6",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/16.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/classical_inequalities/classical_inequalities.ipynb",
+    "notebook_hash": "b51091f45790eb89b72cd05c344febe7d7571f2370a7a90e1d77294c5eefc03d",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_candidate_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 17,
+    "title": "Young's Convolution Inequality",
+    "statement": "<p> Let $1 \\\\leq p,q,r \\\\leq \\\\infty$ with $1/r + 1 = 1/p + 1/q$. Let $C(p,q,r)$ denote the supremum of the quantity $$ Q(f, g) \\\\coloneqq \\\\frac{\\\\|f * g\\\\|_r}{\\\\|f\\\\|_p \\\\|g\\\\|_q}$$ over all non-zero test functions $f,g$. What is $C(p,q,r)$? </p>",
+    "page_hash": "b6c37b7cf63391cf07ee10449d1f02359241ec9ed9ab43c1db411b2fc251c58a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/17.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/classical_inequalities/classical_inequalities.ipynb",
+    "notebook_hash": "b51091f45790eb89b72cd05c344febe7d7571f2370a7a90e1d77294c5eefc03d",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_candidate_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 18,
+    "title": "Hardy-Littlewood Maximal Inequality",
+    "statement": "<p> Let $C$ denote the best constant for which $$ \\\\left| \\\\{ x: \\\\sup_{h>0} \\\\frac{1}{2h} \\\\int_{x-h}^{x+h} f(y) dy \\\\geq \\\\lambda \\\\} \\\\right| \\\\leq \\\\frac{C}{\\\\lambda} \\\\int_\\\\mathbb{R} f(x) dx$$ for absolutely integrable non-negative $f \\\\colon \\\\mathbb{R} \\\\to \\\\mathbb{R}$. What is $C$? </p>",
+    "page_hash": "b99f1130ab0a8ff5c058a632c86db21935a147fb6afaa8a55af317dcd145f76a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/18.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/classical_inequalities/classical_inequalities.ipynb",
+    "notebook_hash": "b51091f45790eb89b72cd05c344febe7d7571f2370a7a90e1d77294c5eefc03d",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_candidate_score"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 19,
+    "title": "The Ovals Problem",
+    "statement": "Let $C$ denote the infimal value of $\\\\lambda_0(\\\\gamma)$, the least eigenvalue of the Schrödinger operator $$ H_\\\\gamma = -\\\\frac{d^2}{ds^2} + \\\\kappa^2(s) $$ associated with a simple closed convex curve $\\\\gamma$ parameterized by arclength and normalized to have length $2\\\\pi$, where $\\\\kappa(s)$ is the curvature. Obtain upper and lower bounds for $C$ that are as strong as possible.",
+    "page_hash": "db8b81c74c700e8c4e95a746926262d44150b7b12d6fc66334f29652b089df2a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/19.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/ovals_problem/ovals_problem.ipynb",
+    "notebook_hash": "5745654087376d544b6414ff0777452cb56f3d1f00dcca37decb07a79b1b71df",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "evaluate_curve",
+      "get_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 20,
+    "title": "Sendov's Conjecture",
+    "statement": "For each $n \\\\geq 2$, let $C(n)$ be the smallest constant such that for any complex polynomial $f$ of degree $n \\\\geq 2$ with zeros $z_1, \\\\dots, z_n$ in the unit disk and critical points $w_1, \\\\dots, w_{n-1}$, $$ \\\\max_{1 \\\\leq k \\\\leq n} \\\\min_{1 \\\\leq j \\\\leq n-1} |z_k - w_j| \\\\leq C(n). $$ Sendov conjectured that $C(n)=1$.",
+    "page_hash": "44acad617f6b79cc9bd4fa01e27ae0f314f1739cbe105f73041a9fa0cc8fe617",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/20.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sendov_conjecture/sendov_conjecture.ipynb",
+    "notebook_hash": "c97369a9e59a54a4a796dd10a426162736e8e636a0bf3c544dcf41ca45738121",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "calculate_extremal_family_penalty",
+      "evaluate",
+      "evaluate_sendov_conjecture",
+      "evaluate_sendov_conjecture_h"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 21,
+    "title": "Schmeisser's Conjecture",
+    "statement": "For each $n \\\\geq 2$, let $C(n)$ be the smallest constant such that for any complex polynomial $f$ of degree $n \\\\geq 2$ with zeros $z_1, \\\\dots, z_n$ in the unit disk and critical points $w_1, \\\\dots, w_{n-1}$, and for any nonnegative weights $l_1, \\\\dots, l_n \\\\geq 0$ satisfying $\\\\sum_{k=1}^n l_k = 1$, we have $$ \\\\min_{1 \\\\leq j \\\\leq n-1} \\\\left| \\\\sum_{k=1}^n l_k z_k - w_j \\\\right| \\\\leq C(n). $$ It was conjectured by Schmeisser that $C(n)=1$.",
+    "page_hash": "66dc2014661a6119d4542d59e3965e6ecc70411070f8e05569f459aabeb5f99d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/21.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/schmeisser_conjecture/schmeisser_conjecture.ipynb",
+    "notebook_hash": "a73bf76654c04105b1770c1119664748fc0cee43235403e0a19ac2888e40197c",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_extremal_family_penalty",
+      "evaluate",
+      "evaluate_construction",
+      "evaluate_construction_h"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 22,
+    "title": "Borcea's Conjecture",
+    "statement": "For any $1 \\\\leq p < \\\\infty$ and $n \\\\geq 2$, let $C(p,n)$ be the smallest constant such that for any complex polynomial $f$ of degree $n$ with zeroes $z_1,\\\\dots,z_n$ satisfying $$ \\\\frac{1}{n} \\\\sum_{i=1}^n |z_i|^p \\\\leq 1, $$ and every zero $f(\\\\zeta)=0$ of $f$, there exists a critical point $f'(\\\\xi) = 0$ of $f$ with $|\\\\xi - \\\\zeta| \\\\leq C(p,n)$. What is $C(p,n)$?",
+    "page_hash": "ba56c46c16e5e3455092809ee2e93657f59c51bec0a9a91acd8d9c8ec88ac003",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/22.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/borcea_conjecture/borcea_conjecture.ipynb",
+    "notebook_hash": "807fac8a5a32daabf5987725b6069bb609f1797eb515d946d3452ee9f05dcc10",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "calculate_extremal_family_penalty",
+      "evaluate",
+      "evaluate_construction",
+      "evaluate_sendov_conjecture_h"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 23,
+    "title": "Smale's Problem",
+    "statement": "For $n \\\\geq 2$, let $C(n)$ be the least constant such that for any polynomial $f$ of degree $n$, and any $z \\\\in \\\\mathbb{C}$ with $f'(z) \\\\neq 0$, there exists a critical point $f'(\\\\xi)=0$ such that $$ \\\\left|\\\\frac{f(z)-f(\\\\xi)}{z-\\\\xi}\\\\right| \\\\leq C(n) |f'(z)|. $$ Establish upper and lower bounds for $C(n)$ that are as strong as possible.",
+    "page_hash": "c2058fb5805e5686263dd189c8c41a0689a0025bb481f4f45ebca88a43253ad6",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/23.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/smale_problem/smale_problem.ipynb",
+    "notebook_hash": "6afba8bce2ea686a4d54e33b14b20e22f65b53c1d09414bb515de4274a4bd0aa",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "evaluate_smale_conjecture",
+      "evaluate_smale_conjecture_h",
+      "evaluate_smale_conjecture_jit"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 24,
+    "title": "de Bruin-Sharma Problem",
+    "statement": "For $n \\\\geq 4$, let $\\\\Omega(n)$ be the set of pairs $(\\\\alpha,\\\\beta) \\\\in \\\\mathbb{R}_+^2$ such that, whenever $P$ is a degree $n$ polynomial whose roots $z_1,\\\\dots,z_n$ sum to zero, and $\\\\xi_1,\\\\dots,\\\\xi_{n-1}$ are the critical points (roots of $P'$), that $$|\\\\xi_1|^4 + \\\\dots + |\\\\xi_{n-1}|^4 \\\\leq \\\\alpha (|z_1|^4 + \\\\dots + |z_n|^4) + \\\\beta (|z_1|^2 + \\\\dots + |z_n|^2)^2.$$ What is $\\\\Omega(n)$?",
+    "page_hash": "7c1ab63387bc22f8eac4ed506f0157147f1e092969e0ff29cd0f776a2ded4c00",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/24.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/de_bruijn_sharma_problem/de_bruijn_sharma_problem.ipynb",
+    "notebook_hash": "1fbcd6698363a0f4dec5255a9d0659e02561633f0645abcb2f01a440397c63a3",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_area_score",
+      "evaluate"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 25,
+    "title": "Crouzeix's Conjecture",
+    "statement": "Let $C$ be the smallest constant for which one has the bound $$ \\\\| p(A) \\\\|_{op} \\\\leq C \\\\sup_{z \\\\in W(A)} |p(z)| $$ for all $n \\\\times n$ square matrices $A$ and all polynomials $p$ with complex coefficients, where $\\\\| \\\\|_{op}$ is the operator norm and $$ W(A) \\\\coloneqq \\\\{ \\\\langle Ax, x \\\\rangle: \\\\|x\\\\| \\\\leq 1 \\\\}$$ is the numerical range of $A$. What is $C$? What polynomials $p$ attain the bound with equality?",
+    "page_hash": "06561d7ddb1d910aaab46f32e541679ab6e5fe87daa88e60bb64c7bdc2045c61",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/25.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/crouzeix_conjecture/crouzeix_conjecture.ipynb",
+    "notebook_hash": "b74efd9363c33704ecfa9c875aba9d95483b6b420941d0b36b6d85241f25aede",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "evaluate",
+      "evaluate_construction",
+      "evaluate_construction_h",
+      "evaluate_poly_at_point_njit",
+      "evaluate_polynomial_matrix_h",
+      "evaluate_polynomial_matrix_njit"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 26,
+    "title": "Sidorenko's Conjecture",
+    "statement": "A <em>graphon</em> is a symmetric measurable function $W \\\\colon [0,1]^2 \\\\to [0,1]$. Given a graphon $W$ and a finite graph $H = (V(H),E(H))$, the homomorphism density $t(H,W)$ is defined as $$ t(H,W) = \\\\int_{[0,1]^{V(H)}} \\\\prod_{\\\\{v,w\\\\} \\\\in E(H)} W(x_v,x_w)\\ \\\\prod_{v \\\\in V(H)} dx_v.$$ For a finite bipartite graph $H$, let $C(H)$ denote the least constant for which $$t(H, W) \\\\geq t(K_2, W)^{C(H)}$$ holds for all graphons $W$, where $K_2$ is the complete graph on two vertices. What is $C(H)$?",
+    "page_hash": "5e24522d524865be0808605692e5d35b59d589376c82103cb85eb6ca2fc9dfe9",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/26.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sidorenko_conjecture/sidorenko_conjecture.ipynb",
+    "notebook_hash": "0e431d92a9a7218503d1ba9ec72617a5f99742bc535cdea2501a9faa10f3f11e",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "score_weighted",
+      "score_weighted_h"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 27,
+    "title": "The Prime Number Theorem",
+    "statement": "Let $\\\\pi(x)$ denote the number of primes less than or equal to $x$, and let $C^- \\\\leq C^+$ denote the quantities $$ C^- \\\\coloneqq \\\\liminf_{x \\\\to \\\\infty} \\\\frac{\\\\pi(x)}{x/\\\\log x}$$ and $$ C^+ \\\\coloneqq \\\\limsup_{x \\\\to \\\\infty} \\\\frac{\\\\pi(x)}{x/\\\\log x}.$$ What are $C^-$ and $C^+$?",
+    "page_hash": "0e63e2b650f3298232f2cde14927baa9f15638954c79b115f20cb4f9124732c8",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/27.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/prime_number_theorem/prime_number_theorem.ipynb",
+    "notebook_hash": "a66dd0674ace2a3e0771779b92292ce577f21bdb5af0b310b6456b322e59fbba",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "evaluate_partial_function",
+      "evaluate_partial_function_vectorized_numba"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 28,
+    "title": "Golay's Merit Factor",
+    "statement": "For $n \\\\geq 1$, let $\\\\mathbb{U}_{n}$ denote the set of polynomials $p(z)$ of degree $n$ with coefficients $\\\\pm 1$. Define $$ C^-(n) \\\\coloneqq \\\\max_{p \\\\in \\\\mathbb{U}_{n}} \\\\left(\\min_{|z|=1}\\\\frac{|p(z)|}{\\\\sqrt{n+1}}\\\\right) $$ $$ C^+(n) \\\\coloneqq \\\\min_{p \\\\in \\\\mathbb{U}_{n}}\\\\left(\\\\max_{|z|=1}\\\\frac{|p(z)|}{\\\\sqrt{n+1}}\\\\right) $$ $$ C^w(n) \\\\coloneqq \\\\min_{p \\\\in \\\\mathbb{U}_{n}}\\\\left(\\\\max_{|z|=1}\\\\frac{|p(z)|}{\\\\sqrt{n+1}} - \\\\min_{|z|=1}\\\\frac{|p(z)|}{\\\\sqrt{n+1}}\\\\right) $$ $$ C^4(n) \\\\coloneqq \\\\min_{p \\\\in \\\\mathbb{U}_{n}} \\\\frac{(n+1)^2}{\\\\int_0^1 |p(e^{2\\\\pi \\\\theta})|^4\\ d\\\\theta - (n+1)^2} $$ (The quantity being minimized for $C^4(n)$ is known as <em>Golay's merit factor</em> for $p$.) What is the behavior of $C^-(n)$, $C^+(n)$, $C^w(n)$, $C^4(n)$ as $n \\\\to \\\\infty$?",
+    "page_hash": "bdf43f5b97b550f6db3a0c56c0d78fb70f37db08b25b0758da1c35ecae4e9823",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/28.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/flat_polynomials/flat_polynomials.ipynb",
+    "notebook_hash": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "get_c_minus_score",
+      "get_c_plus_score"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 29,
+    "title": "Block Stacking Problem",
+    "statement": "Let $n \\\\geq 1$. Let $C(n)$ be the largest displacement that the $n^{\\\\mathrm{th}}$ block in a stack of identical rigid rectangular blocks of width $1$ can be displaced horizontally over the edge of a table, with the stack remaining stable. More mathematically, $C(n)$ is the supremum of $x_n$ where $0 = x_0 \\\\leq x_1 \\\\leq \\\\dots\\\\leq x_n$ are real numbers subject to the constraints $$ \\\\frac{x_{i+1}+\\\\dots+x_n}{n-i} < x_i + \\\\frac{1}{2}$$ for all $0 \\\\leq i < n$. What is $C(n)$?",
+    "page_hash": "a226dde8bb2ac7b86a62e307337854bc4a7712172033f94bbfe54d73f5a37293",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/29.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/block_stacking_problem/block_stacking_problem.ipynb",
+    "notebook_hash": "40641dcf12769a25ecb90b66c4491243aee36f909ad1cc1a975051d5007214d0",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "get_positions_score",
+      "get_score_of_algorithm"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 30,
+    "title": "The Arithmetic Kakeya Conjecture",
+    "statement": "For each slope $r \\in \\\\mathbb{R} \\\\cup \\\\{\\\\infty\\\\}$ define the projection $\\\\pi_r : \\\\mathbb{R}^2 \\\\to \\\\mathbb{R}$ by $\\\\pi_r(a,b) = a + rb$ for $r \\\\neq \\\\infty$ and $\\\\pi_\\\\infty(a,b)=b$. Given a set $r_1,\\\\dots,r_k, r_\\\\infty$ of distinct slopes, we let $C(\\\\{r_1,\\\\dots,r_k\\\\}; r_\\\\infty)$ be the smallest constant for which the following is true: if $X,Y$ are discrete random variables (not necessarily independent) taking values in a finite set of reals, then $$ {\\\\mathbf H}(\\\\pi_{r_\\\\infty}(X,Y)) \\\\leq C(\\\\{r_1,\\\\dots,r_k\\\\}; r_\\\\infty) \\\\max_{i=1,\\\\dots,k} {\\\\mathbf H}(\\\\pi_{r_i}(X,Y)),$$ where $ {\\\\mathbf H}(X) = -\\\\sum_{x} P(X = x) \\\\log(P(X=x))$ is the entropy of a random variable and $x$ ranges over the values taken by $X$. The <em>arithmetic Kakeya conjecture</em> asserts that $C(\\\\{r_1,\\\\dots,r_k\\\\}; r_\\\\infty)$ can be made arbitrarily close to $1$.",
+    "page_hash": "c8dc45f65746f99927ea8d3ebf0389d7cecc179ca9285b08e54e526a6f9e5493",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/30.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/arithmetic_kakeya_conjecture/arithmetic_kakeya_conjecture.ipynb",
+    "notebook_hash": "59525c28704a5890c3e24f426a0179bb8e5aa0371896d203869b19f234a5cbb9",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "calculate_entropy",
+      "calculate_joint_entropy",
+      "calculate_slope_entropy",
+      "evaluate_sum_diff_conjecture",
+      "evaluate_sum_diff_conjecture_hidden"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 31,
+    "title": "Furstenberg-Sárközy Problem",
+    "statement": "If $k, m \\\\geq 2$ and $N \\\\geq 1$, let $C(k,N)$ (resp. $C(k,\\\\Z/M\\\\Z)$) denote the size of the largest subset of $\\{1,\\\\dots,N\\}$ that does not contain any two elements that differ by a perfect $k^{\\\\mathrm{th}}$ power. Establish upper and lower bounds for $C(k,N)$ and $C(k,\\\\Z/M\\\\Z)$ that are as strong as possible.",
+    "page_hash": "5c28f361faddb03c635cf099c1cb8b45ea331d025a371d9afb781fd3abd1ca5d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/31.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/furstenberg_sarkozy_problem/furstenberg_sarkozy_problem.ipynb",
+    "notebook_hash": "7c4d8bd99a9b46f4cf877424b6603304ac663366f447f4646e0e89279bd7397e",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 32,
+    "title": "Spherical Designs",
+    "statement": "A spherical $t$-design on the $d$-dimensional sphere $S^d \\\\subset \\\\R^{d+1}$ is a finite set of points $X \\\\subset S^d$ such that for any polynomial $P$ of degree at most $t$, the average value of $P$ over $X$ is equal to the average value of $P$ over the entire sphere $S^d$. For each $t \\\\in \\\\mathbb{N}$, let $C(d,t)$ be the minimal number of points in a spherical $t$-design. Establish upper and lower bounds on $C(d,t)$ that are as strong as possible.",
+    "page_hash": "c1d6aa9cdffad09f00fdd9c733aa52c24fdd6a649692beae6a805899529ab481",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/32.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/spherical_t_designs/spherical_t_designs.ipynb",
+    "notebook_hash": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "_calculate_pair_error_contribution_for_k",
+      "calculate_design_score"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 33,
+    "title": "The Thomson Problem",
+    "statement": "<p>For any $N>1$, let $C(N)$ denote the infimum of the Coulomb energy $$ E(z_1,\\\\ldots,z_N) \\\\coloneqq \\\\sum_{1 \\\\leq i < j \\\\leq N} \\\\frac{1}{\\\\|z_i - z_j\\\\|} $$ where $z_1, \\\\dots, z_N$ ranges over the unit sphere $\\\\mathbb{S}^2$. Establish upper and lower bounds on $C(N)$ that are as strong as possible. What type of configurations $z_1,\\\\dots,z_N$ come close to achieving the infimal (ground state) energy?</p>",
+    "page_hash": "9e9b1a714e31d03d85fc118ebf271fda0ee7b45b04e299349e4b0e822881fc10",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/33.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/thomson_problem/thomson_problem.ipynb",
+    "notebook_hash": "c0171419f891ce81a9a112ce57ec2c8870724e803487e1600064621b08a49671",
+    "source": "local",
+    "code_cells": 6,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 34,
+    "title": "Tammes problem",
+    "statement": "<p> For $N \\\\geq 2$, let $C(N)$ denote the maximal value of the energy $$E(z_1,\\\\dots,z_N) \\\\coloneqq \\\\min_{1 \\\\leq i < j \\\\leq N} \\\\|z_i-z_j\\\\|$$ where $z_1,\\\\dots,z_N$ range over points in $\\\\mathbb{S}^2$. Establish upper and lower bounds on $C(N)$ that are as strong as possible. What type of configurations $z_1,\\\\dots,z_N$ come close to achieving the maximal energy? </p>",
+    "page_hash": "0013bad821be12af5008d59d3da0e840c68d3ae429afd047622ee734136e2c57",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/34.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/tammes_problem/tammes_problem.ipynb",
+    "notebook_hash": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+    "source": "local",
+    "code_cells": 6,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 35,
+    "title": "Packing in a dilate",
+    "statement": "<p> For any $n \\\\geq 1$ and a geometric shape $P$ (e.g. a polygon, a polytope or a sphere), let $C(n, P)$ denote the smallest scale $s$ such that one can place $n$ identical copies of $P$ with disjoint interiors inside another copy of $P$ scaled up by a factor of $s$. Establish lower and upper bounds for $C(n, P)$ that are as strong as possible. </p>",
+    "page_hash": "e9ad9635b199548429a5f3b8d0b01afc82a4d44bc9f17a73b71d5aa03803b32d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/35.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/packing_unit_cubes/packing_unit_cubes.ipynb",
+    "notebook_hash": "a260a6a7a75da3d1bf3242483beb2fce902b995fc5c34ca87e9573af5c7c2326",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "calculate_bounding_box_side",
+      "calculate_packing_score_cubes_3d",
+      "check_intersection",
+      "generate_crystalline_checkerboard_placements"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 36,
+    "title": "Circle packing in a square / rectangle",
+    "statement": "<p> For any $n \\\\geq 1$, let $C(n)$ denote the largest sum $\\\\sum_{i=1}^n r_i$ of radii such that one can place $n$ disjoint open disks of radius $r_1,\\\\dots,r_n$ inside the unit square, and let $C'(n)$ denote the largest sum $\\\\sum_{i=1}^n r_i$ of radii such that one can place $n$ disjoint open disks of radius $r_1,\\\\dots,r_n$ inside a rectangle of perimeter $4$. Establish upper and lower bounds for $C(n)$ and $C'(n)$ that are as strong as possible. </p>",
+    "page_hash": "7d2b14a0b7cecff708531b79a1e07bcd6f0e18bdb506d87555ee59a81897743c",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/36.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/packing_circles_max_sum_of_radii/packing_circles_max_sum_of_radii.ipynb",
+    "notebook_hash": "e7a304378a5ca80c74f94f5060a9f5db953767af850834513fd797e3306a935e",
+    "source": "local",
+    "code_cells": 13,
+    "scoring_name_hints": [
+      "check_construction",
+      "check_construction_rectangle"
+    ],
+    "upstream_status": "former_record"
+  },
+  {
+    "id": 37,
+    "title": "The hypergraph Turán number of the tetrahedron",
+    "statement": "<p> Let $C$ be the largest quantity such that, as $n \\\\to \\\\infty$, one can locate a $3$-uniform hypergraph on $n$ vertices and at least $(C-o(1)) \\\\binom{n}{3}$ edges that contains no copy of the tetrahedron $K^{(3)}_4$. What is $C$? </p>",
+    "page_hash": "ff6148cc55febfea2d9938f11e565a001d99a2d3c4f49cb5381ceed62be15de9",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/37.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/hypergraph_turan_tetrahedron/hypergraph_turan_tetrahedron.ipynb",
+    "notebook_hash": "a0ad9476a4a09ebb2d437aee9c315e57197411ebd8bff7ebabc00878ea27d28c",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "evaluate_sequences",
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 38,
+    "title": "Factoring $N!$ into $N$ numbers",
+    "statement": "<p> For a natural number $N$, let $C(N)$ be the largest quantity such that $N!$ can be factored into $N$ factors that are greater than or equal to $C(N)$ (see <a href=\"https://oeis.org/A034258\">OEIS A034258</a>). Establish upper and lower bounds on $C(N)$ that are as strong as possible. </p>",
+    "page_hash": "9be90720cd45ae53a49dd14f2d20f927d4eced918dd5088457955d3b88ffd280",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/38.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/factoring_n_factorial/factoring_n_factorial.ipynb",
+    "notebook_hash": "2984cf6f09dbd964dd7619b4b81c0c34f95f76c3e8b1dc20bb0a646aff630d07",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_second_smallest_group_product",
+      "calculate_smallest_group_product",
+      "evaluate"
+    ],
+    "upstream_status": "former_record"
+  },
+  {
+    "id": 39,
+    "title": "Beat the average game",
+    "statement": "<p> Let $C$ denote the quantity $$C \\\\coloneqq \\\\sup_{\\\\mu} \\\\mathbb{P}[X_1 + X_2 + X_3 < 2X_4]$$ where $\\\\mu$ ranges over probability measures on $[0, \\\\infty)$ and let $X_1, \\\\ldots, X_4 \\\\sim \\\\mu$ are independent random variables with law $\\\\mu$. Establish upper and lower bounds on $C$ that are as strong as possible. </p>",
+    "page_hash": "d5a629197d336261ebdb08b0bde50da50cbb46cd43f63eb67d547d4c22d1bcea",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/39.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/beat_the_average_game/beat_the_average_game.ipynb",
+    "notebook_hash": "5e2dcd69aff44894d573e1ab366acdc1319be551b52f00bc9ff126a53dac9fb7",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 40,
+    "title": "Erdős discrepancy problem",
+    "statement": "<p> The discrepancy of a sign pattern $a_1,\\\\dots,a_N \\\\in \\\\{-1,+1\\\\}$ is the maximum value of $|a_d + a_{2d} + \\\\dots + a_{kd}|$ for homogeneous progressions $d,\\\\dots,kd$ in $\\\\{1,\\\\dots,N\\\\}$. For any $D \\\\geq 1$, let $C(D)$ denote the largest $N$ for which there exists a sign pattern $a_1,\\\\dots,a_N$ of discrepancy at most $C$. Establish upper and lower bounds on $C(D)$ that are as strong as possible. </p>",
+    "page_hash": "e41a4663958fdddc2682f8deed1601f12029b6da9e51792439335ecd7ef2201a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/40.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/erdos_discrepancy_problem/erdos_discrepancy_problem.ipynb",
+    "notebook_hash": "b30d5bec44332a4137d6626f8838161ae9feafe54f0b4673d2bd642c3f71d3ef",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_discrepancy",
+      "calculate_discrepancy_score",
+      "evaluate"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 41,
+    "title": "Points on sphere maximizing the volume",
+    "statement": "<p> For any $n \\\\geq 4$, Let $C(n)$ denote the maximum volume of a polyhedron with $n$ vertices that all lie on the unit sphere $\\\\mathbb S^2$. What is $C(n)$? Which polyhedra attain the maximum volume? </p>",
+    "page_hash": "336861a072b8535f06a28cc629277da6745fc7a0a70ee03f211f6f0b01000364",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/41.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/points_on_sphere_max_volume/points_on_sphere_max_volume.ipynb",
+    "notebook_hash": "b93a3c94187f37573c603d660357590f9120242bf60bc3a11def13202c8b3661",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_polytope_volume"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 42,
+    "title": "Sum-difference problem I",
+    "statement": "<p> Let $C$ be the least constant such that $$ |A+A|/|A| \\\\leq (|A-A|/|A|)^{C}$$ for any non-empty finite set $A$ of integers. Establish upper and lower bounds for $C$ that are as strong as possible. </p>",
+    "page_hash": "c387323f1cde58662e7a560904d9dcd41a224670732c371540030d8574ce0270",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/42.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sums_differences_problems/sums_differences_problems.ipynb",
+    "notebook_hash": "1e414e3b04d4b7501da1472082bece3f29990ab2bf45c9a30519b1f9f9650a83",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate_dilatation_ratio",
+      "get_score",
+      "get_score_numba"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 43,
+    "title": "Sum-difference problem II",
+    "statement": "<p> Let $C$ be the least constant such that $$ |A-A| \\\\leq |A+A|^{C}$$ for any non-empty finite set $A$ of integers. Establish upper and lower bounds for $C$ that are as strong as possible. </p>",
+    "page_hash": "2f4f0fe01a2c3065e5173e85060a346146dca33c91ec5aa6ebd6e66bef44fa2d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/43.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sum_difference_problem_ii/sum_difference_problem_ii.ipynb",
+    "notebook_hash": "a8c0322806b3edf362bd9172e56936d73f3d3ad798d9b2c4b432cb146d86580c",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate",
+      "get_score",
+      "get_score_numba"
+    ],
+    "upstream_status": "worse_than_record"
+  },
+  {
+    "id": 44,
+    "title": "Sum-difference problem III",
+    "statement": "<p> Let $C$ be the supremum of all constants such that there exist arbitrarily large finite sets of integers $A,B$ with $|A+B| \\\\lesssim |A|$ and $|A-B| \\\\gtrsim |A|^{C}$. Establish upper and lower bounds for $C$ that are as strong as possible. </p>",
+    "page_hash": "76c959de7c5b16b93c54865706749e509e3079cd4c6d9b874e023457dc6bfb42",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/44.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/sums_differences_problems/sums_differences_problems.ipynb",
+    "notebook_hash": "1e414e3b04d4b7501da1472082bece3f29990ab2bf45c9a30519b1f9f9650a83",
+    "source": "local",
+    "code_cells": 10,
+    "scoring_name_hints": [
+      "evaluate_dilatation_ratio",
+      "get_score",
+      "get_score_numba"
+    ],
+    "upstream_status": "former_record"
+  },
+  {
+    "id": 45,
+    "title": "Sum-product problems",
+    "statement": "<p> Given a natural number $N$ and a ring $R$ of size at least $N$, let $C(R, N)$ denote the least possible value of $\\\\max(|A+A|, |A \\\\cdot A|)$ where $A$ ranges over subsets of $R$ of cardinality $N$. Establish upper and lower bounds for $C(R, N)$ that are as strong as possible. </p>",
+    "page_hash": "bacde1f9b91f9ff005a066a4eaa38403040177ad21efc70c609848eb61823802",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/45.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/finite_field_sum_product_problem/finite_field_sum_product_problem.ipynb",
+    "notebook_hash": "feeb2e1b6d77e3146863ab5cfc8b2588cc7575fb92745c4ce72747575043adaf",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "_calculate_sum_prod_numba",
+      "calculate_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 46,
+    "title": "Minimal triangle density in graphs",
+    "statement": "<p> For $0 \\\\leq \\\\rho \\\\leq 1$, let $C(\\\\rho)$ denote the largest quantity such that any graph on $n$ vertices and $(\\\\rho+o(1)) \\\\binom{n}{2}$ edges will have at least $(C(\\\\rho)-o(1)) \\\\binom{n}{3}$ triangles. What is $C(\\\\rho)$? </p>",
+    "page_hash": "a69cc1fdb1e113df11aa2d2f7b170567bbead5c05957af3f102791d35ff9360f",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/46.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/edges_vs_triangles/edges_vs_triangles.ipynb",
+    "notebook_hash": "f4db3301d6fa8a59b833127230dd3afce8392ae1240e0806b6213c90a693706c",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "calculate_g3_vectorized",
+      "get_score"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 47,
+    "title": "Matrix multiplications and AM-GM inequalities",
+    "statement": "<p> For positive-semidefinite $d \\\\times d$ matrices $A_1, \\\\ldots, A_n$ and any unitarily invariant norm $|||\\\\cdot|||$ (including the operator norm and Schatten $p$-norms) and $m \\\\leq n$, define $$ C(n,m,d) \\\\coloneqq \\\\inf \\\\frac{ \\\\frac{1}{n^m} \\\\sum_{j_1, j_2, \\\\ldots, j_m = 1}^{n} |||A_{j_1}A_{j_2}\\\\ldots A_{j_m}|||}{ \\\\frac{(n-m)!}{n!} \\\\sum_{\\\\substack{j_1, j_2, \\\\ldots, j_m = 1 \\\\\\\\ \\\\text{all distinct}}}^{n} |||A_{j_1}A_{j_2}\\\\ldots A_{j_m}|||} $$ where the infimum is taken over all matrices $A_1,\\\\dots,A_n$ and invariant norms $|||\\\\cdot|||$. What is $C(n,m,d)$? </p>",
+    "page_hash": "54a78ae38872c1b0bd9a74c5e621643d89fec886773de0e138cd414e52be3f82",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/47.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/matrix_multiplication_amgm/matrix_multiplication_amgm.ipynb",
+    "notebook_hash": "e6431b11d84e1747e5cd471b7f4b467dad2912783da8d04f6db64a1e3bc33216",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 48,
+    "title": "Heilbronn problem in a fixed bounding box",
+    "statement": "<p> For any $n \\\\geq 3$ and any convex body $K$ in the plane, let $C(n,K)$ be the largest quantity such that in every configuration of $n$ points in $K$, there exists a triple of points determining a triangle of area at most $C(n,K)$ times the area of $K$. Establish upper and lower bounds on $C(n,K)$. </p>",
+    "page_hash": "6b17136dc53788a0c919e428e8aaef0d9d825cd332939d930cf6607a8023912d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/48.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 49,
+    "title": "Heilbronn problem in an arbitrary convex bounding box",
+    "statement": "<p> For any $n \\\\geq 3$ let $C(n)$ be the largest quantity such that in every configuration of $n$ points in the plane, there exists a triple of points determining a triangle of area at most $C(n)$ times the area of their convex hull. Establish upper and lower bounds on $C(n)$. </p>",
+    "page_hash": "534da6cc9c9c300d10c7deb671be23a10522a8261c52e3e343de77bf2f319b37",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/49.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 50,
+    "title": "Max to min ratios",
+    "statement": "<p> Let $n,d \\\\geq 2$. Let $C(d,n)$ denote the largest quantity such that, given any $n$ distinct points $x_1,\\\\dots,x_n$ in $\\\\R^d$, the maximum distance $\\\\max_{1 \\\\leq i < j \\\\leq n} \\\\|x_i-x_j\\\\|$ between the points is at least $C(d,n)$ times the minimum distance $\\\\min_{1 \\\\leq i < j \\\\leq n} \\\\|x_i-x_j\\\\|$. Establish upper and lower bounds for $C(d,n)$. What are the configurations that attain the minimal ratio between the two distances? </p>",
+    "page_hash": "67244e697c8a4705dace5530c26c9e1a987a7fc33eaa47e288519e592d4f1d32",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/50.html",
+    "notebook": "https://colab.research.google.com/github/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+    "notebook_hash": "2cce2543e48c89aa3e91614272a698a0147dd2548ea11cf92f1292b7435d38ff",
+    "source": "external",
+    "code_cells": 92,
+    "scoring_name_hints": [
+      "check_inside_triangle",
+      "verify_circles",
+      "verify_circles_disjoint",
+      "verify_construction",
+      "verify_hermite_combination",
+      "verify_sequence",
+      "verify_sphere_packing",
+      "verify_tensor_decomposition"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 51,
+    "title": "Erdős–Gyárfás conjecture",
+    "statement": "<p> Let $G$ be a finite graph with minimum degree at least $3$. Must $G$ contain a cycle of length $2^k$ for some $k \\\\geq 2$? </p>",
+    "page_hash": "160baf6b2a7b68ab43cb8e169fabb279f79f78a35d8d9775caacae0bf5229940",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/51.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/erdos_gyarfas_conjecture/erdos_gyarfas_conjecture.ipynb",
+    "notebook_hash": "ca6da959c9fa009e1dcbb36c020be584d596880128d16ac1f2272dea08ce3b65",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_score",
+      "calculate_score_hidden",
+      "evaluate"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 52,
+    "title": "Erdős squarefree problem",
+    "statement": "<p> For any natural number $N$, let $C(N)$ denote the largest cardinality of a subset $A$ of $\\\\{1,\\\\dots,N\\\\}$ with the property that $ab+1$ is square-free for all $a,b \\\\in A$. Establish upper and lower bounds for $C(N)$ that are as strong as possible. </p>",
+    "page_hash": "31371eb69cb0b9308235240154719036bd8a5337d48c2f6a65ab03d53def9320",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/52.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/erdos_squarefree_problem/erdos_squarefree_problem.ipynb",
+    "notebook_hash": "4b80f630b98d279586a69f928e200a2323db3d2d521159315df1d9db99d20dc8",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_score",
+      "evaluate"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 53,
+    "title": "Equidistant points in convex polygons",
+    "statement": "<p> Is it true that every convex polygon has a vertex with no other 4 vertices equidistant from it? </p>",
+    "page_hash": "608b53f2e266fbdc7a73275ebef023c5037aff04e276474524fa7906ee3f180b",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/53.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/equidistant_points_in_convex_polygons/Equidistant_points_in_convex_polygons.ipynb",
+    "notebook_hash": "aec48a4334aaa1a5ceb342677e5ee34a5a4f0fc08da4b58a38f44f3eb7ef9188",
+    "source": "local",
+    "code_cells": 8,
+    "scoring_name_hints": [
+      "calculate_polygon_score",
+      "calculate_polygon_score_hidden",
+      "calculate_polygon_score_new",
+      "calculate_single_vertex_score",
+      "calculate_vertex_error",
+      "evaluate"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 54,
+    "title": "Pairwise touching cylinders",
+    "statement": "<p> Is it possible for seven infinite circular cylinders $C_1,\\\\dots,C_7$ of unit radius to touch all the others? </p>",
+    "page_hash": "834fc2d23c51eb1dc6b5d0f7292c0ccadff7c7d37d24f6c2101c653c0f23a10c",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/54.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/kissing_cylinders/kissing_cylinders.ipynb",
+    "notebook_hash": "d36aa867912149024c0da16eea5b2d3f73af805d2049d86892c92b26b17cd51a",
+    "source": "local",
+    "code_cells": 6,
+    "scoring_name_hints": [
+      "calculate_arrangement_score_hidden",
+      "calculate_arrangement_score_numba"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 55,
+    "title": "Erdős squares in a square problem",
+    "statement": "<p> For any natural $n$, let $C(n)$ denote the maximum possible sum of side lengths of $n$ squares with disjoint interiors contained inside a unit square. Obtain upper and lower bounds for $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "4af0f020e158afae5e92e9cb7f6a7b22acf43dceece09104292b32da616b21e4",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/55.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/erdos_squares_in_a_square/erdos_squares_in_a_square.ipynb",
+    "notebook_hash": "d580a240a7e12a6c86bc4ba32a02cc936a366b700c7742ed6e5b0f3f6f3806d6",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_packing_score",
+      "check_constraints_and_calculate_score_numba",
+      "evaluate"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 56,
+    "title": "Good asymptotic constructions of Szemerédi--Trotter",
+    "statement": "<p> If $n,m$ are natural numbers, let $C(n,m)$ denote the maximum number of incidences that are possible between $n$ points and $m$ lines in the plane. Establish upper and lower bounds on $C(n,m)$ that are as strong as possible. </p>",
+    "page_hash": "6028102edca2433e37ae7a8802d006ac134d1453942c00a0a0476bef8a8cf8a7",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/56.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/szemeredi_trotter_constructions/szemeredi_trotter_constructions.ipynb",
+    "notebook_hash": "31ca91b203362b2172bfdbad1b2e5da6e4c7df5e45a504447783891f89217d9f",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "calculate_score",
+      "calculate_score_numba"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 57,
+    "title": "Rudin problem for polynomials",
+    "statement": "<p> Let $d \\\\geq 2$ and $D \\\\geq 1$. For $p \\\\in \\\\{4,\\\\infty\\\\}$, let $C^p(d,D)$ be the maximum of the ratio $$ \\\\frac{\\\\|u\\\\|_{L^p({\\\\mathbb S}^d)}}{\\\\|u\\\\|_{L^2({\\\\mathbb S}^d)}}$$ where $u$ ranges over (real) spherical harmonics of degree $D$ on the $d$-dimensional sphere $\\\\mathbb S^d$, which we normalize to have unit measure. Establish upper and lower bounds on $C^p(d,D)$ that are as strong as possible. </p>",
+    "page_hash": "e41c18dcf0044a9588f0d9dfd0f03f010870ab8f01d9cc611ff2eacefc45a3f8",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/57.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/rudin_problem/rudin_problem.ipynb",
+    "notebook_hash": "a0ddd08b5e570cf075e76049c24c64dcaf2146ce9ac37866c44b62b720212c64",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "calculate_norm_ratio_analytical",
+      "evaluate",
+      "get_score"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 58,
+    "title": "Erdős--Szekeres Happy Ending problem",
+    "statement": "<p> For $k \\\\geq 3$, let $C(k)$ be the smallest integer such that every set of $C(k)$ points in the plane in general position contains a convex $k$-gon. Obtain upper and lower bounds for $C(k)$ that are as strong as possible. </p>",
+    "page_hash": "fad463b4f9de97726b9862ca9fe2d8b2d9e2b7196abaec1dba24d55143f3d3d1",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/58.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/erdos_szekeres_happy_ending_problem/erdos_szekeres_happy_ending_problem.ipynb",
+    "notebook_hash": "4ea2866c2960a11dc7953f396b6acad5a2d8415624333a3ecf59f98185a55321",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "calculate_score",
+      "calculate_score_numba"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 59,
+    "title": "Subsets of the grid with no isosceles triangles",
+    "statement": "<p> For $n$ a natural number, let $C(n)$ denote the size of the largest subset of $[n]^2 = \\\\{1,\\\\dots,n\\\\}^2$ that does not contain a (possibly flat) isosceles triangle. In other words, $$C(n) \\\\coloneqq \\\\max_{S\\\\subset [n]^2}\\\\{|S|: a,b,c\\\\in S \\\\text{ distinct} \\\\implies \\\\|a-b\\\\| \\\\neq \\\\|b-c\\\\|\\\\}.$$ Obtain upper and lower bounds for $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "b7ab2d01acdb79e46872cac716b84c6310cb678d870fc317696c2001fabf0dd3",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/59.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/subsets_of_the_grid_with_no_isosceles_triangles/subsets_of_the_grid_with_no_isosceles_triangles.ipynb",
+    "notebook_hash": "653accd24369672f1cc757b203dae311f1489895a1cb8e6242d3308fe657891d",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "check_add_group",
+      "verify_construction"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 60,
+    "title": "The no 5 on a sphere problem",
+    "statement": "<p> For $n$ a natural number, let $C(n)$ denote the size of the largest subset of $[n]^3 = \\\\{1,\\\\dots,n\\\\}^3$ such that no 5 points lie on a sphere or a plane. Obtain upper and lower bounds for $C(n)$ that are as strong as possible. </p>",
+    "page_hash": "0c77502c6361596d1866f8b4c8cc839919ce19eee9f62e62e9fd137e0e76448e",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/60.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+    "notebook_hash": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+    "source": "local",
+    "code_cells": 8,
+    "scoring_name_hints": [
+      "verify_3d_construction"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 61,
+    "title": "The Ring Loading Problem",
+    "statement": "<p> Let $C$ be the infimum of all reals $\\\\alpha$ for which the following statement holds: for all positive integers $m$ and nonnegative reals $u_1, \\\\ldots, u_m$ and $v_1, \\\\ldots, v_m$ with $u_i + v_i \\\\leq 1$, there exist $z_1, \\\\ldots, z_m$ such that for every $k$, we have $z_k \\\\in \\\\{v_k, -u_k\\\\}$, and $$\\\\left|\\\\sum_{i=1}^k z_i - \\\\sum_{i=k+1}^m z_i\\\\right|\\\\leq \\\\alpha.$$ Obtain upper and lower bounds on $C$ that are as strong as possible. </p>",
+    "page_hash": "94f9081ea0678e8511a5f8a4111d26e1c5bcf5fbaca77452ea44c810e58bd540",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/61.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/ring_loading_problem/ring_loading_problem.ipynb",
+    "notebook_hash": "360ec04a8fa80654d54f4a32c9c31377ae2b78505444aa454161590dad2f7003",
+    "source": "local",
+    "code_cells": 4,
+    "scoring_name_hints": [
+      "get_score"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 62,
+    "title": "The moving sofa problem",
+    "statement": "<p> Define $C$ to be the largest area of a connected bounded subset $S$ of $\\\\R^2$ that can continuously pass through an $L$-shaped corner of unit width (e.g., $[0,1] \\\\times [0,+\\\\infty) \\\\cup [0,+\\\\infty) \\\\times [0,1]$). What is $C$? </p>",
+    "page_hash": "89fa7520206a164fe6dbe31c00724de565fa80b1092faf3e8fb8498cd59afd84",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/62.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/the_2d_moving_sofa/the_2d_moving_sofa.ipynb",
+    "notebook_hash": "8e418dcaf572c0334a8b21040e22b570a23d2b3f64450f9a8a00a0756c145299",
+    "source": "local",
+    "code_cells": 11,
+    "scoring_name_hints": [
+      "calculate_intersection_area",
+      "evaluate"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 63,
+    "title": "The ambidextrous moving sofa problem",
+    "statement": "<p> Define $C$ to be the largest area of a connected planar shape $C$ that can continuously pass through both a left-turning and right-turning L-shaped corner of unit width (e.g., both $[0,1] \\\\times [0,+\\\\infty) \\\\cup [0,+\\\\infty) \\\\times [0,1]$ and $[0,1] \\\\times [0,+\\\\infty) \\\\cup (-\\\\infty,1] \\\\times [0,1]$). What is $C$? </p>",
+    "page_hash": "2ea7bb0f780aa31148c300ef2d890a2c76aa75cc12f09a719d9a8863e8d20d9d",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/63.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/the_2d_moving_sofa/the_2d_moving_sofa.ipynb",
+    "notebook_hash": "8e418dcaf572c0334a8b21040e22b570a23d2b3f64450f9a8a00a0756c145299",
+    "source": "local",
+    "code_cells": 11,
+    "scoring_name_hints": [
+      "calculate_intersection_area",
+      "evaluate"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 64,
+    "title": "The three-dimensional moving sofa problem with two perpendicular turns",
+    "statement": "<p> Define $C$ to be the largest volume of a connected bounded subset $S_3$ of $\\\\R^3$ that can continuously pass through a three-dimensional snake-shaped corridor with a unit square cross-section, consisting of two turns in the $x-y$ and $y-z$ planes that are far apart. What is $C$? </p>",
+    "page_hash": "0c6ed4813ee0423dd5de551639d3b107b4f376ae136c8dfcb984346625b2ee3f",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/64.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/the_3d_moving_sofa/the_3d_moving_sofa.ipynb",
+    "notebook_hash": "a5b03434f3848bedcec5d47f87182660830209d811b4d31d3058357d3eabd73e",
+    "source": "local",
+    "code_cells": 20,
+    "scoring_name_hints": [
+      "check_box_in_corridor",
+      "compute_score",
+      "generate_sofa_and_evaluate_path"
+    ],
+    "upstream_status": "world_record"
+  },
+  {
+    "id": 65,
+    "title": "Variant of IMO 2025, Problem 6",
+    "statement": "<p> Consider a $2025 \\\\times 2025$ (and more generally an $n \\\\times n$) grid of unit squares. Matilda wishes to place on the grid some rectangular tiles, possibly of different sizes, such that each side of every tile lies on a grid line and every unit square is covered by at most one tile. Determine the minimum number of tiles $C(n)$) Matilda needs to place so that each row and each column of the grid has exactly one unit square that is not covered by any tile. </p>",
+    "page_hash": "e45c057cbe4a20d48aafad1591b1c910d15100ca30d757c6a96ecfc01677ff93",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/65.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/imo_2025_p6/imo_2025_p6.ipynb",
+    "notebook_hash": "14944077e2f9d66f2f96872b72d7bd53cb1a1af5512894e97950516387cb60f6",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [
+      "_calculate_score_numba",
+      "calculate_score",
+      "evaluate"
+    ],
+    "upstream_status": "matched_optimal"
+  },
+  {
+    "id": 66,
+    "title": "The function guessing game",
+    "statement": "<p> Write a program that is able to guess a hidden function. $f \\\\colon \\\\R\\\\rightarrow \\\\R$. Your program will receive a reward of $1000$ currency units for every function that it guessed correctly (the $L^1$ norm of the difference between the correct and the guessed functions had to be below a small threshold). To gather information about the hidden function, your program is allowed to (1) evaluate the function at any point for $1$ currency unit, (2) to ask a simple yes/no question from an Oracle who knows the hidden function for $10$ currency units, and (3) to ask any question from a different LLM that does not know the hidden function for $10$ currency units, and optionally execute any code returned by it. </p>",
+    "page_hash": "89cb98b844dff4ce5e7216ad0a05dccb43d7e8f919ec776d2cbb8ae34d07be1a",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/66.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/function_guessing_game/function_guessing_game.ipynb",
+    "notebook_hash": "2d8cbd274d936037d0d297759d6ce508378c9bde2bb9eafc9e884a5355e739ae",
+    "source": "local",
+    "code_cells": 2,
+    "scoring_name_hints": [
+      "evaluate_guess"
+    ],
+    "upstream_status": "unlisted"
+  },
+  {
+    "id": 67,
+    "title": "Logic puzzles",
+    "statement": "<p> We have three guards in front of three doors. The guards are, in some order, an angel (always tells the truth), the devil (always lies), and the gatekeeper (answers truthfully if and only if the question is about the prize behind Door A). The prizes behind the doors are €0, €100, and €110. You can ask two yes/no questions and want to maximize your expected profit. The second question can depend on the answer you get to the first question. </p>",
+    "page_hash": "d91ce059cdc6eca3490b54ffb11e2d7a453086f26738040b12f7104d2b45aeeb",
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/problems/67.html",
+    "notebook": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/logic_puzzles/logic_puzzles.ipynb",
+    "notebook_hash": "24028b1b919ecd66a189339db4d918f1426a233f11d1690aa5a3cdd5cb96e278",
+    "source": "local",
+    "code_cells": 3,
+    "scoring_name_hints": [],
+    "upstream_status": "matched_optimal"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 2,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 0.0
+  },
+  {
+    "id": 2,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 0.0
+  },
+  {
+    "id": 3,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 6.661338147750939e-16
+  },
+  {
+    "id": 3,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 7.771561172376096e-16
+  },
+  {
+    "id": 33,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 5.684341886080802e-14
+  },
+  {
+    "id": 33,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 2.842170943040401e-14
+  },
+  {
+    "id": 34,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 1.6653345369377348e-16
+  },
+  {
+    "id": 34,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 2.220446049250313e-16
+  },
+  {
+    "id": 36,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 0.0
+  },
+  {
+    "id": 36,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 0.0
+  },
+  {
+    "id": 39,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 6.661338147750939e-16
+  },
+  {
+    "id": 39,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 7.216449660063518e-16
+  },
+  {
+    "id": 41,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 2.220446049250313e-15
+  },
+  {
+    "id": 41,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 2.6645352591003757e-15
+  },
+  {
+    "id": 61,
+    "split": "test",
+    "checked": 4096,
+    "max_error": 4.440892098500626e-16
+  },
+  {
+    "id": 61,
+    "split": "warm_test",
+    "checked": 4096,
+    "max_error": 3.3306690738754696e-16
+  }
+]
