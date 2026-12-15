@@ -1,0 +1,542 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,amsmath,amssymb,graphicx,booktabs,caption,xcolor,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{213F61}
+\definecolor{sea}{HTML}{087770}
+\usepackage[colorlinks,allcolors=sea,pdftitle={A Score Is Not a Policy},pdfauthor={Ayushi Chadha}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=navy},justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A Score Is Not a Policy}
+\fancyhead[R]{\small\color{navy}Ayushi Chadha}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A Score Is Not a Policy\par}
+\vspace{5pt}
+{\Large Measuring the Value of Adaptive Revision\par}
+\vspace{12pt}
+{\large Ayushi Chadha\par}
+\vspace{3pt}
+{\small\color{sea} Expanded preprint}
+\end{center}
+\begin{abstract}
+When should a supervisor replace a strategy that guides a running computation? We separate three questions. Does a score discriminate between states at the same time, does it change the action taken, and does that change improve the final outcome? In a hierarchical reasoner, a learned trigger trails the best of three retrospectively compared clocks on each of three checkpoints. On the checkpoint with exhaustive timing records, a threshold loses 1.150 percentage points of pooled token accuracy against a training-selected clock. A rule trained on terminal outcomes using the same score gains 0.052 points. Removing two influential blocks and refitting reduces the gain to 0.002 points. In mathematical search we separate the effects of action frequency and assignment to individual states. Most of one controller's observed deficit comes from its action frequencies. Finally, in an independent replication on 500,000 starts of a 16-queens solver, the same early restart gains 0.077 points against a required late restart and loses 0.209 points against continuing. It loses against both defaults on 24-queens. The value of a revision depends on what the worker could do if it waited.
+\end{abstract}
+
+\section{Introduction}
+A reasoner has completed two of eight passes over a grid puzzle. Its current subgoal has guided a single update. The manager can issue a replacement now or save that opportunity for later. Suppose a critic can predict which choice lowers the next loss. Should the manager follow it?
+
+In 51 cases shared by two experiments, the local objective favors immediate replacement on 25 examples. Compared with waiting until pass five, acting now produces the same final number of correct tokens on 13 and fewer on 12. Both evaluations use the same frozen model. They disagree about what constitutes success and what happens after the decision. The small sample makes this a useful opening puzzle, not a population estimate.
+
+We investigate three questions. Does the supervisory score discriminate among cases at the same decision time? Does the decision rule turn that variation into different actions? Do the resulting assignments improve final outcomes above a credible default? The questions require different evidence. A ranking statistic addresses the first. A histogram of interventions addresses the second. The third requires a comparison of policies under explicit alternatives.
+\newpage
+\lead{What this paper adds.}
+The earlier version of this paper \cite{v2} introduced a frozen timing intervention in Scout and measured the room left for adaptation. Here we use the released outcomes to evaluate new exact-budget policies without rerunning the worker. A simple construction lets us compare a threshold with a learned use of the same scalar. We then explain the resulting gains and losses by shuffling assignments while keeping the observed action frequencies fixed. We apply the same calculation to a second archive where actions change the search strategy rather than its timing.
+
+Two limitations motivate a new experiment. The reasoner achieves no complete solves. The mathematical search archive contains few independent states per condition. We therefore run a separate experiment in which we can generate new starts, verify complete solutions, and change the allowed continuation. We also give a language-model agent an actual decision in this experiment and test its stated rule separately from its recorded choices.
+
+\section{Revision as a metareasoning problem}
+Let $H_t$ contain the observations available after step $t$, including past actions and the remaining budget. Let $Y$ denote terminal quality and $C$ a measured resource cost. For a frozen worker with one replacement left and continuation rule $\pi$, define
+\begin{equation}
+ D_t^\pi(h)=
+ \mathbb E[(Y-\lambda C)_{\mathrm{replace\ now}}-
+ (Y-\lambda C)_{\mathrm{wait,\ then\ }\pi}\mid H_t=h].
+ \label{eq:value}
+\end{equation}
+The two potential trajectories start from the same complete worker state. Conditioning is on what the supervisor can observe. The expectation also averages over unobserved state and future randomness. A positive difference favors acting now. Requiring a replacement before the horizon changes the set of legal continuations, hence potentially the sign of $D_t^\pi$. Our empirical comparisons set $\lambda=0$ and bound worker steps or evaluations. We do not assume equal end-to-end cost.
+
+\subsection{Which comparison answers which question?}
+A fixed clock chooses the same replacement time for every episode. A reactive rule uses a specified observable, such as the number of unresolved conflicts. A learned controller estimates what to do from data. All three can be selected on development cases and frozen before evaluation. The best clock found by examining final labels instead measures how well one common choice could have done on that sample. It benefits from selection on the outcomes used to judge it.
+
+For a finite action set $\mathcal A$, write $Y_{ia}$ for the terminal outcome under action $a$ on episode $i$. With equal episode weights, the difference
+\begin{equation}
+ H=\frac{1}{n}\sum_i \max_a Y_{ia} -
+          \max_a\frac{1}{n}\sum_i Y_{ia}
+ \label{eq:head}
+\end{equation}
+bounds improvement over the retrospective fixed winner on the recorded matrix. For pooled accuracy we use counts and divide both sums by the same number of valid tokens. A policy chosen on development data can trail the retrospective winner. Its own gap to the oracle can therefore be larger than $H$.
+\newpage
+\subsection{Why a large oracle gap can mislead}
+Consider two independent search attempts. A solution in either one would count. An oracle that sees both random paths can allocate more time to whichever path will finish first. A real controller sees only the current prefix. Even a perfect estimate of the conditional success probability cannot identify every lucky future draw. Formally, for observable $X$,
+\[
+ \max_a \mathbb E[Y_a]
+ \ \leq\ \mathbb E\!\left[\max_a \mathbb E[Y_a\mid X]\right]
+ \ \leq\ \mathbb E[\max_a Y_a].
+\]
+The left inequality follows by allowing a constant choice. The right follows by conditioning the pointwise maximum. In a sequential problem the middle quantity describes a single decision with the stated information. Allowing a controller to see future observations before choosing would relax the actual information constraint. The final bound also depends on how random streams are coupled across actions. We report that coupling wherever we simulate trajectories.
+
+\subsection{Separating action frequency from assignment}
+Suppose the controller chooses a different mix of actions from the baseline. How much would it gain if it assigned that mix without using state? Partition examples into cells $g$ whose members face the same choices. Within a cell, write $p_{ga}$ for the fraction assigned action $a$, $\bar Y_{ga}$ for its mean over \emph{every} case, and $b_g$ for the fixed baseline. Let $V_g$ be the observed mean under the policy. Then
+\begin{equation}
+ V_g-\bar Y_{g b_g}
+ =\underbrace{\sum_a p_{ga}\bar Y_{ga}-\bar Y_{g b_g}}_{\text{frequency effect}}
+ +\underbrace{V_g-\sum_a p_{ga}\bar Y_{ga}}_{\text{assignment effect}} .
+ \label{eq:mix}
+\end{equation}
+Under a uniform permutation of the chosen actions, every case receives $a$ with probability $p_{ga}$. Linearity of expectation gives the middle benchmark exactly. No simulation is necessary. We pool cell totals using the same denominators as the outcome metric.
+
+The first term can be negative when a controller uses a generally weak action more often. The second can be positive if it reserves that action for unusually suitable cases. For example, suppose a clock solves 60 of 100 cases and an alternative solves 40. Sending half the cases to each would solve 50 in expectation under random assignment. A policy that solves 58 with this mix gains eight from assignment but still trails the clock by two.
+
+Equation~\ref{eq:mix} is an accounting identity. Its interpretation depends on the cells and the actions that can actually be reassigned. We shuffle complete replacement times in Scout because each is feasible for every episode. In numerical search we shuffle only within a task and decision window. A shuffle across unlike tasks could credit a policy merely for recognizing which task it faces. Neither calculation identifies the causal contribution of an individual feature.
+\newpage
+\section{Related work}
+\lead{Value of computation.}
+Russell and Wefald \cite{rw} evaluate a computation through the external action it may change and the resources it consumes. Their treatment of partial computations is particularly relevant here. Waiting preserves a chance to observe the next worker state. Hay et al.\ \cite{hay} formulate computation selection with a terminal decision and explicit computation costs. Their distinction between a continuation policy and a myopic stopping rule motivates our comparison of one-step and endpoint targets. A Scout intervention changes the worker trajectory itself, whereas sampling an alternative in their selection model informs a later choice. Their sampling bounds do not automatically apply to revision.
+
+\lead{Persistent commitments and adaptive computation.}
+Options \cite{options} and the option-critic architecture \cite{oc} separate execution from termination. FeUdal Networks \cite{fun} express a manager's instruction through a direction in representation space. Scout \cite{scout} adapts that interface to a hierarchical recurrent reasoner \cite{hrm}. Adaptive Computation Time \cite{act}, Skip RNN \cite{skip} and PonderNet \cite{ponder} learn when to halt or skip computation. Here all eight outer refinement passes execute. The manager changes what guides the next pass. This distinction makes it possible to hold the number of passes fixed while intervening on a commitment.
+
+\lead{When should an agent replan?}
+Honda et al.\ \cite{honda} compare a learned navigation replanner with distance, stuck, time and time-with-patience rules. Their rankings vary with map difficulty and planner configuration. This motivates evaluating a progress-based rule alongside a clock. Xu et al.\ \cite{xu} learn a Bernoulli continuation head on a frozen vision-language-action policy. Their head scores possible horizons together at action-chunk prediction time. Ordered survival probabilities can describe that choice even without a new observation between horizons. Scout instead acquires another observation each time it defers. Xu et al.\ also reward relative call efficiency conditional on trajectory success. We borrow the frozen-worker and endpoint perspective. Our regression targets and bounded evaluation use a different training procedure and objective.
+
+\lead{Selection, restarts and policy learning.}
+SATzilla \cite{sat} contrasts a single best solver with an oracle that selects a solver per instance. In Scout, alternatives share a worker prefix. Classical restart theory \cite{luby} studies randomized algorithms with unknown runtime distributions. Kautz et al.\ \cite{kautz} use observations of randomized backtracking to predict runtime and compare dynamic restarts with fixed cutoffs. Streeter \cite{streeter} derives a stopping rule that minimizes expected time to success using run prefixes. We measure success by a deadline with at most one restart in a min-conflicts worker \cite{minton}. We change the fallback while holding the early trigger fixed.
+
+Policy learning \cite{athey} evaluates decisions by their welfare. Our enumerated experiments record one realized outcome per case and action. This lets us evaluate a held-out choice directly. Observational policy learning must also address the missing outcomes for actions that were never taken.
+\newpage
+\section{Scout: a frozen intervention inside a reasoner}
+\subsection{The causal boundary}
+Scout runs a high-level manager and a low-level worker on a grid prediction problem. At the end of pass $m$, let $h_m$ be the first high-level hidden vector and $w_m$ the mean of the low-level hidden vectors. The manager proposes a directional goal and gate,
+\[
+ g_m=s_g\frac{W_g h_m+b_g}{\max(\|W_g h_m+b_g\|_2,\epsilon)},
+ \qquad \alpha_m=\sigma((w_\alpha^\top h_m+b_\alpha)/\tau).
+\]
+On emission it stores $(g_m,\alpha_m,w_m)$. The third component is the anchor from which displacement is measured. On persistence all three remain unchanged. The projected goal enters subsequent updates at both levels. For the active tuple $(g,\alpha,a)$ the directional penalty is $A_m\alpha[1-\cos(w_m-a,g)]$, where $A_m$ masks passes that have yet to consume a goal.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{timing.pdf}
+\captionof{figure}{Each number is a worker pass. The unsteered first pass ends with a mandatory emission. Blue passes consume the first commitment and green passes its replacement. An intervention at the boundary after pass 5 first changes pass 6.}
+\end{center}
+
+The manager sees six detached quantities. Two cosines compare the goal to cumulative displacement and to the latest update. A third feature measures the change in cumulative cosine. The remaining features are dwell divided by eight, the difference between sigmoid halt and continue scores, and the active gate. An affine sigmoid produces $\beta_m$. Training samples a Bernoulli action. Evaluation replaces when $\beta_m>\theta$. Dwell is a useful warning about interpretation. Before any optional action it reveals decision time exactly.
+
+\subsection{What the original trigger learned}
+The recurrent training loop detaches cached values between optimizer steps. On the first consuming pass it reconstructs a local gradient path using
+\[
+ v_{\rm used}=v_{\rm cached}+I_{\rm pending}
+ \left(v_{\rm recomputed}-\operatorname{stopgrad}(v_{\rm recomputed})\right).
+\]
+The forward value remains the cached commitment. The derivative follows the local recomputation. This gives the manager credit through the first pass that uses its decision. The procedure does not backpropagate through all possible subsequent trajectories. An action that improves that next update can spend a replacement that would have been more useful later.
+
+The original evaluation varied the threshold to match the mean number of emissions. Our new replay changes the decision rule while fixing the budget on every trajectory. That distinction separates the behavior of the published controller from the value of information in its score.
+\newpage
+\section{What the original evidence establishes}
+\subsection{Three training seeds, three different policies}
+In ConceptARC-mini, the reasoner predicts a tokenized output grid from an input grid. We count correct predictions on non-ignored targets. An exact solve requires every such prediction to match. The original 400-step runs used a compact derivative of \href{https://github.com/victorvikram/ConceptARC}{ConceptARC}. The release lacks its exact preprocessing recipe. A 921-episode split set the threshold by minimizing the absolute distance between the mean emission count and two. This procedure used no task accuracy. Evaluation used 3,686 other IDs (Philox seed 20260819). For each checkpoint the forced controls retained the same manager weights and generated a new goal at the imposed boundary. Only timing was overridden.
+
+\begin{center}
+\captionof{table}{Original frozen comparisons. Entries under the policy columns are episode-averaged token accuracy (\%). The last column subtracts the largest of the three forced values from adaptive accuracy in percentage points. Bold identifies that retrospective comparator.}
+\begin{tabular}{crrrrrr}
+\toprule
+Seed & Mean $K$ & Adaptive & $[1,2]$ & $[1,4]$ & $[1,6]$ & Gap\\\midrule
+0 & 2.0008 & 46.701 & 46.700 & \textbf{48.751} & 48.662 & $-2.050$\\
+1 & 1.9674 & 48.615 & 48.806 & 48.686 & \textbf{48.954} & $-0.339$\\
+2 & 1.9135 & 47.495 & \textbf{47.552} & 47.496 & 47.520 & $-0.057$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We measured schedule frequencies on calibrated final trajectories and score variance on separate $\theta=0.5$ reference trajectories across all 4,607 IDs. Seed 0 selected $[1,2]$ on 99.19\% of episodes. Pass position explained 96.76\% of reference score variance. Seed 1 had 2.86 bits of schedule entropy and 60.77\% position-explained variance. Seed 2 made only the mandatory emission on 78.59\% of episodes, despite a mean count near two. Its position-explained variance was 54.51\%. The mean alone conceals how the controller allocates interventions.
+
+Each adaptive value falls below the largest forced value in its row. Selecting that maximum on the evaluation split favors the comparator. The table describes the observed ranking and provides no unbiased estimate of the gain from deploying a selected clock. Complete sequence accuracy was zero throughout.
+
+\subsection{The six-clock landscape}
+With two emissions and eight passes, exactly one replacement can occur after pass $k\in\{2,\ldots,7\}$. The resulting dwells are $(k-1,8-k)$. Seed 0 has all six outcomes on every evaluation episode. We recomputed the pooled correct-token fraction from 22,116 rows. A uniformly random replacement has expected accuracy 51.791\%. The best fixed choice, $k=5$, reaches 52.121\%. A label oracle reaches 52.256\%. Thus the fixed choice captures about 71\% of the observed improvement from random to oracle.
+
+The remaining 0.135 percentage points have an original paired episode-bootstrap interval of $[0.086,0.194]$. This calculation reselects the fixed winner in each draw. In 1,980 episodes every clock yields the same correct-token count. At least two clocks tie for the maximum in 3,252 episodes. The identity of the most frequent oracle choice depends strongly on the tie rule.
+
+\newpage
+\section{Can the same score support a better policy?}
+\subsection{Replaying a decision without rerunning the model}
+At the reference threshold of 0.5 the seed-0 controller made no optional replacements. The archive therefore contains the score and observations along a persist-only path. Until a policy's first optional emission, its action history is identical to that path. After that emission the exact budget forbids further choices. Consequently a deterministic worker permits the following replay. Read the observations in order, stop at the first selected time $k$, and look up the endpoint of $[1,k]$. Discard all later reference observations.
+
+The argument depends on consistent worker states under a shared action prefix. It fails if changing the threshold directly changes hidden states, or if a policy can issue another replacement. Archived hashes and action logs support the shared-prefix assumption. The absence of the weights precludes a fresh tensor-level comparison.
+
+\subsection{A rule trained on final differences}
+Write $C_{it}$ for correct tokens at the end of episode $i$ after replacement at $t$. For each $t=2,\ldots,6$, fit a vector of contrasts on training episodes,
+\begin{equation}
+ f_{tj}(x)\ \simeq\ \mathbb E[C_{ij}-C_{it}\mid X_{it}=x],\qquad j>t.
+\end{equation}
+Use counts because every action has the same token denominator within an episode and the overall metric pools tokens. At evaluation replace if $\max_{j>t} f_{tj}(X_{it})\leq0$. Otherwise wait and reassess after the next pass. Replace at 7 if still eligible. Each prediction compares acting now to a fixed future time. The implemented policy may reconsider. This approximation omits the option value of acquiring another observation before deciding. We examine explicit continuation targets in Section~\ref{sec:q}.
+
+An intercept-only fit stops at the earliest training-optimal clock. A ridge model using only $\beta_t$ asks whether a different mapping from the existing scalar to action helps. Further models use current state, the entire observed prefix, or extremely randomized trees \cite{trees}. The threshold control uses the published $\theta=0.4982$ at the first crossing and forces a replacement at 7 if necessary. It selects 2 on 3,665 episodes and 7 on the remaining 21.
+
+\subsection{Evaluation split and its limits}
+We divided the 4,607 ordered reference IDs into eight contiguous folds before intersecting with the released final outcomes. We excluded 110 neighboring IDs on either side of each held-out fold from training. This buffer addresses visible local similarity. The 3,686 retained episodes contain only 467 consecutive runs of target length. Equal lengths do not identify puzzle families, and the missing augmentation lineage prevents a source-disjoint guarantee.
+
+Every training fold selected $k=5$. The comparator is thus selected without its fold's evaluation labels, although the experiment was designed after examining the original published sweep. We call this an exploratory cross-fitted analysis.
+\newpage
+\subsection{Results and concentration}
+\begin{center}
+\captionof{table}{New exact-budget replay on seed 0. Micro and macro are percentages. Gains and paired 95\% ranges are in percentage points of micro accuracy relative to the fold-selected clock. Resampling uses blocks of 110 original IDs and holds predictions fixed.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Micro & Macro & Gain & Block range\\\midrule
+Clock &52.1206&48.8242&0& ---\\
+First threshold crossing &50.9704&46.7016&$-1.1502$&$[-1.3854,-0.9440]$\\
+Ridge, current $\beta$ &52.1726&48.8444&$+0.0521$&$[-0.0038,+0.1330]$\\
+Ridge, current state &52.1654&48.8325&$+0.0448$&$[-0.0443,+0.1635]$\\
+Ridge, history &52.1624&48.8292&$+0.0418$&$[-0.0462,+0.1593]$\\
+Trees, current state &52.1914&48.8461&$+0.0708$&$[-0.0075,+0.1846]$\\
+Label oracle &52.2557&49.2297&$+0.1351$&$[+0.0567,+0.2457]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The score-only rule changes 927 choices relative to the clock. Fifty changes add 600 correct tokens and 46 lose 106. The rest leave the count unchanged. The tree rule changes 555 choices, with 48 improvements, 24 losses and 483 ties. Its 835 additional and 163 lost tokens give a net 672 out of 949,057 valid tokens. Describing this as 52.4\% of available headroom would obscure how small the absolute change is.
+
+\begin{center}
+\includegraphics[width=\linewidth]{scout.pdf}
+\captionof{figure}{Timing matters, but the gains from individual assignment are concentrated. Panel A shows the six forced clocks on one checkpoint. Each bar in B is the net number of correct tokens gained by the tree rule over $[1,5]$ in a contiguous block.}
+\end{center}
+
+Two blocks contribute 675 of the tree rule's 672 net tokens and 488 of the score rule's 494. Removing both from training and evaluation and refitting leaves just one net token for trees and 18 for the score rule (Appendix~\ref{app:checks}). We identified the blocks after seeing the results.
+
+Resampling individual episodes produces a positive 95\% range for trees, $[0.0199,0.1307]$ points. Grouping by 33, 110 or 220 consecutive IDs makes the range include zero. No block width can recover missing source labels. A claim of transferable improvement would require replication with independent puzzle families and new training seeds.
+\newpage
+\section{What does the supervisory signal predict?}
+\subsection{A critic can rank time}
+The original counterfactual diagnostic cloned the same latent carry and compared retaining the old commitment with installing a candidate. Each branch included a consuming transition and a lookahead for the continuation target. With language-model loss $\ell_{\rm LM}$, halting losses and directional loss $\ell_F$, the surrogate was
+\[
+ J_b=\ell_{\rm LM,b}+\tfrac12(\ell_{\rm halt,b}+\ell_{\rm continue,b})
+       +0.05\,\ell_{F,b},\qquad A=J_{\rm persist}-J_{\rm replace}.
+\]
+Positive $A$ favors local replacement. Across the first 64 reference episodes and six eligible passes, 37 of 384 states favored replacement. Thirty-five occurred at pass 2 and two at pass 3. Training and evaluation used disjoint sets of 45 and 19 episodes.
+
+\begin{center}
+\captionof{table}{Local target prediction on 114 held-out states. Balanced accuracy (BA) averages the two class recalls. The last column restricts ranking to 12 positives and seven negatives facing the same pass-2 decision. Other held-out passes have no positives.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor & $R^2$ & Accuracy & BA & AUROC & Pass 2 AUROC\\\midrule
+Always persist & --- &89.5\% &50.0\% &.500&.500\\
+Training mean by pass &.292&89.5\%&50.0\%&.966&.500\\
+Pass plus residual critic &.361&97.4\%&87.5\%&.993&.893\\
+Global two-feature critic &.406&95.6\%&79.2\%&.995&.929\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pass-only score places the 12 positives above 95 negatives and ties each with the other seven. Its pooled AUROC is $(95+7/2)/102=0.966$. It cannot distinguish any two cases at the same pass. The global critic uses cumulative directional progress and disagreement with the proposed goal. The residual critic removes training pass means from its inputs and target, then adds back the pass prediction. Its held-out residual $R^2$ is $-0.007$ despite improved sign decisions. These critics are distinct from the six-feature trigger trained inside Scout.
+
+\subsection{Linking local preferences to final outcomes}
+We joined the first eligible decision to the six-clock matrix by episode ID, checking the progress feature against the persist-only reference. Fifty-one of the 64 cases have final-split outcomes. On 25, $A>0$. Replacing at 2 instead of 5 gives 13 ties and 12 losses, costing 33 correct tokens. On the other 26, the comparison gives 20 ties and six losses, costing 21 tokens. These counts use realized local losses from both critic splits. Restricting the 25 positives to the seven in the critic holdout gives four ties and three losses ($-8$ tokens).
+
+This is a descriptive comparison against the retrospective $k=5$ clock. The two targets differ in metric and continuation. The data do not isolate a causal effect of training horizon, and the first 64 cases may share source structure. They do show exactly why the sign of this local objective cannot be read as a recommendation to spend a scarce replacement.
+\newpage
+\section{Does state change the right decisions?}
+\subsection{The price of a different mix}
+Applying Equation~\ref{eq:mix} within each Scout evaluation fold explains a feature of the replay. The scalar and tree rules both gain about 0.09 points from matching times to episodes. The tree rule pays less for changing the overall mix. The threshold loses almost entirely through its preference for a weak early clock.
+
+\begin{center}
+\captionof{table}{Exact decomposition for the Scout replay. All entries are percentage points of pooled accuracy. Random reassignment preserves the number of choices of each time within each fold. Rounding can affect sums.}
+\begin{tabular}{lrrr}
+\toprule
+Decision rule & Frequency & Assignment & Net\\\midrule
+Threshold & $-1.14973$ & $-0.00046$ & $-1.15019$\\
+Ridge, current $\beta$ & $-0.03802$ & $+0.09008$ & $+0.05205$\\
+Ridge, current state & $-0.04599$ & $+0.09077$ & $+0.04478$\\
+Ridge, history & $-0.05580$ & $+0.09763$ & $+0.04183$\\
+Trees, current state & $-0.01897$ & $+0.08978$ & $+0.07081$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Verified mathematical search}
+We next ask whether the distinction survives when an action changes the search operator. The Astrax archive \cite{astrax} contains two circle-packing tasks with 26 and 32 circles and a first-autoconvolution problem with 64 nonnegative coefficients. A fixed worker strategy advances through 4, 6 or 7 of eight windows. From each resulting state, cloned continuations take one local, moderate or restart action and then resume the default strategy. Each branch has a total allowance of 640 worker evaluations including the prefix. We use the archived matched streams, one outcome per action per state.
+
+The nine task-by-window cells each contain 16 training and eight test states. Every seed contributes one state. We independently checked all 648 recorded terminal constructions and objective values using rational arithmetic on the stored numbers. This verifies recorded outcomes within the stated representation. It establishes neither global optimality nor that the archived prefix can be regenerated from a final construction alone.
+
+For each action, predict a cell's training mean plus a ridge correction based on the current state. Multiply the correction by a common factor $\gamma\in[0,1]$ before taking the largest prediction. At zero we recover the training-selected action for that task and time. At one we reproduce the archived ridge controller. We select intermediate factors by leave-one-out error or realized utility on the training rows. The original test set had already been examined, so these new comparisons are exploratory.
+\newpage
+\subsection{Shrinkage changes which decisions are made}
+\begin{center}
+\captionof{table}{Astrax terminal utility over 72 test states. Effects are in millionths of normalized utility relative to the training-selected action in each cell. MSE is scaled by $10^7$. Intervals are paired 95\% bootstrap ranges conditional on training.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Selection & $\gamma$ & MSE & Changes & Frequency & Assignment & Gain [range]\\\midrule
+Task and time &0&2.906&0&0&0&0\\
+Full ridge &1&3.553&25&$-103.23$&$-9.59$&$-112.81\ [-251.04,15.82]$\\
+Squared error &.3&2.822&11&$-23.54$&$45.31$&$21.77\ [-55.39,97.35]$\\
+Utility &.1&2.852&3&$6.84$&$26.85$&$33.68\ [0,78.98]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Action frequencies account for 91.5\% of the observed ridge deficit. Component intervals span zero for frequency $[-229.21,2.48]$ and assignment $[-85.59,63.22]$. The squared-error rule chooses a smaller correction. Of eleven changes, seven improve the outcome, three hurt and one ties. Three gains are smaller than $10^{-11}$ in normalized utility. Its test prediction error improves by 2.9\% relative to using time and task alone. Its policy gain remains uncertain.
+
+The utility-selected rule changes just three decisions. Two gains occur on 26-circle packing and the third choice ties on autoconvolution. A bootstrap sample drawn from cases containing no observed losses cannot reveal an unseen loss. The zero lower limit is a consequence of the empirical support.
+
+\lead{How demanding is the target?}
+Relative to the training-selected comparator, the retrospective best common action per cell gains 45.96 millionths. The per-state outcome oracle gains 206.82. This leaves 160.86 beyond the retrospective cell winner. The original archive's useful-gain threshold of 200 would consume 96.7\% of the realized gap from the training-selected comparator to the oracle. This context is relevant to the design of future tests. Lowering a target after examining the test outcomes would change the question.
+
+\lead{Sensitivity to training composition.}
+We drew 12 of 16 training states per cell without replacement 500 times. Each draw refitted the baseline, the correction and its selection procedure. The same 72 test states were used throughout. Positive gains occurred in 82 draws for full ridge, 201 for squared-error selection and 128 for utility selection. The corresponding median gains were $-57.55$, $0$ and $-0.89$ millionths. These overlapping draws measure sensitivity at a smaller training size. Counting them as independent trials would overstate the evidence.
+
+This archive measures one intervention per state. We next evaluate policies from the start of a search and vary the budget constraint.
+
+\newpage
+\section{A fresh test with verifiable solutions}\label{sec:q}
+\subsection{One restart in 16-queens}
+Place one queen in each column of a $16\times16$ board. The initial rows are uniform and independent. A move selects a uniformly random conflicted queen and moves it to a uniformly random minimum-conflict row in its column, allowing its current row. A solution has no shared row or diagonal. We check the pair count directly at block boundaries. One start, including the randomness of its two search paths, is the sampling unit. All starts at a given board size concern the same constraint problem.
+
+A budget comprises eight blocks of twelve moves. The worker restarts from a fresh board after block $k=2,\ldots,7$. If a solution is found, the episode ends and unused slots carry the solved outcome. A mandatory schedule thus specifies one restart \emph{if still unsolved}. Let $T_A,T_B$ be the hitting times of independent paths, in moves. Using the same two paths for every schedule gives
+\[
+ Y_i(k)=\mathbf 1\{T_{Ai}\leq 12k \ \text{or}\ T_{Bi}\leq 12(8-k)\}.
+\]
+The controller sees features of $A$ only through the current boundary. It never sees $B$ before restarting. The paths allow us to score all six choices without simulating six independent pairs. The oracle wins exactly when $T_A\leq84$ or $T_B\leq72$. A large oracle gain here can simply reward advance knowledge of which search path gets lucky.
+
+\subsection{Estimating the value of waiting}
+We used 12,000 development starts to fit decision rules and 4,000 separate starts to select a fixed clock and a reactive rule. We generated 20,000 evaluation starts under a recorded internal protocol. The learned endpoint rule versus the selected clock was the primary comparison. We inspected development clock means before fixing the design.
+
+Starting from mandatory restart at 7, work backward from $t=6$ to 2. At each boundary take a fresh slice of 2,400 development starts, retaining unresolved cases. Compare restarting now with waiting and then using the already fitted later rules. If $k_i^{+}$ is the time selected by those later rules on path $A$, the training label is
+\[
+ L_{it}=Y_i(t)-Y_i(k_i^{+}).
+\]
+Fit a tree ensemble to predict this difference. Restart on strictly positive predictions. The disjoint slices prevent a later rule from having trained on its own evaluation cases when constructing these labels.
+
+The local variant predicts the difference in success over just the next twelve moves. The time-only variant estimates the mean terminal difference on the same slice. The reactive rule restarts when either the current conflict count or time since improvement crosses a tuned threshold. These controls distinguish endpoint supervision from model capacity and the availability of a cheap, measurable progress signal.
+\newpage
+\subsection{The learned rule does not beat the clock}
+\begin{center}
+\captionof{table}{Fresh evaluation on 20,000 starts. The tuning split selected restart after block 7. Rescues and losses count changes in solve status versus that clock. The last column gives paired percentage-point differences and 95\% ranges.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Solved (\%) & Rescues & Losses & Gain [range]\\\midrule
+Restart after 2 &57.830&4,081&4,823&$-3.710\ [-4.655,-2.780]$\\
+Restart after 7 &61.540&0&0&0\\
+Time only &61.540&0&0&0\\
+Local prediction &61.540&0&0&0\\
+Endpoint prediction &61.275&1,207&1,260&$-0.265\ [-0.755,0.220]$\\
+Reactive &61.770&196&150&$+0.230\ [0.045,0.415]$\\
+Outcome oracle &81.945&4,081&0&$+20.405\ [19.835,20.955]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local and time-only models reproduce the late clock. The endpoint model recommends an earlier restart on 5,104 starts. Its 1,207 rescues are offset by 1,260 losses. A large hindsight opportunity does not guarantee that the observed history predicts which starts to rescue.
+
+The selected reactive rule triggers on at least four attacking pairs. The fitted age threshold of 99 is unreachable. Each move admits the current row, so conflicts never increase. The rule therefore reduces to a single decision after 24 moves. Only 695 cases cross the threshold. We carried this secondary finding forward without retuning.
+
+\subsection{Changing the default reverses the comparison}
+On a fresh set of 100,000 starts we compared the frozen reactive rule to the same late clock. The rule fires on 3,709 starts, rescues 976, and loses 871. The net gain is 105 solved boards, or $0.105$ points with paired interval $[0.021,0.189]$. The estimate is smaller than on the first split and has the same sign.
+
+We also allowed an unresolved worker to use all 96 moves on its initial board. This comparison was exploratory. Continuing without any restart solves 67,211 cases against 61,389 for the late clock. Applying the same early trigger but otherwise continuing solves 67,045. Among the same 3,709 triggered cases, the early restart now rescues 840 and loses 1,006. The resulting difference is $-0.166$ points $[-0.250,-0.083]$.
+
+Changing the fallback while keeping the trigger fixed changes the net count from $+105$ to $-166$. In those 3,709 cases, spending the last block on the original board rather than a new board was worth 271 additional solves. That difference alone explains the sign change. The budget defines the opportunity cost of revision.
+\newpage
+\subsection{Independent replication and transfer}
+We froze the trigger and both comparisons before generating a new sample. A second implementation computes conflicts using row and diagonal counts and uses a different random number generator. We required a positive gain against a late restart and a negative gain against continuing. Each had to pass a two-sided exact paired test at level 0.025 (Appendix~\ref{app:checks}).
+
+On 500,000 new starts of 16-queens the trigger fired 18,316 times. Against the late clock it rescued 4,739 and lost 4,355, a gain of $0.0768$ percentage points ($p=0.000059$). Against continuing it rescued 4,006 and lost 5,052, a loss of $0.2092$ points ($p<10^{-26}$). Both directions replicated. The absolute differences are small. Allowing the worker to continue in every case improved its solve rate from 61.5988\% for the late clock to 67.4588\%.
+
+\lead{What changes when the fallback changes?}
+Write $G$ for the early trigger, $E$ for success under immediate restart and $F$ for success under a fallback. The policy can change outcomes only on triggered cases. Its gain against that fallback is $\Delta_F=\mathbb E[G(E-F)]$. For two defaults $L$ (late) and $C$ (continue),
+\[
+ \Delta_L-\Delta_C=\mathbb E[G(C-L)].
+\]
+The early action cancels. If the fallback independently chooses $L$ with probability $q$ and $C$ otherwise, the gain is $q\Delta_L+(1-q)\Delta_C$. The estimated break-even probability is $1046/(1046+384)=0.731$. This interpolation is an identity on the recorded outcomes, not a fitted threshold for another sample.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{replication.pdf}
+\captionof{figure}{Panel A varies the default on the 16-queens replication. Panel B holds the four-conflict trigger and move allowance fixed. Points compare early intervention to the indicated fallback. Bars give paired 97.5\% bootstrap ranges.}
+\end{center}
+
+The same rule fired on 0.355\% of 12-queens starts and 32.671\% of 24-queens starts. At 24 it lost 1.239 points against the late clock and 4.390 against continuing. A fixed number of unresolved conflicts carries different implications as board size changes.
+\newpage
+\section{A language-model agent in the decision loop}
+Can a language-model supervisor recognize when to abandon a stalled search? We gave a Codex agent a bounded choice on real search prefixes. A separate controller instance received no worker code, outcome records or development estimates. It received a description of the dynamics and one batch of 64 unresolved cases. Each card contained an arbitrary ID, the number of attacking pairs and the number of moves since improvement after 12 and 24 moves. The choice was to restart immediately or to wait until move 84. After recording the answer we generated and scored both continuations.
+
+The agent chose to restart on 30 cards. It solved 35 cases, the same total as the late clock. It rescued seven cases and lost seven others. Immediate restart on every card solved 33, while hindsight selection between the two actions solved 51. The paired 95\% range against the late clock spans $[-10.94,10.94]$ percentage points. A tie on this batch leaves considerable uncertainty.
+
+\lead{Testing the explanation separately.}
+The agent described a stagnation threshold of six moves for one conflict, eight for two and seven for three or more. This rule recovers all 64 returned choices. We encoded it before generating the 100,000-start follow-up and applied it to unresolved cases at move 24. It solves 59,947 of all 100,000 starts, with 9,918 rescues and 11,360 losses against the late clock. That is a difference of $-1.442$ points $[-1.729,-1.157]$. This larger evaluation concerns a deterministic translation of the explanation. It involved no further model calls.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{contrast.pdf}
+\captionof{figure}{Paired effects on the same 100,000 fresh starts. Reactive and optional use the identical four-conflict trigger. The former otherwise restarts at 84 moves and the latter continues to 96. The agent rule uses a stagnation threshold. Bars are percentile ranges.}
+\end{center}
+
+A single batch cannot measure response variability, sensitivity to ordering or general language-model competence. The agent might behave differently if queried separately on each case. We preserve the prompt, cards and explicit decisions so the observed policy can be scored independently. We make no inference about a named model release beyond the Codex agent used here. The Astrax numerical search archive is a separate source of evidence.
+\newpage
+\section{Discussion}
+\lead{What does waiting buy?}
+A supervisor that chooses an entire horizon from an initial observation can have exactly the same distribution of replacement times as one that inspects the worker after each pass. The two use different information. Inspired by the ordered continuation mechanism in Xu et al.\ \cite{xu}, we refit the Scout contrast models with pass-2 observations substituted for current observations at every decision. Since time remains available through the separate regressions, these choices can all be computed at pass 2. The comparison keeps the target, folds, penalty or tree parameters, and budget fixed.
+
+\begin{center}
+\captionof{table}{Exploratory feedback ablation. Initial and updated columns give gains over the training-selected clock in pooled percentage points. The final column compares updated observations directly against initial observations using the same 110-ID block procedure.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Initial & Updated & Choices changed & Difference [range]\\\midrule
+Ridge, score & $-0.0005$ & $0.0521$ &930&$0.0526\ [-0.0028,0.1336]$\\
+Ridge, state & $0.0341$ & $0.0448$ &1,073&$0.0106\ [0.0015,0.0220]$\\
+Trees, state & $0.0441$ & $0.0708$ &493&$0.0267\ [0.0019,0.0654]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With only the first score, the fitted policy performs almost exactly like the clock. Initial state features retain some of the observed gain. The positive paired differences for state models are suggestive. Their intervals condition on the fitted predictions and leave the unknown puzzle grouping unresolved. A comparison between two fitted rules can be more precise than either rule's comparison with a fixed clock when their errors move together.
+
+\lead{What would change our conclusion?}
+The most informative Scout replication would recover puzzle identities before augmentation, train several competent workers and reserve entire source families for evaluation. For each worker, the six clocks should first be evaluated on development families. A clock, a reactive rule and an endpoint policy should then be fixed before examining final labels. A persistent improvement on new families in complete solutions, with timing and inference costs measured, would be stronger evidence than another improvement on the present token matrix.
+
+\lead{Where should the agent enter?}
+A practical test can separate proposing a rule from acting on each case. An agent can suggest a fallback or a measurable progress signal using development traces. A second evaluation can compare executing that frozen rule with querying the agent anew on unseen prefixes. Both should be priced against the cheapest effective default. Our 64 decisions and the follow-up rule evaluation establish only the first steps of such a comparison.
+\newpage
+\section{Limitations and conclusion}
+\lead{Evidence boundaries.}
+Three seeds support the original comparison to a small retrospective set of schedules. Only seed 0 supports exhaustive enumeration, the local-to-final join and the new controller replay. ConceptARC-mini was a compact mechanism experiment with zero exact solves. The public release does not include the original preprocessed puzzles, source lineage or checkpoint tensors. We cannot determine whether related augmentations crossed the original splits, produce missing micro metrics from averages, or infer a population of independent puzzle families from episode IDs.
+
+The numerical tasks use a single archived outcome per branch and a fixed continuation. Success in one intervention need not persist when a policy chooses repeatedly. The restart experiments use new randomness and measure complete solutions. Four sizes share one board generator and one tie-breaking rule. The size comparisons hold the move cap fixed, so they confound difficulty with resources per queen. Independent starts measure performance within a generator, not transfer to new problems.
+
+\lead{Uncertainty and compute.}
+Resampling holds fitted parameters fixed. The original oracle analysis reselects the reference clock within each draw. We have not adjusted the exploratory comparisons for multiplicity. The internal design records for the new restart experiments document the order of analysis without an external preregistration timestamp. Worker allowances control opportunities to act. A tree ensemble, a fixed threshold and a language-model call have different costs. We did not measure their relative wall time or energy use and claim no computational savings. Since the replicated gain against the late restart is 0.000768 expected solves per start, even a small additional cost could outweigh it on a utility scale where a solve is worth one.
+
+\lead{Conclusion.}
+A score enters a decision through a rule, and the rule competes with a specific alternative. In Scout, the original threshold spent its budget early. Using the same scalar to predict terminal differences changed the outcome substantially relative to that threshold, yet left only a small, concentrated gain over a strong clock. In mathematical search, the main penalty came from how often the controller chose particular actions. In 16-queens, changing what happened if the worker waited reversed the advantage of the same early restart. These results suggest a concrete reporting standard. State the fallback, measure the opportunity, count the decisions changed, and show what those decisions gained and lost.
+
+\subsection*{Data, code and assistance}
+The original Scout study and the Astrax evidence are available through the repositories in the references. The accompanying extension contains scripts, per-case decisions, protocols, tests and figure sources. Codex agents assisted with source review, experimental design, implementation, analysis and drafting. One separate agent supplied the decisions analyzed in the language-model pilot. The larger evaluation executes a rule extracted from that response.
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{v2} A. Chadha. A Score Is Not a Policy: Measuring the Value of Adaptive Revision. \arx{2609.00874v2}, 2026. \href{https://github.com/Ayushichadha/hidden_stars/tree/72c6354408857fd0fe1f098b1d483774c0db9344}{Scout release}.
+\bibitem{rw} S. Russell and E. Wefald. \href{https://doi.org/10.1016/0004-3702(91)90015-C}{Principles of metareasoning}. \emph{Artificial Intelligence} 49, 361--395, 1991.
+\bibitem{hay} N. Hay, S. Russell, D. Tolpin and S. E. Shimony. Selecting computations: Theory and applications. \emph{UAI}, 2012. \arx{1207.5879}.
+\bibitem{options} R. S. Sutton, D. Precup and S. Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. \emph{Artificial Intelligence} 112, 181--211, 1999.
+\bibitem{oc} P.-L. Bacon, J. Harb and D. Precup. The option-critic architecture. \emph{AAAI}, 2017. \arx{1609.05140}.
+\bibitem{fun} A. S. Vezhnevets et al. FeUdal Networks for hierarchical reinforcement learning. \emph{ICML}, 2017.
+\bibitem{scout} A. Chadha. When to Re-Plan: Subgoal Persistence in Hierarchical Latent Reasoning. \arx{2606.03741}, 2026.
+\bibitem{hrm} G. Wang et al. Hierarchical Reasoning Model. \arx{2506.21734}, 2025.
+\bibitem{act} A. Graves. Adaptive computation time for recurrent neural networks. \arx{1603.08983}, 2016.
+\bibitem{skip} V. Campos et al. Skip RNN: Learning to skip state updates in recurrent neural networks. \emph{ICLR}, 2018.
+\bibitem{ponder} A. Banino, J. Balaguer and C. Blundell. PonderNet: Learning to ponder. \arx{2107.05407}, 2021.
+\bibitem{honda} K. Honda, R. Yonetani, M. Nishimura and T. Kozuno. When to Replan? An adaptive replanning strategy for autonomous navigation using deep reinforcement learning. \arx{2304.12046v3}, 2024.
+\bibitem{xu} W. Xu et al. Continue or Replan? Bernoulli-continuation policy learning for adaptive horizon execution. \arx{2608.03483}, 2026.
+\bibitem{sat} L. Xu, F. Hutter, H. H. Hoos and K. Leyton-Brown. SATzilla: Portfolio-based algorithm selection for SAT. \emph{JAIR} 32, 565--606, 2008. \arx{1111.2249}.
+\bibitem{luby} M. Luby, A. Sinclair and D. Zuckerman. Optimal speedup of Las Vegas algorithms. \emph{Information Processing Letters} 47, 173--180, 1993.
+\bibitem{kautz} H. Kautz, E. Horvitz, Y. Ruan, C. Gomes and B. Selman. \href{https://www.microsoft.com/en-us/research/publication/dynamic-restart-policies/}{Dynamic restart policies}. \emph{AAAI}, 2002.
+\bibitem{streeter} M. Streeter. Bayes optimal early stopping policies for black-box optimization. \arx{1902.08285}, 2019.
+\bibitem{minton} S. Minton, M. D. Johnston, A. B. Philips and P. Laird. Minimizing conflicts: A heuristic repair method for constraint satisfaction and scheduling problems. \emph{Artificial Intelligence} 58, 161--205, 1992.
+\bibitem{athey} S. Athey and S. Wager. Policy learning with observational data. \emph{Econometrica} 89, 133--161, 2021. \arx{1702.02896}.
+\bibitem{trees} P. Geurts, D. Ernst and L. Wehenkel. Extremely randomized trees. \emph{Machine Learning} 63, 3--42, 2006.
+\bibitem{astrax} A. Chadha. \href{https://github.com/Ayushichadha/astrax/tree/195cfee23d1be08528c7f07c66c06c72324a1d95/papers/metacontrol}{Action Quality and Sequential Metacontrol in Verified Mathematical Search}. Astrax working manuscript and fresh-action archive, 2026.
+\end{thebibliography}
+\endgroup
+\newpage
+\appendix
+\section{Scout training and metric reconciliation}
+\lead{Original training.}
+Hidden and goal dimensions were 32, with two attention heads, one layer and one cycle at each level. The objective used Stablemax token loss, halt and continue losses, directional weight 0.05 and zero intervention penalty. The original study reports AdamATan2 for dense weights. The code permits an Adam fallback and uses sparse SignSGD for puzzle embeddings. The historical backend is unverified. Training used batch size four, learning rate $10^{-4}$, puzzle-embedding learning rate $10^{-2}$, weight decay 0.1, no warmup and 400 CPU optimizer steps. Stochastic seed-0 training averaged 3.945 emissions per completed episode. The calibrated thresholds for seeds 0--2 were 0.498200, 0.500531 and 0.498535. The budget calibration counts were 2.000000, 1.998914 and 2.003257.
+
+\lead{Separate training controls.}
+The corrected fixed-period matrix covered $P\in\{1,3,4,6,\infty\}$ and three seeds. The average episode accuracy advantage of $P=6$ over $P=4$ was 0.248 percentage points. In the seed-0 matched comparison, the separately trained fixed models scored 48.132\% and 48.560\%. Those two weight files were reconstructed deterministically after the original training summaries were saved. They are separate from the forced interventions on adaptive weights.
+
+\begin{center}
+\captionof{table}{All six forced schedules on the frozen seed-0 worker. Pooled accuracy uses 949,057 valid tokens. Episode accuracy weights all 3,686 episodes equally. Each row has zero complete solutions.}
+\begin{tabular}{lrrrr}
+\toprule
+Schedule & Dwells & Pooled (\%) & Episode (\%) & LM loss/pass\\\midrule
+$[1,2]$ &1,6&50.96554&46.70020&1.957841\\
+$[1,3]$ &2,5&51.67013&48.14260&1.956874\\
+$[1,4]$ &3,4&52.02364&48.75110&1.956718\\
+$[1,5]$ &4,3&52.12058&48.82422&1.956983\\
+$[1,6]$ &5,2&52.07485&48.66222&1.957440\\
+$[1,7]$ &6,1&51.88961&48.23518&1.957845\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an episode with $V_i$ valid tokens, pooled accuracy is $\sum_i C_i/\sum_i V_i$ and episode accuracy is $\sum_i(C_i/V_i)/n$. Both select 5 in this sweep. The three-clock comparison in Table 1 omitted 5. Its best seed-0 value therefore occurs at 4. Neither switching the metric nor including the extra clocks can be justified for seeds 1 and 2 without the missing episode records.
+
+The original longer-first minus shorter-first pooled differences in points were $0.924$ $[0.847,1.006]$ for 7 versus 2, $0.405$ $[0.346,0.472]$ for 6 versus 3 and $0.097$ $[0.075,0.123]$ for 5 versus 4. None of the three original equality predictions survived its paired interval check. Since both dwells sum to seven, these comparisons cannot identify separate effects for each dwell.
+\newpage
+\section{Fitting and replay details}
+\lead{Scout inputs.}
+Of 27,642 persist-only decisions, 22,116 matched the six-clock matrix by original episode ID and decision time. The replay checks the SHA-256 digests of both inputs, confirms that the reference has no optional interventions, verifies the pass count and validates the denominators. Neither episode ID, token count, future features nor correctness enters an evaluation decision. Fold assignment uses NumPy's eight-way contiguous split of IDs 0 through 4606, including the gaps left by the calibration split. The two influential blocks are 2200--2309 and 3410--3519.
+
+\lead{Model specifications.}
+Ridge uses training-standardized inputs, an intercept and penalty 100 on summed squared error. The state model uses the two progress cosines, trend, halt-minus-continue signal and gate. Dwell is constant within a pass before replacement. History concatenates those features from pass 2 through the current pass. Tree ensembles use 128 extremely randomized trees, all five features, minimum leaf size 32, no bootstrap and seed $53017+t-2$. No internal hyperparameter sweep was performed. The threshold comparison uses float32. The tree rule selects passes 2 through 7 with counts $(0,1,1,3131,295,258)$.
+
+\lead{Uncertainty.}
+The original sweep uses 10,000 paired episode draws with Philox seed 20260822. The new replay uses 10,000 percentile draws with seed 53017, resampling occupied blocks indexed by $\lfloor\mathrm{ID}/w\rfloor$ and recomputing the ratio of total token difference to total valid tokens. Choices are fixed. The original oracle calculation reselects the best fixed clock within each draw. The new block analysis conditions on the fold-selected comparator. This explains why their reported ranges differ.
+
+\lead{Astrax scores.}
+For packing, verify each recorded circle's boundary and every pairwise squared separation, then divide summed radii by $\sqrt{n/\pi}$. For autoconvolution, verify 64 nonnegative coefficients with positive total mass and use normalized utility $-64\max(a*a)/(\sum_i a_i)^2$, where $*$ denotes discrete convolution. We subtract each state's three-action mean for fitting. This common offset preserves action differences.
+
+Within each cell, remove features with standard deviation at most $10^{-10}\max(1,|\bar x|)$, standardize retained features and fit a ridge penalty of 10. The 16 archived inputs include progress, option history and task-specific geometry or shape. Evaluate $\gamma=0,0.1,\ldots,1$ with all preprocessing refit inside leave-one-out folds. Ties favor smaller corrections. The final comparison averages nine equally weighted cells, drawing eight test states per cell with replacement 20,000 times. Within-cell shuffles of assignments give exploratory upper-tail probabilities of .574, .149 and .199 for full ridge, error selection and utility selection respectively. These measure assignment relative to shuffling, a different null from zero net gain over the fixed comparator.
+\newpage
+\section{Restart protocol and agent records}
+\lead{Random streams and partitions.}
+For start $i$, the two paths use the C++ Mersenne Twister (MT19937) with seeds $2i$ and $2i+1$. The paired design holds these paths fixed across all policies. Uniform integer draws use the standard library, whose implementation can vary by platform. Development IDs are 10000--21999, tuning 30000--33999, initial test 100000--119999 and follow-up 600000--699999. The agent saw the first 64 cases unresolved after two blocks among IDs 500000--500099. The outcomes of the agent batch were generated after recording the decisions.
+
+\lead{Tuning.}
+The reactive grid crosses conflict thresholds $\{1,2,3,4,5,99\}$ with stagnation thresholds $\{0,3,6,9,12,18,24,36,99\}$. Ties favor the first listed combination. The six tuning success rates in order were 55.275, 55.250, 55.975, 56.075, 57.775 and 62.025 percent. The corresponding initial test rates were 57.830, 56.065, 56.135, 56.310, 57.500 and 61.540 percent.
+
+The backward regressors use 100 extremely randomized trees with minimum leaf size 50 and seed $100+t$. Inputs are conflicts and stagnation age at the first and current blocks, plus the reduction in conflicts in the latest block. Each training slice is assigned in reverse decision order starting at $t=6$. The local target is a fresh path's first-block solve indicator minus the current path's next-block solve indicator. Intervals for these first two stages use 10,000 paired bootstrap draws implemented by sampling the multinomial counts of losses, ties and rescues with seed 178.
+
+\lead{Agent prompt and scoring.}
+The substantive decision instruction, following the input-file restriction, was
+\begin{quote}\small
+Each row: id, attacking pairs after 12 moves, moves since improvement at 12, pairs after 24 moves, moves since improvement at 24. The 16-queens worker starts with independent random rows, one queen per column. Each move picks a random conflicted queen, moves within column to uniformly random minimum-conflict row (including current). A verified solution at any point wins. At move 24 choose R (restart now from a fresh random board for 72 moves) or P (persist 60 more moves then restart for 12 moves). For each row decide to maximize success. Return one comma-separated list of IDs choosing R, all others P, and brief policy description.
+\end{quote}
+The restart IDs in ascending order were 2, 8, 10, 13, 14, 16, 18, 20, 21, 22, 28, 29, 30, 31, 32, 33, 35, 40, 45, 46, 47, 48, 49, 51, 53, 57, 58, 59, 60 and 64. The accompanying files retain their original order. Replay checks the cards against the regenerated prefixes. Scoring these decisions is deterministic. Regenerating the same language-model answer is not assumed.
+\newpage
+\section{Robustness and replication details}\label{app:checks}
+\lead{Choosing a clock across training seeds.}
+For each checkpoint we selected the clock with highest mean episode accuracy on the other two seeds from the original three candidates. For seeds 0, 1 and 2 respectively this selects $k=6,4,6$. The adaptive deficits are 1.961, 0.071 and 0.025 percentage points. The ranking survives this change, but the gaps on seeds 1 and 2 are very small. The seeds share evaluation examples. Holding out a checkpoint cannot replace holding out source puzzles.
+
+\lead{Refitting without influential cases.}
+We excluded original IDs 2200--2309 (block 20), 3410--3519 (block 31) or both from all folds, retaining the original boundaries and buffers. We refit the clock, score-only ridge and current-state trees. The following are post hoc influence checks. Removing hard or informative cases changes the target distribution.
+
+\begin{center}
+\captionof{table}{Change in pooled accuracy against the refitted clock in percentage points. The final two columns count net correct tokens.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Excluded & Valid tokens & Ridge gain & Tree gain & Ridge tokens & Tree tokens\\\midrule
+Neither&949,057&0.05205&0.07081&494&672\\
+20&927,752&0.01768&0.03913&164&363\\
+31&915,801&0.00109&0.02501&10&229\\
+Both&894,496&0.00201&0.00011&18&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Independent restart implementation.}
+The third stage uses SplitMix64 with rejection sampling and separate stream offsets spaced $2^{20}$ draws apart. It recomputes each queen's conflicts from row and diagonal occupancy and directly verifies all pairs at the decision and outcome boundaries. The primary 16-queens sample starts at ID 1000000. The secondary samples of 100,000 per size start at 2000000, 3000000 and 4000000 for sizes 12, 20 and 24. All use 96 moves and the same action after 24 moves when at least four pairs remain.
+
+\begin{center}
+\captionof{table}{Stage 3. Each contrast compares the trigger policy to its own fallback. Gain and 97.5\% ranges are in points. Only the 16-queens row tests the primary predictions.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Size & Triggered & Late restart & Continue\\\midrule
+12 &355&$+0.009\ [-0.020,0.038]$&$-0.012\ [-0.041,0.017]$\\
+16 &18,316&$+0.077\ [0.034,0.120]$&$-0.209\ [-0.252,-0.166]$\\
+20 &14,117&$-0.148\ [-0.337,0.042]$&$-1.353\ [-1.540,-1.163]$\\
+24 &32,671&$-1.239\ [-1.531,-0.949]$&$-4.390\ [-4.677,-4.101]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under equal marginal solve rates and independent starts, the number of rescues conditional on all discordant pairs is binomial with probability $1/2$. We used exact two-sided tests and a Bonferroni correction for the two primary comparisons. Ranges use 50,000 paired multinomial bootstrap draws with seed 331. The simultaneous testing criterion uses the exact tests. Other sizes are descriptive.
+\end{document}

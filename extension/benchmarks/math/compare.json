@@ -1,0 +1,32 @@
+{
+  "cap5": {
+    "reactive_minus_learned": 0.048828125,
+    "ci": [
+      -0.001953125,
+      0.09765625
+    ],
+    "reactive": {
+      "min_gain": 0.05859375,
+      "simultaneous_width": 0.080078125
+    },
+    "learned": {
+      "min_gain": 0.009765625,
+      "simultaneous_width": 0.083984375
+    }
+  },
+  "cycle7": {
+    "reactive_minus_learned": 0.037109375,
+    "ci": [
+      -0.015625,
+      0.08984375
+    ],
+    "reactive": {
+      "min_gain": 0.029296875,
+      "simultaneous_width": 0.083984375
+    },
+    "learned": {
+      "min_gain": -0.0078125,
+      "simultaneous_width": 0.087890625
+    }
+  }
+}

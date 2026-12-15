@@ -1,0 +1,478 @@
+{
+  "clock": {
+    "rate": 0.649625,
+    "levels": [
+      0.8279,
+      0.5747,
+      0.621,
+      0.5749
+    ],
+    "gain": 0.0,
+    "fits": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "frontier": {
+    "rate": 0.64725,
+    "levels": [
+      0.83,
+      0.58,
+      0.6075,
+      0.5715
+    ],
+    "gain": -0.002375,
+    "fits": [
+      -0.0025,
+      -0.002125,
+      -0.00725,
+      0.00625,
+      -0.00625
+    ],
+    "wins": 1601,
+    "losses": 1696,
+    "ci": [
+      -0.007124999999999999,
+      0.002275624999999991
+    ]
+  },
+  "door": {
+    "rate": 0.62825,
+    "levels": [
+      0.7435,
+      0.5615,
+      0.6315,
+      0.5765
+    ],
+    "gain": -0.021375,
+    "fits": [
+      -0.0215,
+      -0.021125,
+      -0.02625,
+      -0.01275,
+      -0.02525
+    ],
+    "wins": 2772,
+    "losses": 3627,
+    "ci": [
+      -0.0291,
+      -0.01375
+    ]
+  },
+  "reactive": {
+    "rate": 0.649075,
+    "levels": [
+      0.8287,
+      0.5751,
+      0.618,
+      0.5745
+    ],
+    "gain": -0.00055,
+    "fits": [
+      -0.002125,
+      -0.00375,
+      -0.001625,
+      0.005875,
+      -0.001125
+    ],
+    "wins": 612,
+    "losses": 634,
+    "ci": [
+      -0.0022256249999999993,
+      0.0010999999999999998
+    ]
+  },
+  "trees": {
+    "rate": 0.64645,
+    "levels": [
+      0.8188,
+      0.5608,
+      0.6302,
+      0.576
+    ],
+    "gain": -0.003175,
+    "fits": [
+      -0.00475,
+      -0.00175,
+      -0.006625,
+      0.0,
+      -0.00275
+    ],
+    "wins": 1774,
+    "losses": 1901,
+    "ci": [
+      -0.00645,
+      0.0001006249999999913
+    ]
+  },
+  "raw": {
+    "rate": 0.64905,
+    "levels": [
+      0.8289,
+      0.5712,
+      0.6258,
+      0.5703
+    ],
+    "gain": -0.000575,
+    "fits": [
+      -0.000125,
+      0.00125,
+      -0.006,
+      0.006375,
+      -0.004375
+    ],
+    "wins": 1820,
+    "losses": 1843,
+    "ci": [
+      -0.0033,
+      0.0021
+    ]
+  },
+  "prefix": {
+    "rate": 0.6496,
+    "levels": [
+      0.8294,
+      0.5711,
+      0.6243,
+      0.5736
+    ],
+    "gain": -2.5e-05,
+    "fits": [
+      0.002875,
+      0.001,
+      -0.00675,
+      0.0065,
+      -0.00375
+    ],
+    "wins": 1617,
+    "losses": 1618,
+    "ci": [
+      -0.002425,
+      0.00245
+    ]
+  },
+  "fitclock": {
+    "rate": 0.652375,
+    "levels": [
+      0.83,
+      0.5726,
+      0.6297,
+      0.5772
+    ],
+    "gain": 0.00275,
+    "fits": [
+      0.003625,
+      0.0005,
+      -0.004625,
+      0.0135,
+      0.00075
+    ],
+    "wins": 1821,
+    "losses": 1711,
+    "ci": [
+      0.0005243750000000004,
+      0.005049999999999999
+    ]
+  },
+  "paired_prefix_vs_fitclock": {
+    "rate": 0.6496,
+    "levels": [
+      0.8294,
+      0.5711,
+      0.6243,
+      0.5736
+    ],
+    "gain": -0.002775,
+    "fits": [
+      -0.00075,
+      0.0005,
+      -0.002125,
+      -0.007,
+      -0.0045
+    ],
+    "wins": 467,
+    "losses": 578,
+    "ci": [
+      -0.00445,
+      -0.001075
+    ]
+  },
+  "paired_prefix_vs_reactive": {
+    "rate": 0.6496,
+    "levels": [
+      0.8294,
+      0.5711,
+      0.6243,
+      0.5736
+    ],
+    "gain": 0.000525,
+    "fits": [
+      0.005,
+      0.00475,
+      -0.005125,
+      0.000625,
+      -0.002625
+    ],
+    "wins": 1631,
+    "losses": 1610,
+    "ci": [
+      -0.0024000000000000002,
+      0.0034999999999999996
+    ]
+  },
+  "details": [
+    {
+      "level": "BabyAI-GoToObjMazeS4-v0",
+      "ceiling": {
+        "n": 2000,
+        "constant": 1660,
+        "prefix": 1664,
+        "oracle": 1873,
+        "nodes": 104,
+        "singleton_full_paths": 14
+      },
+      "fits": [
+        {
+          "clock": 32,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "1"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            0,
+            6
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        }
+      ],
+      "initial": {
+        "n": 2000,
+        "constant": 1660,
+        "prefix": 1660,
+        "oracle": 1873,
+        "nodes": 10,
+        "singleton_full_paths": 0
+      }
+    },
+    {
+      "level": "BabyAI-GoToObjMazeS6-v0",
+      "ceiling": {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1160,
+        "oracle": 1436,
+        "nodes": 136,
+        "singleton_full_paths": 25
+      },
+      "fits": [
+        {
+          "clock": 32,
+          "reactive": [
+            0,
+            6
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "20"
+        },
+        {
+          "clock": 0,
+          "reactive": [
+            0,
+            -1
+          ],
+          "min_support": "80"
+        },
+        {
+          "clock": 32,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        }
+      ],
+      "initial": {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1160,
+        "oracle": 1436,
+        "nodes": 10,
+        "singleton_full_paths": 0
+      }
+    },
+    {
+      "level": "BabyAI-GoToOpen-v0",
+      "ceiling": {
+        "n": 2000,
+        "constant": 1263,
+        "prefix": 1269,
+        "oracle": 1496,
+        "nodes": 163,
+        "singleton_full_paths": 41
+      },
+      "fits": [
+        {
+          "clock": 8,
+          "reactive": [
+            0,
+            0
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            -1,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 0,
+          "reactive": [
+            0,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 40,
+          "reactive": [
+            1,
+            0
+          ],
+          "min_support": "40"
+        },
+        {
+          "clock": 0,
+          "reactive": [
+            10,
+            0
+          ],
+          "min_support": "10"
+        }
+      ],
+      "initial": {
+        "n": 2000,
+        "constant": 1263,
+        "prefix": 1269,
+        "oracle": 1496,
+        "nodes": 10,
+        "singleton_full_paths": 0
+      }
+    },
+    {
+      "level": "BabyAI-GoTo-v0",
+      "ceiling": {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1173,
+        "oracle": 1393,
+        "nodes": 214,
+        "singleton_full_paths": 61
+      },
+      "fits": [
+        {
+          "clock": 0,
+          "reactive": [
+            0,
+            -1
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 8,
+          "reactive": [
+            0,
+            0
+          ],
+          "min_support": "80"
+        },
+        {
+          "clock": 0,
+          "reactive": [
+            0,
+            -1
+          ],
+          "min_support": "1"
+        },
+        {
+          "clock": 24,
+          "reactive": [
+            3,
+            2
+          ],
+          "min_support": "inf"
+        },
+        {
+          "clock": 0,
+          "reactive": [
+            1,
+            3
+          ],
+          "min_support": "20"
+        }
+      ],
+      "initial": {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1162,
+        "oracle": 1393,
+        "nodes": 10,
+        "singleton_full_paths": 0
+      }
+    }
+  ]
+}

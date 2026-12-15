@@ -1,0 +1,122 @@
+{
+  "original": {
+    "n": 2000,
+    "reference": 0.645,
+    "details": [
+      {
+        "n": 500,
+        "constant": 419,
+        "prefix": 424,
+        "oracle": 466,
+        "nodes": 82,
+        "singleton_full_paths": 21,
+        "initial": 420,
+        "full": 456
+      },
+      {
+        "n": 500,
+        "constant": 288,
+        "prefix": 291,
+        "oracle": 360,
+        "nodes": 94,
+        "singleton_full_paths": 20,
+        "initial": 290,
+        "full": 347
+      },
+      {
+        "n": 500,
+        "constant": 310,
+        "prefix": 317,
+        "oracle": 372,
+        "nodes": 114,
+        "singleton_full_paths": 43,
+        "initial": 316,
+        "full": 365
+      },
+      {
+        "n": 500,
+        "constant": 277,
+        "prefix": 285,
+        "oracle": 339,
+        "nodes": 119,
+        "singleton_full_paths": 35,
+        "initial": 279,
+        "full": 327
+      }
+    ],
+    "rates": {
+      "constant": 0.647,
+      "initial": 0.6525,
+      "prefix": 0.6585,
+      "full": 0.7475,
+      "oracle": 0.7685
+    },
+    "certificate": {
+      "observed_gap": 0.013499999999999956,
+      "contested": 0.307,
+      "v_upper": 0.3373680730954153,
+      "radius": 0.036528665205434324,
+      "upper": 0.05002866520543428
+    }
+  },
+  "fresh": {
+    "n": 8000,
+    "reference": 0.649625,
+    "details": [
+      {
+        "n": 2000,
+        "constant": 1660,
+        "prefix": 1664,
+        "oracle": 1873,
+        "nodes": 104,
+        "singleton_full_paths": 14,
+        "initial": 1660,
+        "full": 1792
+      },
+      {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1160,
+        "oracle": 1436,
+        "nodes": 136,
+        "singleton_full_paths": 25,
+        "initial": 1160,
+        "full": 1358
+      },
+      {
+        "n": 2000,
+        "constant": 1263,
+        "prefix": 1269,
+        "oracle": 1496,
+        "nodes": 163,
+        "singleton_full_paths": 41,
+        "initial": 1269,
+        "full": 1432
+      },
+      {
+        "n": 2000,
+        "constant": 1160,
+        "prefix": 1173,
+        "oracle": 1393,
+        "nodes": 214,
+        "singleton_full_paths": 61,
+        "initial": 1162,
+        "full": 1341
+      }
+    ],
+    "rates": {
+      "constant": 0.655375,
+      "initial": 0.656375,
+      "prefix": 0.65825,
+      "full": 0.740375,
+      "oracle": 0.77475
+    },
+    "certificate": {
+      "observed_gap": 0.008624999999999994,
+      "contested": 0.304125,
+      "v_upper": 0.3193090365477076,
+      "radius": 0.017470379409687528,
+      "upper": 0.026095379409687522
+    }
+  }
+}

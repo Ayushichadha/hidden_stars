@@ -1,0 +1,4 @@
+BabyAI-GoToObjMazeS4-v0 415 / 500, all actions, decisions and outcomes match.
+BabyAI-GoToObjMazeS6-v0 273 / 500, all actions, decisions and outcomes match.
+BabyAI-GoToOpen-v0 294 / 500, all actions, decisions and outcomes match.
+BabyAI-GoTo-v0 281 / 500, all actions, decisions and outcomes match.

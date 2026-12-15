@@ -1,0 +1,34 @@
+# Revision, routing and the value of feedback
+
+## Related work
+
+**Replanning within a trial.** ReAct interleaves reasoning and environmental actions. On ALFWorld, the agent can decide when to insert a thought ([Yao et al., 2023](https://arxiv.org/abs/2210.03629v3)). AdaPlanner distinguishes observations that help ground an existing plan from those that violate an expectation and call for plan repair ([Sun et al., 2023](https://arxiv.org/abs/2305.16653v1)). SwiftSage gives a particularly useful precedent for a reactive control. Its fast policy hands off to a slower planner after five consecutive steps without reward, an invalid proposal, a critical decision or an unexpected observation. The fast policy resumes when the action buffer empties ([Lin et al., 2023](https://arxiv.org/abs/2305.17390v2), §3.4). These mechanisms couple the trigger to the procedure that responds. To isolate the trigger's contribution, one can offer the same repair procedure at fixed times and in response to observable events. Reflexion introduces another opportunity for revision by retaining feedback in memory across trials ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366v4)). Its retry budget changes what the agent can learn before its final attempt.
+
+**Deferral and routing.** A system that can delegate a prediction needs to compare its own conditional error with the expert's error on the same case ([Mozannar and Sontag, 2020](https://arxiv.org/abs/2006.01862v3), Eq. 3). Both predictors may struggle on the same inputs. RouteLLM estimates which model a user would prefer from the prompt and thresholds that estimate to control cost ([Ong et al., 2025](https://arxiv.org/abs/2406.18665v4)). FrugalGPT can first inspect a candidate answer before deciding whether to query another service ([Chen et al., 2023](https://arxiv.org/abs/2305.05176v1)). Sequential revision adds an opportunity cost. A controller that spends its last intervention now gives up the chance to use it after a later observation. Its comparator must specify what happens after deferral.
+
+**Process scores and downstream outcomes.** AgentPRM uses Monte Carlo continuation returns to learn action values on ALFWorld. In one training run with 10,000 rollouts, validation process reward kept increasing after task success began to decline ([Choudhury, 2025](https://arxiv.org/abs/2502.10325v1), Fig. 3). A separate discrepancy can arise even with accurate scores. A score may rank cases by difficulty while leaving the preferred action unchanged within each decision round. Tracking both the decisions that change and their paired terminal effects separates these explanations. BAGEN evaluates agents' estimates of remaining resource needs and studies when to alert or stop ([Lin et al., 2026](https://arxiv.org/abs/2606.00198v1)). The related question for a fixed intervention budget is how to allocate the remaining opportunities to revise.
+
+**Interactive benchmarks.** BabyAI combines generated language instructions with a partially observable grid and a verifier for action sequences ([Chevalier-Boisvert et al., 2019](https://arxiv.org/abs/1810.08272v4)). ALFWorld aligns text games with embodied household tasks and distinguishes familiar rooms from unseen layouts ([Shridhar et al., 2021](https://arxiv.org/abs/2010.03768v2)). These distinctions determine what a successful intervention demonstrates. A text-only household trial tests decisions under textual feedback. A grid controller with access to the full map has a different information set from a policy using the default local observation. For both environments, the worker, observation interface, task subset and episode limit define the comparison.
+
+## Design implications
+
+- A reward-streak rule can collapse to a clock. If every unfinished trajectory has zero reward, the first five-step drought always ends at step five. Measure variation in trigger time among episodes still active at that step. Use observable events such as a failed command for a complementary reactive control.
+- For binary task success, report rescues and losses relative to the same baseline. Their difference divided by all paired episodes is the change in success rate. Restricting the denominator to cases that triggered intervention answers a different question.
+- Separate access to simulator internals for cloning and outcome verification from access for action selection. A privileged planner queried by all policies at the same allowance supports a timing comparison, with limited implications for language understanding.
+- Record actions, model calls, tokens and wall time separately where applicable. A shared action cap alone permits different inference costs. A fixed count of interventions can also conceal differences in how many steps each repair consumes.
+
+## Primary texts checked
+
+| Authors | Title and source | Passage |
+| --- | --- | --- |
+| Yao et al. | [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/pdf/2210.03629v3), ICLR 2023 | Sparse reasoning and ALFWorld prompts |
+| Sun et al. | [AdaPlanner: Adaptive Planning from Feedback with Language Models](https://arxiv.org/pdf/2305.16653v1), 2023 | In-plan and out-of-plan refiners, ALFWorld example |
+| B. Y. Lin et al. | [SwiftSage: A Generative Agent with Fast and Slow Thinking for Complex Interactive Tasks](https://arxiv.org/pdf/2305.17390v2), 2023 | §3.4, module activation and deactivation in ScienceWorld |
+| Shinn et al. | [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/pdf/2303.11366v4), 2023 | Episodic memory and repeated ALFWorld trials |
+| Mozannar and Sontag | [Consistent Estimators for Learning to Defer to an Expert](https://arxiv.org/pdf/2006.01862v3), 2020 | System loss and Bayes decision |
+| Ong et al. | [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/pdf/2406.18665v4), ICLR 2025 | Win probability and cost threshold |
+| L. Chen, Zaharia and Zou | [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/pdf/2305.05176v1), 2023 | Cascade thresholds and query costs |
+| Choudhury | [Process Reward Models for LLM Agents: Practical Framework and Directions](https://arxiv.org/pdf/2502.10325v1), 2025 | AgentPRM rollout collection and Fig. 3 |
+| Y. Lin et al. | [BAGEN: Are LLM Agents Budget-Aware?](https://arxiv.org/pdf/2606.00198v1), 2026 | Internal and external budgets, replay and early stopping |
+| Chevalier-Boisvert et al. | [BabyAI: A Platform to Study the Sample Efficiency of Grounded Language Learning](https://arxiv.org/pdf/1810.08272v4), ICLR 2019 | Verifier and default egocentric observations |
+| Shridhar et al. | [ALFWorld: Aligning Text and Embodied Environments for Interactive Learning](https://arxiv.org/pdf/2010.03768v2), ICLR 2021 | TextWorld interface and seen/unseen room splits |
