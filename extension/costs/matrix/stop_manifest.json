@@ -1,0 +1,34 @@
+{
+  "core": 2,
+  "seed": 146100000,
+  "n": 4096,
+  "jobs": [
+    [
+      "WWWWWWWW",
+      false
+    ],
+    [
+      "WWWWWWWW",
+      true
+    ],
+    [
+      "TTTTTTTT",
+      false
+    ],
+    [
+      "TTTTTTTT",
+      true
+    ]
+  ],
+  "order_seed": 146110000,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "sha256": {
+    "stop.py": "6f4252e4f0b627d9e89d3b89d2989ab8035c0dccfc952979a0e14f6f5a5e6db3",
+    "measure.py": "fdf09b23275fa80bed8736d81756a86b61f0c6e4961c511ffa1c37b20126f173",
+    "stop_protocol.md": "49fc81078a47ac8ac8a6f7fe6a31e816e91b7f44d18a02bc6b73d64b0015af21",
+    "trial.py": "40a065135f517722733252a2eb87b55dc3988f384e32bcc19ccd840d16f4e6d1",
+    "stop.npz": "992d28675c1d0a29612a8f50b2c52ed865317916199dfd1b28e7a6fffa612224"
+  }
+}

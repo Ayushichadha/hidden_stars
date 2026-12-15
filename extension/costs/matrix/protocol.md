@@ -1,0 +1,7 @@
+# Spencer schedules under a CPU deadline
+
+Freeze the ten schedules in the previous [development experiment](../../metareasoning/spencer/protocol.md), including four selected by agents. Test on 2,048 new independent seed streams starting at 146010000, each shared across schedules and regimes. For each seed shuffle all 20 jobs together, using order RNG 146020100. Warm up first on 32 streams starting at 146001000. Pin a single thread to CPU 2.
+
+Compare the original eight moves to a 400 μs process CPU allowance after the initial evaluation. This allowance was chosen after timing pure prefixes on separate exploratory streams 146000000–146000099. Eight T moves took about this much CPU. Stop proposing at the deadline or after eight attempts. Discard any move whose evaluation finishes late, charging its actual cost. Timing includes proposal generation and evaluator calls. Record total CPU, elapsed, evaluation count, late attempts, number of timely moves and attained discrepancy. Test the final matrices independently by full enumeration.
+
+Primary comparison in each regime is pure W minus pure T normalized terminal discrepancy. Report all ten schedules, including CPU and benefit relative to W. Use paired descriptive 95% intervals over 64 consecutive blocks of 32 starts for score and CPU contrasts. No multiplicity correction or ranking guarantee. No processor-independent claim or inference over the population of model sessions.

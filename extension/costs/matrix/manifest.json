@@ -1,0 +1,116 @@
+{
+  "sha256": {
+    "protocol.md": "19a2e223ff556fda6887d0f734bbb842a6e004890cf5ee727747499ce3664ef9",
+    "measure.py": "fdf09b23275fa80bed8736d81756a86b61f0c6e4961c511ffa1c37b20126f173",
+    "trial.py": "40a065135f517722733252a2eb87b55dc3988f384e32bcc19ccd840d16f4e6d1",
+    "test_schedules.py": "841c1ee65a2d749ac681f55bc8f361215697023b161da749ed92e6a6fba2d287",
+    "samples.npz": "c0276007322c8dda994746093b9bb97de95effd5f17ba62c2ac0318672777e69"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "linux": "6.18.64",
+  "core": 2,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota": "400000 100000",
+  "cpu_clock": {
+    "implementation": "clock_gettime(CLOCK_PROCESS_CPUTIME_ID)",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-09
+  },
+  "wall_clock": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-09
+  },
+  "jobs": [
+    [
+      "DDDDDDDD",
+      0
+    ],
+    [
+      "DDDDDDDD",
+      400000
+    ],
+    [
+      "LLLLLLLL",
+      0
+    ],
+    [
+      "LLLLLLLL",
+      400000
+    ],
+    [
+      "RRLLLLLL",
+      0
+    ],
+    [
+      "RRLLLLLL",
+      400000
+    ],
+    [
+      "RRRRRRRR",
+      0
+    ],
+    [
+      "RRRRRRRR",
+      400000
+    ],
+    [
+      "RRRWWWWW",
+      0
+    ],
+    [
+      "RRRWWWWW",
+      400000
+    ],
+    [
+      "TTTTTTTT",
+      0
+    ],
+    [
+      "TTTTTTTT",
+      400000
+    ],
+    [
+      "TWWWWWWW",
+      0
+    ],
+    [
+      "TWWWWWWW",
+      400000
+    ],
+    [
+      "WWTWWTWW",
+      0
+    ],
+    [
+      "WWTWWTWW",
+      400000
+    ],
+    [
+      "WWWWWWWT",
+      0
+    ],
+    [
+      "WWWWWWWT",
+      400000
+    ],
+    [
+      "WWWWWWWW",
+      0
+    ],
+    [
+      "WWWWWWWW",
+      400000
+    ]
+  ],
+  "seed": 146010000,
+  "n": 2048,
+  "order_seed": 146020100,
+  "warmup": [
+    146001000,
+    146001031
+  ]
+}
