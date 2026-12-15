@@ -1,0 +1,37 @@
+{
+  "start_ns": 21672573993374,
+  "rows": [
+    {
+      "program": "AAAEAAEA",
+      "total": 174,
+      "multiplicity": 3362,
+      "cpu_ns": 49608673,
+      "start_ns": 21682204379141,
+      "end_ns": 21682253990142
+    },
+    {
+      "program": "BBEBBBEB",
+      "total": 216,
+      "multiplicity": 6107,
+      "cpu_ns": 50756954,
+      "start_ns": 21685716444582,
+      "end_ns": 21685767202370
+    },
+    {
+      "program": "CCECECEC",
+      "total": 192,
+      "multiplicity": 4469,
+      "cpu_ns": 222197175,
+      "start_ns": 21689532636223,
+      "end_ns": 21689618044887
+    },
+    {
+      "program": "EEEDDEDD",
+      "total": 216,
+      "multiplicity": 6192,
+      "cpu_ns": 101328200,
+      "start_ns": 21694027036141,
+      "end_ns": 21694129632343
+    }
+  ]
+}
