@@ -1,10 +1,45 @@
-# Scout: Subgoal Persistence and Adaptive Revision in Hierarchical Reasoning
+# Hidden Stars
 
-[![CI](https://github.com/Ayushichadha/scout/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayushichadha/scout/actions/workflows/ci.yml)
 
-Scout extends [Sapient's Hierarchical Reasoning Model (HRM)](https://github.com/sapientinc/HRM)
-with a manager–worker interface for persistent directional commitments in latent
-space. This repository contains research code for two papers by **Ayushi Chadha**:
+[![CI](https://github.com/Ayushichadha/hidden_stars/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayushichadha/hidden_stars/actions/workflows/ci.yml)
+
+**When is another progress score worth acquiring?** This repository contains
+Ayushi Chadha’s research on revising a strategy while a worker is still solving
+a problem. The original Scout experiments study a hierarchical reasoner. The new
+study tests the same decision in navigation, mathematical search and live agent sessions.
+
+## A Score Is Not a Policy
+
+[Read the research draft](extension/metareasoning/paper/preprint.pdf) ·
+[Browse the experiments](extension/README.md) ·
+[Inspect the algorithm](extension/metareasoning/theory/frontier.py) ·
+[See the agent decisions](extension/metareasoning/agents/)
+
+On 32,768 fresh cap-set searches, a controller that could request a binary
+progress signal gained **0.0309 net vertices per start** over every schedule
+assignment based on the exact starting size, at a price of 0.01 vertex per
+additional reading. Repeated checks had a slightly higher net mean at that price.
+The price represents a hypothetical charge for information. See the
+[full comparison at both prices](extension/metareasoning/confirmation/report.md).
+
+Recompute the point estimates from the recorded constructions with Python 3.12.
+This runs offline from the repository root with only the standard library.
+
+```sh
+python3 extension/check_result.py
+```
+
+Open the [interactive notebook](extension/metareasoning/explore.html) using
+GitHub’s **Download raw file** button, then open the saved HTML in a browser.
+It includes both price curves and all 16 Codex pilot sessions. The
+[67-problem catalogue](extension/autoresearch/catalogue.csv) covers a separate
+exploratory screen. The [reproduction guide](extension/README.md) links each
+claim to its code and data.
+
+## Original Scout studies
+
+Scout extends [Sapient’s Hierarchical Reasoning Model (HRM)](https://github.com/sapientinc/HRM)
+with a manager–worker interface for persistent directional commitments in latent space.
 
 | Paper | arXiv | Research question |
 |---|---|---|
@@ -13,7 +48,7 @@ space. This repository contains research code for two papers by **Ayushi Chadha*
 
 The arXiv papers are the reference for published claims. Historical experiment
 scripts, corrected timing controls, and later diagnostics represent different
-protocols; their metrics should be compared only under matched settings.
+protocols. Compare metrics only under matched settings.
 
 ## Paper 1: persistence and alignment
 
