@@ -4,6 +4,10 @@
 
 When does a progress score justify changing a strategy? We run the same worker from the same starting state under every permitted switch time. This lets us compare a plan chosen at the start with a supervisor that can request more information as the search runs. An additional reading has a hypothetical price in units of the task reward.
 
+## Companion study on autonomous research
+
+[Autonomous Research Under Computational Budgets](budgets/paper/budgets.pdf) studies which experiments to run across programs. Its [study guide](budgets/) links the new evidence, the [live session viewer](budgets/live/explore.html), and complete replay commands. The 48 live contexts in that study are separate from the 40 feedback sessions below.
+
 ## Follow-up on real costs and feedback
 
 The [cost study](costs/) times cap-set controllers, compares stopping rules at matched CPU budgets and tests explicit feedback in 40 fresh Codex sessions. See the [stopping certificate](costs/proof/), [individual sessions](costs/live/results.csv) and [replay commands](costs/verify.sh).

@@ -35,6 +35,12 @@ In the fresh navigation experiment 2,433 of 8,000 rows have both a zero and a on
 All six switch times for one simulated start use the same reset and exogenous random stream. In a randomized optimizer the state may select different vertices as the same draws are consumed. Common random numbers preserve within-clock marginals, while changing the coupling can change the expectation of a row maximum. A different source of randomness at deployment would require checking that each policy still faces the same conditional transition law.
 
 \section{Navigation protocol and additional evidence}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.68\linewidth]{observable.png}
+\caption{Share of the gap from a common clock to hindsight that can be recovered with the specified signals. The dark segment uses only the initial observation. The lighter segment adds the subsequent history. All maxima use the evaluation outcomes.}
+\label{fig:gap}
+\end{figure}
 \paragraph{Environment contract.}
 We used MiniGrid 3.0.0 and Gymnasium 1.4.0. The four environment IDs begin with \texttt{BabyAI-} and end with \texttt{-v0}. Their intervening names in order are \texttt{GoToObjMazeS4}, \texttt{GoToObjMazeS6}, \texttt{GoToOpen} and \texttt{GoTo}. They use the same GoTo implementation and a three-by-three room layout. Side lengths are 4, 6, 8 and 8. The first two place one object and the others place 18, with repeated descriptors possible. In the third level doors begin open. The native limits are 144, 324, 576 and 576 actions, so 40 actions imposes different relative pressure. We leave the optional done-action mode off. The verifier accepts facing any adjacent match after an action. We binarize its positive reward, discarding the native time discount.
 
@@ -116,7 +122,7 @@ The C++ generator uses a Mersenne Twister with seed $7{,}000{,}000+10{,}000j+i$ 
 \toprule
 Task & Test starts & Clock & Trees & Reactive & Best trigger history & Oracle\\
 \midrule
-2D &500&.059673&.059548&.059191&--&.061958\\
+2D &500&.059673&.059548&.059191&--&.061957\\
 3D &500&.188320&.188136&.187121&--&.193071\\
 Triangle &500&.015723&.015719&.015460&--&.016415\\
 2D &1,000&.059785&.059816&.059699&.059808&.062053\\
@@ -164,7 +170,7 @@ Training clock &52.12058&48.82422&0&--\\
 Threshold &50.97038&46.70159&3,686&$[-1.3854,-0.9440]$\\
 Ridge, score &52.17263&48.84443&927&$[-0.0038,0.1330]$\\
 Ridge, five inputs &52.16536&48.83249&916&$[-0.0443,0.1635]$\\
-Ridge, history &52.16241&48.82918&1,222&$[-0.0462,0.1593]$\\
+Ridge, history &52.16241&48.82918&1,222&$[-0.0462,0.1592]$\\
 Trees, five inputs &52.19139&48.84613&555&$[-0.0075,0.1846]$\\
 Row oracle &52.25566&49.22970&--&$[0.0567,0.2457]$\\
 \bottomrule
@@ -176,15 +182,14 @@ Partition the original ordered IDs into eight contiguous folds before intersecti
 
 For 10,000 resamples draw occupied blocks identified by integer division of the original ID by 110 with replacement, keeping decisions fixed and recomputing the ratio of sums. Only 467 contiguous runs of valid-token length occur in 3,686 retained cases. Blocking addresses some local dependence but cannot recover puzzle identity. In a separate ablation, replace each current observation by the first available observation and refit. Later observations contribute 0.0526 points for score ridge, 0.0106 for five-input ridge and 0.0267 for trees. Two blocks, IDs 2200--2309 and 3410--3519, account for 675 of the 672 net tokens gained by trees. Excluding both from all folds and refitting leaves one token for trees and 18 for score ridge among 894,496 tokens. This is an influence analysis selected after observing the results.
 
-\clearpage
 \section{When the alternative changes}\label{app:queen}
 A min-conflicts worker starts with one queen per column at independent random rows. On each move choose a conflicted column uniformly, then a minimum-conflict row uniformly, permitting the current row. A direct pair count checks the incremental conflict state. Generate two paths $A$ and $B$ using disjoint SplitMix64 streams. A restart after $k$ moves succeeds if path $A$ solves by $k$ or path $B$ solves by $96-k$. Success is absorbing. All decisions see the same 24-move prefix of $A$.
 
-Let $G$ denote at least four conflicting pairs at move 24, $E$ early restart success, $L$ success with restart at 84 and $N$ success when continuing. The two gains are averages of $G(E-L)$ and $G(E-N)$. Subtracting them gives the average of $G(N-L)$. Hence the sign reversal in the main text concerns the value of the default on the very starts where the policy acts. For 16 queens the two exact binomial tests conditional on discordant counts each pass the Bonferroni threshold .025. Intervals use 50,000 multinomial draws of rescues, losses and ties. Keeping the same absolute limit and trigger gives descriptive gains against late and never, respectively, of $+0.009,-0.012$ points for 12 queens, $-0.148,-1.353$ for 20 and $-1.239,-4.390$ for 24. Each secondary board size uses 100,000 starts. The repository gives the joint counts for the trigger and all three success indicators.
+Let $G$ denote at least four conflicting pairs at move 24, $E$ early restart success, $L$ success with restart at 84 and $N$ success when continuing. The two gains are averages of $G(E-L)$ and $G(E-N)$. Subtracting them gives the average of $G(N-L)$. Hence the sign reversal concerns the value of the default on the very starts where the policy acts. For 16 queens the two exact binomial tests conditional on discordant counts each pass the Bonferroni threshold .025. Intervals use 50,000 multinomial draws of rescues, losses and ties. Keeping the same absolute limit and trigger gives descriptive gains against late and never, respectively, of $+0.009,-0.012$ points for 12 queens, $-0.148,-1.353$ for 20 and $-1.239,-4.390$ for 24. Each secondary board size uses 100,000 starts. The repository gives the joint counts for the trigger and all three success indicators.
 
 
 \begin{table}[ht]
-\caption{Changing the default on 500,000 starts of the 16-queens solver. Each row uses the same trigger and early action. When the trigger is false, the policy takes the indicated default. Intervals in the main text use two-sided 97.5\% coverage for each comparison.}
+\caption{Changing the default on 500,000 starts of the 16-queens solver. Each row uses the same trigger and early action. When the trigger is false, the policy takes the indicated default. The reported intervals use two-sided 97.5\% coverage for each comparison.}
 \centering
 \begin{tabular}{lrrrrr}
 \toprule
@@ -286,6 +291,7 @@ In a separate implementation on 500,000 fresh starts, the trigger fires 18,316 t
 The \href{https://github.com/Ayushichadha/hidden_stars}{Hidden Stars repository} organizes experiments in the \texttt{extension/} directory. Its guide links each comparison to the source, stored outcomes, checks and regeneration instructions.
 \begin{itemize}
 \item \texttt{benchmarks/} holds the original navigation, household, geometric and discrete construction studies. The scripts \texttt{prefix.py}, \texttt{bounds.py} and \texttt{timing.py} implement the history calculation, population bound and additional observations in Table~\ref{tab:timing}.
+\item \texttt{costs/} contains the CPU experiments, the independent check of the discrepancy ceiling and the forty-session feedback experiment. Run \texttt{bash costs/verify.sh} from the parent directory.
 \item \texttt{metareasoning/} holds the price solver, all subsequent construction cohorts, navigation simulations, packing replications and language agent experiments. The command \texttt{python extension/check\_result.py} reconstructs the point estimates in Table~\ref{tab:paid} from the stored constructions.
 \item \texttt{scout/} provides the recurrent worker replay and sensitivity analyses. The independent conflict solver, joint counts and tests are in \texttt{queens/}.
 \item \texttt{autoresearch/} documents a separate feasibility screen of 67 mathematical problems and its follow-up experiments.

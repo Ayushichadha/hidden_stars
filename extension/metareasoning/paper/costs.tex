@@ -1,4 +1,3 @@
-\clearpage
 \section{Which observations actually save computation?}\label{app:costs}
 A supervisor can pay for an extra reading, stop a worker, or use a completed run to design its next experiment. These decisions incur different costs. We timed the first two in single-threaded Python processes pinned to a logical CPU on a Xeon Platinum 8573C. We measured the third in a randomized study of live language agents. The implementation used Python 3.12 and NumPy 2.3.5. All CPU comparisons below are within experiments. Machine load and clock speed can change across experiments.
 
@@ -94,3 +93,25 @@ All twenty informed agents proposed pure W first. Deploying it directly scored 1
 
 \paragraph{Cost of designing the programs.}
 Every session used 2,304 matrix evaluations. Development rollouts consumed 37.22 process CPU seconds in total. The table reports mean process CPU during these rollouts and elapsed seconds from instructions ready to the last trial, including scheduling and tool delays. CPU can sum over threads and the live processes had no thread cap. To isolate worker cost, we interleaved four replays of each list on one warmed thread. The numerical group used 228.0 ms per list versus 196.3 ms for masking, a difference of 31.7 ms $[18.7,45.0]$ under block resampling. Choosing more expensive operations changes cost even at equal trial counts. The visible interface carried 62.9 extra reference tokens per numerical session on average. This counts the task, submitted programs and replies separately under \texttt{o200k\_base}. Model inference tokens, accelerator time, billing and energy were unavailable. The results describe one service, one task and ten blocks.
+
+\subsection{The distinction between a deadline and an average budget}
+An elapsed service deadline and an average processor allowance answer different questions. We also measured an intermediate case in the exploratory experiment that motivated stopping at four. A score is eligible only if it is ready within $400\,\mu$s of process CPU after the initial score. The worker checks the clock before starting the next proposal and immediately after scoring it. A proposal still running at the cutoff consumes time but cannot change the incumbent. The worker makes at most eight proposals. We charge initialization and unfinished work in the total.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Budget & Move & Score & Timely moves & Total CPU (ms) & Elapsed (ms)\\
+\midrule
+Eight moves & All witnesses (W) & 1.13830 & 8.000 & 2.602 & 2.603\\
+Eight moves & One witness (T) & 0.91317 & 8.000 & 0.898 & 0.899\\
+$400\,\mu$s & All witnesses (W) & 0.82114 & 1.836 & 0.721 & 0.722\\
+$400\,\mu$s & One witness (T) & 0.74363 & 3.714 & 0.606 & 0.607\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across 2,048 matched starts the advantage of W over T falls from 0.22513 to 0.07751 when only timely scores are eligible. The controller obtains fewer completed moves from W, which can require examining many more witnesses. The cutoff leaves W with higher realized CPU use because proposals can overrun it. This is why our later comparison separately matches mean consumed CPU. The three timing experiments use distinct starts. We report the observed times for each comparison and avoid transferring a millisecond budget across runs.
+
+\paragraph{What to record in a replication.}
+A comparison of supervisors needs the choice that would have been made without the reading and the final utility under that choice. A comparison of search workers also needs the cost of unfinished proposals, since counting only accepted moves systematically omits work. A comparison of language agents requires the inference spent by the supervisor as well as by the worker. Our logs support the first two comparisons. For the third they expose the visible interface and its timing, leaving model-side accounting open.

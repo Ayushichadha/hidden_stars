@@ -8,6 +8,17 @@ Ayushi Chadha’s research on revising a strategy while a worker is still solvin
 a problem. The original Scout experiments study a hierarchical reasoner. The new
 study tests the same decision in navigation, mathematical search and live agent sessions.
 
+## Autonomous Research Under Computational Budgets
+
+[Read the second paper](extension/budgets/paper/budgets.pdf) ·
+[Reproduce the experiments](extension/budgets/README.md) ·
+[Explore the 48 ASTRA sessions](extension/budgets/live/explore.html)
+
+An agent can seek an exceptional trial or recommend a program for future use.
+In eight mathematical tasks, those goals favor different ways to allocate
+experiments. The follow-up tests 4,608 mathematical searches, 384 navigation
+searches, 48 live program designers and 1,728 automatic editing runs.
+
 ## A Score Is Not a Policy
 
 [Read the research draft](extension/metareasoning/paper/preprint.pdf) ·

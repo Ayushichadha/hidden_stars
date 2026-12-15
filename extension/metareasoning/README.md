@@ -4,6 +4,10 @@
 
 This directory holds the selective observation experiments. The unit of evidence is a paired change in the terminal outcome of a fixed worker. Reading a signal incurs an assumed price, in the same units as that outcome. The worker still uses its internal observations to operate. No total-compute or record claim follows.
 
+## Check the manuscript
+
+From the repository root run `python extension/metareasoning/paper/check_tables.py extension` to verify 467 printed quantities against the research data. The table checker reconstructs the navigation optima and exact-size comparator. Some other checks compare against earlier summaries. Use `latexmk -pdf -halt-on-error preprint.tex` from paper/ for the signed draft. The scripts architecture.py and decisions.py render the new diagram and the cap-set confirmation plot. Use Matplotlib 3.10.8 for these figures.
+
 ## Offline verification
 
 Use Python 3.12 on Linux with NumPy 2.3.5 and SciPy 1.17.0. From this directory in a fresh working copy run
