@@ -1,0 +1,35 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "affinity": [
+    1
+  ],
+  "starts": 8192,
+  "warmup": 32,
+  "seed": 825104,
+  "inputs": {
+    "measure.py": "470c86a51bce17d631f1fdd4e70dfcc56ade4dac1b66cf4c4cf34f78e182ac07",
+    "protocol.md": "8385325fe5109e8d05330a91d636762782ff01e2398e8896fde844d57eb2703d",
+    "run_math.py": "c2b06b6c7a45d1b2a990d0b43f223377c6b249f0887e4683cffdf7994543abc1",
+    "policies.json": "bd13268034214171cd794e31856349242c2d1f4d7aaa3f602e4111a6d4ba6171",
+    "results.json": "03064650cb272a539b8c4c84414b0e264321380022314c20f7b3b9f2df3d9be1",
+    "test.json.gz": "425202bf3ebc374e6fd3c8e3e2194d040d804f4b5d08fb5a88ba876fee140ef0",
+    "decisions.json.gz": "48d59b24554aba6b1ebe5cb8cc4baee68735e31f6a202a6bf7c0c078d7ad14dc"
+  },
+  "clocks": {
+    "process_time": {
+      "implementation": "clock_gettime(CLOCK_PROCESS_CPUTIME_ID)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    },
+    "perf_counter": {
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    }
+  },
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "raw_sha256": "ebc84d85eacb49952f556e754c8a2c9a29617b42d1437b607721cb515071c28f"
+}

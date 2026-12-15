@@ -13,7 +13,8 @@ study tests the same decision in navigation, mathematical search and live agent 
 [Read the research draft](extension/metareasoning/paper/preprint.pdf) ·
 [Browse the experiments](extension/README.md) ·
 [Inspect the algorithm](extension/metareasoning/theory/frontier.py) ·
-[See the agent decisions](extension/metareasoning/agents/)
+[See the agent decisions](extension/metareasoning/agents/) ·
+[Explore 40 ASTRA sessions and measured CPU costs](extension/costs/)
 
 On 32,768 fresh cap-set searches, a controller that could request a binary
 progress signal gained **0.0309 net vertices per start** over every schedule

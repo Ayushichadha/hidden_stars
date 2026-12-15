@@ -4,6 +4,10 @@
 
 When does a progress score justify changing a strategy? We run the same worker from the same starting state under every permitted switch time. This lets us compare a plan chosen at the start with a supervisor that can request more information as the search runs. An additional reading has a hypothetical price in units of the task reward.
 
+## Follow-up on real costs and feedback
+
+The [cost study](costs/) times cap-set controllers, compares stopping rules at matched CPU budgets and tests explicit feedback in 40 fresh Codex sessions. See the [stopping certificate](costs/proof/), [individual sessions](costs/live/results.csv) and [replay commands](costs/verify.sh).
+
 ## Check the main result
 
 From the repository root, run this command with Python 3.12. The standard library is sufficient.
@@ -35,7 +39,7 @@ The first comparator can choose any of six switch times independently for each o
 | Does seeing one experiment help choose the next? | [Spencer discrepancy pilot](metareasoning/spencer/protocol.md) · [Four sessions](metareasoning/spencer/results.csv) | [Schedule evaluator](metareasoning/spencer/trial.py) |
 | Where else can we test these policies? | [67-problem AlphaEvolve screen](autoresearch/report.pdf) · [All rows](autoresearch/catalogue.csv) · [Tao and EinsteinArena](autoresearch/external/report.md) | [Study guide](autoresearch/README.md) · [Rule search](autoresearch/research_loop.py) |
 
-**Interactive results.** Download the [price and agent notebook](metareasoning/explore.html) or the [mathematical search explorer](autoresearch/explorer.html) using GitHub’s **Download raw file** button. Open the saved HTML locally. Both contain their data. The ASTRA label refers to the Codex pilot sessions. The [earlier Astrax analysis](astra/report.md) replays an independent archive.
+**Interactive results.** Download the [price and agent notebook](metareasoning/explore.html) or the [mathematical search explorer](autoresearch/explorer.html) using GitHub’s **Download raw file** button. Open the saved HTML locally. Both contain their data. The ASTRA label refers to the Codex experimenter sessions. The [earlier Astrax analysis](astra/report.md) replays an independent archive.
 
 ## Run the checks
 
