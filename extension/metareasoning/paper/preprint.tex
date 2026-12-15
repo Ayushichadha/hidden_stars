@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\definecolor{ink}{HTML}{16394D}
+\definecolor{sea}{HTML}{006A60}
+\usepackage[colorlinks,allcolors=sea,pdftitle={A Score Is Not a Policy: When Is Feedback Worth Acquiring?},pdfauthor={Ayushi Chadha}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Score Is Not a Policy}
+\fancyhead[R]{\small\color{sea}Research draft \quad December 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\obs}{\widehat P}
+\newcommand{\fixed}{\widehat C}
+\newcommand{\oracle}{\widehat O}
+\title{\color{ink}\textbf{A Score Is Not a Policy}\\[4pt]\large When Is Feedback Worth Acquiring?}
+\author{Ayushi Chadha}
+\date{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When should a supervisor ask for another progress score before revising a strategy? We measure how much later observations add beyond choosing a complete schedule from the initial signal. For a single irreversible switch, matched trajectories let us optimize over policies that can skip or purchase observations and compute the exact empirical value at every price. On 32,768 fresh cap-set searches, a policy that can request a binary threshold signal gains 0.031 net vertices over every schedule assignment based on the exact starting size at a charge of 0.01 vertex per later reading (approximate simultaneous 95\% lower limit 0.016). On 3,200 BabyAI missions a fitted controller requests no further information at a charge of 0.005 success units per reading, and even with free observations the best empirical use of two bits per decision adds only twelve successes over initial assignment. In circle packing a later reading helps relative to an initial quartile, yet a single split on the continuous initial score performs better.
+\end{abstract}
+
+\section{Introduction}
+A navigator has spent eight actions exploring a room. It can continue toward the nearest unexplored part of its map or start seeking doors it has yet to cross. Its planner has found a route to a door and that its map has stopped growing. Would changing course help? If it waits, it gets another observation and has fewer actions left to exploit it.
+
+There is an appealing way to estimate the size of this opportunity. Run every switch time on the same missions and ask how many additional missions could have been solved by picking the best time for each. On one of our BabyAI levels this calculation suggests 276 more successes in 2,000 trials. Yet \emph{no} rule restricted to the history of the two signals above can gain even one success over the best fixed time on these trials. To choose an early switch, the rule must treat missions with the same early evidence identically. A later observation that would distinguish them arrives too late.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.73\linewidth]{observable.png}
+\caption{How much of the gap from the best fixed schedule to perfect hindsight survives a restriction on information? Each bar gives the best empirical gain with the signal history, divided by the hindsight gap on that task. The dark segment uses the initial signal alone. Signals are two navigation bits or one threshold indicator in search. All maxima use evaluation outcomes.}
+\label{fig:gap}
+\end{figure}
+
+Our motivating case is a recurrent reasoner (Appendix~\ref{app:other}). A manager predicts when to replace a latent goal. A critic of local progress appears highly accurate, but a predictor using only the pass number already attains 0.966 area under the ROC curve. Even accurate local comparisons can disagree with the final effect of spending a replacement. An evaluation of adaptive control needs to say which decisions actually change relative to a credible alternative and what those changes buy.
+
+We study a restricted intervention that permits unusually direct answers. A frozen worker can change modes once. A supervisor may use the observations available so far to choose when. We execute every fixed switch time from matched starts. These outcomes and the observations under continued execution suffice to evaluate any compatible stopping rule. They also let us optimize over \emph{all} rules for a given signal alphabet on the observed sample. This yields a diagnostic between the best common time and perfect hindsight (Figure~\ref{fig:gap}).
+
+We make three contributions. We separate the value of an initial assignment, the value of later evidence and the advantage of hindsight. We extend this calculation to a supervisor that can pay to acquire observations as the worker advances, giving an exact empirical price curve and population bounds. Finally, we test the distinction on navigation and mathematical search, including an initial competitor with more detailed information than the live controller. Two language-agent pilots let us inspect cases where an agent requests evidence but takes exactly the action it could have chosen at the start.
+
+\section{What a supervisor can know}
+\subsection{One intervention and its alternatives}
+Let $t=0,\ldots,T-1$ index decision boundaries. An intervention at $t$ changes the worker for the rest of the trial. The last column $T$ means continuing to the end, or a compulsory final intervention when the budget requires one. A \emph{clock} commits to one column in advance. We allow separate clocks in prespecified strata such as navigation levels.
+
+For trial $i$, record terminal utility $Y_{it}$ for every clock, with higher values preferred. Record signals $Z_{it}$ up to each decision on the path that has yet to intervene. The supervisor can use $H_{it}=(Z_{i0},\ldots,Z_{it})$ and time. It cannot access the trial index, random seed or future outcomes. The worker may have richer information. After termination all remaining columns must agree and there are no further decisions.
+
+We require consistency under a shared action prefix. Given a start and a tape of random draws, the worker evolves identically until the first intervention regardless of which rule will request it. Hence a stopping rule $\pi$ obtains $Y_{i,\tau_i^\pi}$ by reading the reference signals only up to its chosen time $\tau_i^\pi$. This fails if computing a score changes the worker, if an early decision alters an unrecorded budget, or if later decisions are allowed after the switch. Logged data containing a single outcome per start generally cannot support this calculation.
+
+The value of acting now relative to waiting under a specified continuation $\pi$ is
+\begin{equation}
+D_t^\pi(h)=\E[Y_t-Y_{\tau^{\mathrm{wait},\pi}}\mid H_t=h].
+\label{eq:value}
+\end{equation}
+The second time is strictly later and may depend on new evidence. We hold worker budgets fixed within tasks. Supervisor inference and the CPU time of different worker modes can still vary. A deployment objective can subtract measured cost from each outcome if that cost is identifiable from the record.
+
+\subsection{Four empirical values}
+Write $\fixed=\max_t n^{-1}\sum_iY_{it}$ and $\oracle=n^{-1}\sum_i\max_t Y_{it}$. Between these endpoints are $\widehat I$, the best mapping from $Z_0$ to a clock, and $\obs$, the best stopping value using the observed history. All four optimize on the evaluation outcomes. A deployable rule must instead be specified independently of those outcomes.
+
+\begin{proposition}
+For a fixed finite signal alphabet, the optimal empirical mean under shared prefixes satisfies
+\[
+ \fixed\ \leq\ \widehat I\ \leq\ \obs\ \leq\ \oracle .
+\]
+It can be computed in one backward pass through the tree of observed signal histories.
+\end{proposition}
+\begin{proof}
+At a node $h$ of time $t$, let $S_h$ contain all trial indices with this observed prefix on the reference path. Partition $S_h$ into children by the next signal. The total attainable utility from this node is
+\begin{equation}
+ V(h)=\max\left\{\sum_{i\in S_h}Y_{it},\
+                        \sum_{h'\text{ child of }h}V(h')\right\}.
+ \label{eq:dp}
+\end{equation}
+At time $T$ or on an absorbed branch use $\sum_{i\in S_h}Y_{iT}$. At any active node a deterministic policy must act on all members or wait on all. After waiting, the choices in different children can be optimized independently. Backward induction gives the recursion and summing over initial nodes then dividing by $n$ gives $\obs$. Randomization mixes the two values and cannot improve their maximum. The inequalities follow by inclusion of decision classes and the pointwise maximum.
+\end{proof}
+
+With a dictionary of children and accumulated rewards at each node, the calculation takes expected $O(nT)$ time and at most $O(nT)$ storage for fixed-size symbols. Repeating the initial symbol at every time gives $\widehat I$. Distinguishing histories using a high-dimensional signal can make almost every path unique, allowing memorization. An empirical maximum is an upper bound on the sample performance of compatible rules. Its excess over the best sample clock need not bound the population excess.
+
+\paragraph{Why the timing of information matters.}
+Consider two equally likely trials with rewards $(1,0,0)$ and $(0,1,1)$. They look identical at the first decision and separate perfectly at the second. Stopping immediately and waiting both give $1/2$. A lookup by complete reference history gives one by using the second observation to decide whether to stop at the first. The tree enforces when that observation becomes available.
+
+\subsection{An upper bound beyond the sample}
+For binary rewards let $P^*$ and $C^*$ be the best population values for signal histories and clocks. Assume independent test draws, with fixed stratum counts and population weights equal to their sample proportions. The finite alphabet, intervention grid and strata are fixed before the test. Let $B_i$ be the realized reward of an external clock or an average over externally selected clocks for that stratum. Condition on their development data. Write $\bar B$ for its sample average and $\widehat q$ for the fraction of trials on which at least two clock outcomes differ.
+
+\begin{proposition}
+For $0<\delta<1$, set $L=\log(2/\delta)$,
+$v=\min\{1,\widehat q+\sqrt{L/(2n)}\}$ and $a=2L/(3n)$.
+With probability at least $1-\delta$,
+\begin{equation}
+ P^*-C^*\leq\obs-\bar B+a+\sqrt{a^2+2vL/n}.
+ \label{eq:cert}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix a population-optimal policy $\pi^*$ independently of the test outcomes. Set $D_i=Y_{i,\tau_i^{\pi^*}}-B_i$. The mean of its expectations is at least $P^*-C^*$, since the external mixture cannot beat the optimal population clock in expectation. Its sample mean is at most $\obs-\bar B$. Also $D_i^2$ is bounded by the indicator of disagreement among clocks. Hoeffding's inequality bounds the average of the indicator expectations, hence the average variance of $D_i$, by $v$ except with probability $\delta/2$. For true average variance $s^2$, the centered variables have absolute value at most two. A one-sided Bernstein bound gives a downward deviation of at most $a+\sqrt{a^2+2s^2L/n}$ except with probability $\delta/2$ \citep{concentration}. Intersect the events and use monotonicity in $s^2$.
+\end{proof}
+
+The argument needs concentration for a single fixed population maximizer. The empirical optimization enters only as an upper bound on its realized performance. This avoids counting all policy trees, at the cost of a potentially loose bound when signals nearly identify cases. Replacing $\bar B$ by the best test clock would invalidate this proof. Selecting a signal after seeing the test outcomes would also require a separate argument or fresh data.
+
+\input{method}
+\section{From scores to policies}
+\subsection{Three kinds of controller}
+We include a clock selected on separate development trials. When legal, the grid includes immediate switching and never switching. The best fixed time in hindsight measures how much a common schedule could have achieved on the observed sample. The difference between the two clocks reflects sensitivity to schedule selection on that sample.
+
+\paragraph{Reactive rules.}
+A threshold can be a strong control when the signal has a direct interpretation. A large incumbent gives a search procedure something worth refining. A stalled map might instead indicate a poor vantage point, a useful door nearby or a long corridor. These signals need not have comparable decision value even if they predict eventual success equally well.
+
+\paragraph{Contrast regression.}
+For each active time $t$, predict the vector of terminal differences $Y_j-Y_t$ for all $j>t$ using training starts and current features. Switch when the largest prediction is nonpositive. Otherwise wait and recompute. We use extremely randomized trees \citep{trees} for navigation, household tasks and geometry. This procedure compares immediate action with several fixed later choices. It can undervalue waiting when a later observation would determine which of those choices to take. In discrete construction we also use backward regression with the fitted later policy as the continuation, in the spirit of simulation-based optimal stopping \citep{ls}.
+
+\paragraph{Learning from discrete histories.}
+Apply Equation~\ref{eq:dp} to training outcomes, breaking ties by waiting. At a node with fewer than $m$ records, commit to the training-best clock, projected to the current time if it has passed. Treat unseen histories the same way. Select $m$ on separate tuning trials. Setting $m=1$ leaves all observed nodes available. With $m=\infty$ the rule always uses the training clock. This fitted policy and the evaluation-sample optimum answer different questions.
+
+\subsection{What changed when the score changed?}
+A policy can use observations well and still lose because it chooses a weak schedule too often. For a cohort with all schedules feasible let $p_t$ be its observed decision frequencies, $\bar Y_t$ the average of column $t$, $F$ a fixed baseline and $A$ the policy mean. Define $M=\sum_t p_t\bar Y_t$. Then
+\begin{equation}
+ A-F=\underbrace{M-F}_{\text{frequency}}+
+      \underbrace{A-M}_{\text{assignment}} .
+ \label{eq:shuffle}
+\end{equation}
+Uniformly permuting chosen clocks within the cohort assigns each trial clock $t$ with probability $p_t$. Thus $M$ is its expected reward. This is a descriptive decomposition. A permutation need not be an implementable online rule. For binary rewards $n(A-F)=\text{rescues}-\text{losses}$, using every paired trial in the denominator.
+
+\section{Navigation with limited observations}
+\subsection{BabyAI missions}
+BabyAI provides generated instructions and a verifier under partial observation \citep{baby,mini}. We use four configurations of its GoTo family. A mission such as \emph{go to the red ball} succeeds when the agent faces an adjacent matching object. The worker parses color and type, integrates a $7\times7$ egocentric view with compass and memory, and plans on its discovered map. Neither the full layout nor simulator position is available. We count positive native reward within a custom budget of 40 primitive actions. This isolates exploration under a deadline. It does not test language acquisition or establish performance at the native deadlines.
+
+Both modes take a known route to a matching object when available. Otherwise the initial mode favors the nearest frontier of the observed map. After switching, the worker favors a reachable door it has yet to traverse. Both modes replan after every observation. Only their priority changes. Switch times are $0,8,16,24,32$ actions or never. The two-bit supervisor sees whether the planner returned an uncrossed door route and whether at least two actions have elapsed without discovering a map cell. The richer tree model uses 14 inputs including distances, visits and proposed actions.
+
+\paragraph{Initial experiment.}
+Each level has 480 fitting, 180 tuning and 500 evaluation seeds, following 40 pilots. A clock selected per level solves 1,290 of 2,000 missions. A tuned reactive rule solves 1,292. Contrast regression rescues 54 and loses 81 relative to the clock, a change of $-1.35$ percentage points (paired 95\% interval $[-2.50,-0.25]$). Direct execution reproduces every learned action and outcome. The row oracle solves 1,537. This gap motivated a separate experiment to test the information constraint.
+
+\begin{table}[t]
+\caption{BabyAI on fresh seeds. Entries count successful missions out of 2,000 per level. Every column is optimized retrospectively. $I$ observes the initial two bits, $P$ their history and Full the history of all 14 features. The last row gives percentages.}
+\label{tab:nav}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Level & Clock & $I$ & $P$ & Full & Oracle\\
+\midrule
+Maze S4 &1660&1660&1664&1792&1873\\
+Maze S6 &1160&1160&1160&1358&1436\\
+Open &1263&1269&1269&1432&1496\\
+GoTo &1160&1162&1173&1341&1393\\
+\midrule
+Rate (\%) &65.54&65.64&65.83&74.04&77.48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fresh experiment.}
+We fixed the two signals and support grid after the initial experiment. We drew five disjoint sets of fitting and tuning starts of the same sizes per level, then tested the five fits on the same 2,000 new missions per level. We give each level and fit equal weight. The primary comparison is the tuned history policy against the tuning-selected clock. We use 10,000 paired bootstrap samples, resampling missions within level and preserving all five predictions for each mission. This estimates test variability conditional on the five fits. The effective test sample has 8,000 missions.
+
+\subsection{Where the apparent opportunity goes}
+The best clocks in hindsight solve 5,243 missions in total. Knowing the initial bits adds eight. Access to all later bit pairs adds another 15. The oracle adds a further 932 (Table~\ref{tab:nav}). A search for a better classifier using only these bits is therefore tightly constrained on these trials. With 14 features the upper envelope expands substantially. However, 6,749 of the 8,000 reference histories now occur only once within their level. An increase in the retrospective maximum is weak evidence for a transferable gain.
+
+On the fresh sample, $\widehat q=0.304125$ and the external tuning clocks average $64.9625\%$. The observed two-bit optimum exceeds that reference by 0.8625 points. Equation~\ref{eq:cert} adds 1.747 points to give a one-sided 95\% upper limit of \textbf{2.61 percentage points} over the best population clocks. This inference treats distinct pseudorandom resets as independent draws from their fixed generators. It applies to this two-bit alphabet and worker. It places no corresponding limit on a supervisor with the full map history.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.73\linewidth]{fits.png}
+\caption{Fresh BabyAI results. Dark points average over fits. Lines give paired 95\% intervals conditional on the fits. Small offset dots show the five individual differences. The fit clock uses 480 examples per level and the tuning clock uses 180.}
+\label{fig:fits}
+\end{figure}
+
+\paragraph{What the fitted rules recover.}
+The history rule scores $64.9600\%$, a difference of $-0.0025$ points $[-0.243,0.245]$ from the tuning clock. Across the 40,000 paired fit--mission evaluations, it rescues 1,617 and loses 1,618. Its individual differences range from $-0.675$ to $+0.650$ points. The richer tree rule loses 0.318 points $[-0.645,0.010]$. Thus the original loss shrinks on new splits and the fresh interval includes zero.
+
+A stronger control emerges from the training procedure itself. The clock chosen from the larger fitting set scores $65.2375\%$. The tuned history rule trails it by 0.278 points $[-0.445,-0.108]$ (secondary comparison). Tuning can move a rule away from a competitive fallback. Figure~\ref{fig:fits} shows why comparisons against both development procedures matter.
+
+\section{When one bit is useful}
+\subsection{Finite construction problems}
+We take two finite instances from the table of optimization constants maintained by \citet{tao}. In $\mathbb F_3^5$ we seek a large cap set, with no three distinct elements summing to zero. In the third strong power of the 7-cycle we seek a large independent set. Every distinct pair must differ by cyclic distance at least two in some coordinate. Both have a readily verified integer objective, the number of vertices retained. These instances test control of a fixed optimizer. They do not estimate the asymptotic constants.
+
+A random vertex permutation gives an initial maximal set by greedy inclusion. Each of five windows allows four more proposals. Before switching, generate a fresh greedy set. After switching, remove four randomly ordered vertices from the incumbent and refill greedily. Keep only strict improvements. All clocks use the same sequence of permutations. A clock specifies the number of broad windows before repair, from zero through five. Equal proposal counts leave the computation per proposal unconstrained.
+
+\begin{table}[t]
+\caption{Discrete search. Gains in mean cardinality over the tuning-selected clock on 2,048 fresh starts per task. Intervals are paired bootstrap ranges with Bonferroni adjustment across the four contrasts (98.75\% each).}
+\label{tab:sets}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Task & Policy & Gain & Interval\\
+\midrule
+Cap set & Threshold & $+.0898$ & $[.0620,.1196]$\\
+& Backward ridge & $+.0430$ & $[.0088,.0776]$\\
+7-cycle & Threshold & $+.0396$ & $[.0073,.0728]$\\
+& Backward ridge & $+.0195$ & $[.0098,.0298]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We fit on 256 starts per task and tune on 128. After a first test on 512 starts, we retain the chosen clocks (two and three windows), thresholds (37 and 28 vertices) and ridge fits for 2,048 fresh starts per task. We record decisions from the shared prefix before generating all terminal labels. The threshold switches at the first boundary where the incumbent meets the target. Both rules beat the tuning-selected clock on both tasks (Table~\ref{tab:sets}). When compared jointly with all six clocks per policy and task, only the cap threshold clears a two-sided simultaneous 95\% bootstrap band.
+
+The cap threshold reaches 37.3525 vertices, exactly the retrospective optimum using the sequence of threshold bits. The best fixed time reaches 37.2910, while a rule with the initial bit alone could reach 37.2944. Equation~\ref{eq:shuffle} explains how the threshold helps. Its schedule frequencies cost 0.0710 vertices relative to the tuning clock, but assigning those times to the right starts adds 0.1608. On the cycle the corresponding terms are $-0.1343$ and $+0.1739$. The frequency penalty consumes most of the benefit.
+
+\subsection{Can the initial observation explain the gain?}
+The preceding comparison suggested a stricter test. We froze both thresholds and generated a third cohort of 4,096 independent starts per task. A competitor sees whether the initial set meets the threshold and chooses one of six times for each possible answer. This gives $6^2=36$ assignments including all clocks. Randomized initial choices are mixtures of these rules. The live rule sees the same bit again before each remaining window.
+
+\begin{table}[t]
+\caption{Feedback versus all initial assignments on 4,096 additional starts per task. The lower endpoint uses an approximate simultaneous one-sided 95\% band over all 72 gains.}
+\label{tab:online}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Task & Live & Best initial & Gain & Lower\\
+\midrule
+Cap set &37.3608&37.3110&$+.0498$&$+.0176$\\
+7-cycle &28.6406&28.6101&$+.0305$&$-.0017$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each start we compute 36 paired differences in final size. Independently within each task we resample whole rows 10,000 times. In each draw we take the largest of the 72 bootstrap means minus their respective empirical means. Subtracting the 95th percentile of this maximum, 0.03223, from each gain accounts for choosing the strongest initial comparator on the same test data.
+
+The live rule clears this band on cap sets (Table~\ref{tab:online}). It beats the strongest initial rule on 431 starts, ties on 3,416 and loses on 249. Both policies switch immediately on the 640 starts already at threshold. The entire difference comes from the remaining starts, for which the strongest initial rule waits three windows. The live rule can instead begin repair when a good set actually appears. The cycle result remains uncertain.
+
+There is a revealing endpoint check. If success means merely attaining the threshold, live control and never switching agree on \emph{every} start. The two share the same path up to attainment and neither can discard a better incumbent. The value of feedback arises entirely in how far search proceeds beyond the threshold. It is modest in absolute size and conditional on these finite problems.
+
+\input{primary}
+
+\section{Related work}
+\paragraph{Metareasoning and control.}
+\citet{russell} value a computation by what the system would otherwise do and how further deliberation proceeds. \citet{hay} formalize this distinction through continuation policies and the cost of sampling. Resource-rational analysis makes the resource constraint part of the behavioral objective \citep{resource}. As in costly feature acquisition \citep{costly}, a policy can decide whether to acquire information. Our readings expire at specific times. Blind deferral preserves the option to purchase a different reading later. In our setting changing the commitment changes the worker's subsequent trajectory. Equation~\ref{eq:value} retains the opportunity cost of using the intervention now. Options and option-critic separate execution from termination \citep{options,oc}. We restrict termination to one transition with a fixed successor so that the complete outcome table is tractable.
+
+\paragraph{Adaptive replanning.}
+\citet{honda} compare learned replanning against time, distance and stuck-based triggers across navigation settings. Their results motivate our inclusion of progress rules alongside clocks. \citet{xu} factor horizon choice into Bernoulli continuation probabilities computed from a predicted action chunk and context. A distribution over times can thus arise from a single observation. Our initial routing class gives this possibility its strongest form for a specified signal. In language agents, ReAct interleaves thought and action, AdaPlanner repairs plans using feedback and SwiftSage uses events such as stalled reward to activate a slower planner \citep{react,ada,swift}. Holding the worker fixed isolates the timing decision. Training process rewards on continuation outcomes \citep{prm} addresses a related distinction between scoring an action and assessing the resulting policy.
+
+\paragraph{Search and selection.}
+Static algorithm selection \citep{sat} and learning to defer \citep{defer} compare alternatives conditional on a case. Dynamic restart policies and optimal early stopping \citep{kautz,stop} additionally use partial runs. Our recursion is standard finite-horizon optimal stopping applied to a complete table of matched interventions. Its role here is to measure the empirical value of an information set and to bound population gains. FunSearch and AlphaEvolve evolve programs to improve constructions \citep{funsearch,alpha}. We borrow mathematical objectives and study control within a fixed procedure.
+
+\section{Discussion}
+A large gap to hindsight can reflect poor visibility, difficulty learning from the visible signal, or unpredictable future draws. On Maze S6 the specified history cannot improve even the sample optimum over a clock. In cap-set search a single recurring bit can justify its price even against a comparator given the exact starting size. In packing the ordering reverses when the initial comparator can choose its own score cutoff. In the archived reasoner, conditioning the pass-only ranking on decision time removes all of its apparent discrimination. These are different diagnoses and suggest different interventions.
+
+Our strongest claims concern fixed workers, deadlines and signals. We selected the tasks deliberately. Random starts quantify variability within those tasks, with no sampling model for transfer to other tasks. Coupling random draws affects the row oracle and paired variation. Repeated interventions would require additional trajectories after each branch. Observation charges express preferences in reward units. Actual time and inference costs require separate measurement. The two prices in Table~\ref{tab:paid} favor different comparisons. Neither supports universal superiority.
+
+\paragraph{Which cost belongs in the decision?}
+The price is a sensitivity parameter for the supervisor. A cap-set worker already knows its incumbent size, so transmitting a bit locally might cost almost nothing. A human review or a separate diagnostic model could be expensive. The observed number of calls gives a way to reprice a \emph{fixed} policy under either scenario. To optimize at a new price one must instead compare the alternatives again. The distinction is visible in the cap-set experiment. A policy trained to buy just one later reading can outperform repeated checks at .03 even while giving up gross vertices.
+
+For a new revision system we recommend recording a legal default and matched endpoints before interpreting the score. Give the comparator the same initial observation, measure what further feedback could buy, and inspect which trials the fitted rule rescues and sacrifices. A supervisor earns its cost through the decisions it improves.
+
+\section*{Impact Statement}
+This work studies the evaluation of automated control. Better tests may reduce unnecessary interventions or misplaced confidence in decision scores. A small positive average can conceal harmful changes on particular tasks. Our synthetic searches and simulated household tasks provide no safety guarantee for deployed agents. Evaluations in consequential settings should measure error costs, subgroup outcomes and the resources used by supervision.
+
+\section*{AI Disclosure Statement}
+OpenAI Codex, including multiple agent contexts, contributed substantially to research design, literature review, derivation and checking of the mathematical arguments, implementation, experiment execution, analysis, visualization and manuscript drafting. Checks included comparison with exhaustive small examples, independent arithmetic validation of constructions, direct simulator replay and frozen follow-up cohorts. Separately, four isolated Codex contexts supplied the household choices reported in Table~\ref{tab:alf}. Twelve additional contexts made grouped search decisions and four proposed schedules (Appendix~\ref{app:live}). The repository contains their prompts, decisions, scoring code and procedures for regenerating the inputs. These checks do not remove the authors' responsibility for the claims, citations and artifacts.
+
+\bibliography{references}
+\bibliographystyle{plainnat}
+\newpage
+\appendix
+
+\input{public_appendix}
+\end{document}

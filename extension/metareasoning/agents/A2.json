@@ -1,0 +1,23 @@
+[
+  {
+    "cards": [
+      [
+        "cap5",
+        0,
+        "X",
+        1024
+      ],
+      [
+        "cycle7",
+        0,
+        "X",
+        1024
+      ]
+    ],
+    "actions": [
+      "K2",
+      "K2"
+    ],
+    "reason": "With both starting scores hidden, use eight fresh constructions per task to find a strong incumbent and reserve twelve proposals for local improvements."
+  }
+]

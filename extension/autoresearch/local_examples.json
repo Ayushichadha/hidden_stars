@@ -1,0 +1,640 @@
+{
+  "2": [
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 46,
+      "cell_id": "R1e0Wbf5HRD5",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5052939684401607,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 600
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 49,
+      "cell_id": "tVEfSBh7MVfZ",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5039528121183459,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 600
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 52,
+      "cell_id": "n4Dm3HEUtqcG",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5035598601465194,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 984
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 54,
+      "cell_id": "mwP7jUtxyWR2",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5034847157116409,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 1444
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 56,
+      "cell_id": "7R6BS0uiCdoB",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5034052091131493,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 1416
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 58,
+      "cell_id": "_Sb2KJwQEQy-",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.5032244982597613,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 5000
+    },
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 60,
+      "cell_id": "312fshNyD6P4",
+      "metric": "Normalized first autoconvolution peak",
+      "value": 1.503163554681561,
+      "caveat": "Reversal in cell 46 preserves peak.",
+      "size": 1319
+    }
+  ],
+  "3": [
+    {
+      "notebook": "experiments/autocorrelation_problems/autocorrelation_problems.ipynb",
+      "sha256": "996e7e9dd20991fe06319d2c91e8af3501b48b14c2dd10e5ce3a95343ee071ba",
+      "cell_zero_based": 91,
+      "cell_id": "89CsOAit7wtQ",
+      "metric": "L2 squared / (L1 times peak)",
+      "value": 0.9610210777840239,
+      "caveat": "FFT and piecewise linear integration with zero endpoints.",
+      "size": 50000
+    }
+  ],
+  "7": [
+    {
+      "notebook": "experiments/difference_bases/difference_bases.ipynb",
+      "sha256": "e5bd224563055caf53c0fef9b9c67620c7124a14aa77094cce456d9927b65489",
+      "cell_zero_based": 1,
+      "cell_id": "SXxQGuGyM7lS",
+      "metric": "Size squared divided by covered difference interval length",
+      "value": 2.639027469506608,
+      "caveat": "",
+      "size": 360,
+      "covered": 49109
+    }
+  ],
+  "20": [
+    {
+      "notebook": "experiments/sendov_conjecture/sendov_conjecture.ipynb",
+      "sha256": "c97369a9e59a54a4a796dd10a426162736e8e636a0bf3c544dcf41ca45738121",
+      "cell_zero_based": 2,
+      "cell_id": "8dbba068",
+      "metric": "Maximum distance to closest critical point",
+      "value": 0.15668481692184016,
+      "caveat": "Projected to the unit disk. No training penalty. Sensitive to polynomial root error.",
+      "preprojection_excess": 5.386059960188483e-05,
+      "degree": 26
+    }
+  ],
+  "28": [
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "max sampled modulus / sqrt(number of signs)",
+      "value": 1.3862181309355095,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 10,
+      "published_key": 10
+    },
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "max sampled modulus / sqrt(number of signs)",
+      "value": 1.146438612470939,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 11,
+      "published_key": 11
+    },
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "max sampled modulus / sqrt(number of signs)",
+      "value": 1.280771534783983,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 12,
+      "published_key": 12
+    },
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "min sampled modulus / sqrt(number of signs)",
+      "value": 0.4165723662376145,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 10,
+      "published_key": 10
+    },
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "min sampled modulus / sqrt(number of signs)",
+      "value": 0.6221249257371594,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 11,
+      "published_key": 11
+    },
+    {
+      "notebook": "experiments/flat_polynomials/flat_polynomials.ipynb",
+      "sha256": "c6cb19c14077ccf20dbf2422a6d8bb5cb2f6c44fbc670569770a550e1234e6ef",
+      "cell_zero_based": 4,
+      "cell_id": "yFzuoXAX_XIO",
+      "metric": "min sampled modulus / sqrt(number of signs)",
+      "value": 0.6304580916823176,
+      "caveat": "First three by key. FFT grid only. Formula follows statement, notebook uses sqrt(length + 1).",
+      "size": 12,
+      "published_key": 12
+    }
+  ],
+  "32": [
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": -1.4392953495701022e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 120,
+      "degree": 15,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 2.73869427136475e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 124,
+      "degree": 15,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 2.6442326106490555e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 126,
+      "degree": 15,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 1.4129933334494638e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 128,
+      "degree": 15,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 2.3352486611116774e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 130,
+      "degree": 15,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": -2.8851188105250003e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 198,
+      "degree": 19,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 4.473067471977288e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 200,
+      "degree": 19,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 5.625828691790957e-10,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 202,
+      "degree": 19,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 1.164698337774439e-09,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 204,
+      "degree": 19,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 3.976937446026341e-09,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 234,
+      "degree": 21,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 1.9217124558323917e-09,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 236,
+      "degree": 21,
+      "within_1e_8": true
+    },
+    {
+      "notebook": "experiments/spherical_t_designs/spherical_t_designs.ipynb",
+      "sha256": "6d117c8044884bb87a461292dc1aafd2056f15a622103665e2e2135cb4b86b27",
+      "cell_zero_based": 2,
+      "cell_id": "lPCqzb3b-zek",
+      "metric": "Sum of harmonic residuals",
+      "value": 1.7572479027450072e-09,
+      "caveat": "Numerical residual after normalization. Cancellation can yield tiny negative values.",
+      "size": 238,
+      "degree": 21,
+      "within_1e_8": true
+    }
+  ],
+  "33": [
+    {
+      "notebook": "experiments/thomson_problem/thomson_problem.ipynb",
+      "sha256": "c0171419f891ce81a9a112ce57ec2c8870724e803487e1600064621b08a49671",
+      "cell_zero_based": 5,
+      "cell_id": "BF5Nkp2eYjlJ",
+      "metric": "Coulomb energy",
+      "value": 37147.29441846226,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 282
+    },
+    {
+      "notebook": "experiments/thomson_problem/thomson_problem.ipynb",
+      "sha256": "c0171419f891ce81a9a112ce57ec2c8870724e803487e1600064621b08a49671",
+      "cell_zero_based": 5,
+      "cell_id": "BF5Nkp2eYjlJ",
+      "metric": "Coulomb energy",
+      "value": 39877.00801290876,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 292
+    },
+    {
+      "notebook": "experiments/thomson_problem/thomson_problem.ipynb",
+      "sha256": "c0171419f891ce81a9a112ce57ec2c8870724e803487e1600064621b08a49671",
+      "cell_zero_based": 5,
+      "cell_id": "BF5Nkp2eYjlJ",
+      "metric": "Coulomb energy",
+      "value": 43862.56978079678,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 306
+    }
+  ],
+  "34": [
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 1.7320508075688776,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 3
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 1.25687046785099,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 7
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 1.0514622242382672,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 12
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 0.7107761520889986,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 25
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 0.6424692714440441,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 32
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 0.5134718904391984,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 50
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 0.3650021766366538,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 100
+    },
+    {
+      "notebook": "experiments/tammes_problem/tammes_problem.ipynb",
+      "sha256": "2094a9b8cda3d05353fc76fbdbbe2de84745e2d43f31d63f75edcc727f5df150",
+      "cell_zero_based": 4,
+      "cell_id": "XNWMg-nxOlIP",
+      "metric": "Minimum chord",
+      "value": 0.2581568433050681,
+      "caveat": "Normalized each vector as in notebook.",
+      "size": 200
+    }
+  ],
+  "35": [
+    {
+      "notebook": "experiments/packing_unit_cubes/packing_unit_cubes.ipynb",
+      "sha256": "a260a6a7a75da3d1bf3242483beb2fce902b995fc5c34ca87e9573af5c7c2326",
+      "cell_zero_based": 1,
+      "cell_id": "3o6RQ78grxeu",
+      "metric": "Bounding cube side",
+      "value": 2.894531152,
+      "caveat": "Separating axis test on rounded placements. Negative gap indicates overlap.",
+      "min_axis_gap": 1.19621969776329e-05,
+      "within_1e_7": true
+    }
+  ],
+  "36": [
+    {
+      "notebook": "experiments/packing_circles_max_sum_of_radii/packing_circles_max_sum_of_radii.ipynb",
+      "sha256": "e7a304378a5ca80c74f94f5060a9f5db953767af850834513fd797e3306a935e",
+      "cell_zero_based": 3,
+      "cell_id": "XB_0_vhhSpwp",
+      "metric": "Sum of radii",
+      "value": 2.6359830849176076,
+      "caveat": "Negative gap indicates overlap or boundary violation.",
+      "size": 26,
+      "min_gap": 0.0,
+      "within_1e_12": true
+    },
+    {
+      "notebook": "experiments/packing_circles_max_sum_of_radii/packing_circles_max_sum_of_radii.ipynb",
+      "sha256": "e7a304378a5ca80c74f94f5060a9f5db953767af850834513fd797e3306a935e",
+      "cell_zero_based": 6,
+      "cell_id": "-g_h2I9PeJ2i",
+      "metric": "Sum of radii",
+      "value": 2.9395727712063233,
+      "caveat": "Negative gap indicates overlap or boundary violation.",
+      "size": 32,
+      "min_gap": -1.3877787807814457e-17,
+      "within_1e_12": true
+    },
+    {
+      "notebook": "experiments/packing_circles_max_sum_of_radii/packing_circles_max_sum_of_radii.ipynb",
+      "sha256": "e7a304378a5ca80c74f94f5060a9f5db953767af850834513fd797e3306a935e",
+      "cell_zero_based": 13,
+      "cell_id": "_trhiz5aeJ2i",
+      "metric": "Sum of radii",
+      "value": 2.365832375910811,
+      "caveat": "Negative gap indicates overlap or boundary violation.",
+      "size": 21,
+      "min_gap": 0.0,
+      "within_1e_12": true
+    }
+  ],
+  "39": [
+    {
+      "notebook": "experiments/beat_the_average_game/beat_the_average_game.ipynb",
+      "sha256": "5e2dcd69aff44894d573e1ab366acdc1319be551b52f00bc9ff126a53dac9fb7",
+      "cell_zero_based": 4,
+      "cell_id": "2KkDi7cBWQQp",
+      "metric": "Strict win probability",
+      "value": 0.38895261952396104,
+      "caveat": "Normalized printed masses. FFT convolution.",
+      "minus_stored": -7.771561172376096e-16
+    }
+  ],
+  "42": [
+    {
+      "notebook": "experiments/sums_differences_problems/sums_differences_problems.ipynb",
+      "sha256": "1e414e3b04d4b7501da1472082bece3f29990ab2bf45c9a30519b1f9f9650a83",
+      "cell_zero_based": 1,
+      "cell_id": "qZ3sdhiAOrr5",
+      "metric": "Sum-difference lower bound",
+      "value": 1.1219357374860444,
+      "caveat": "Distinct integers only.",
+      "size": 309,
+      "sums": 1367,
+      "differences": 1163
+    }
+  ],
+  "44": [
+    {
+      "notebook": "experiments/sums_differences_problems/sums_differences_problems.ipynb",
+      "sha256": "1e414e3b04d4b7501da1472082bece3f29990ab2bf45c9a30519b1f9f9650a83",
+      "cell_zero_based": 10,
+      "cell_id": "nvPR3CMuSfZ9",
+      "metric": "Sum-difference lower bound",
+      "value": 1.1479888965092757,
+      "caveat": "Small example only on #44.",
+      "size": 2003,
+      "sums": 93803,
+      "differences": 807667
+    }
+  ],
+  "59": [
+    {
+      "notebook": "experiments/subsets_of_the_grid_with_no_isosceles_triangles/subsets_of_the_grid_with_no_isosceles_triangles.ipynb",
+      "sha256": "653accd24369672f1cc757b203dae311f1489895a1cb8e6242d3308fe657891d",
+      "cell_zero_based": 1,
+      "cell_id": "grXDv6cmSxHV",
+      "metric": "Number of points",
+      "value": 112.0,
+      "caveat": "All squared distances from each point distinct, including flat cases.",
+      "grid": 64
+    },
+    {
+      "notebook": "experiments/subsets_of_the_grid_with_no_isosceles_triangles/subsets_of_the_grid_with_no_isosceles_triangles.ipynb",
+      "sha256": "653accd24369672f1cc757b203dae311f1489895a1cb8e6242d3308fe657891d",
+      "cell_zero_based": 1,
+      "cell_id": "grXDv6cmSxHV",
+      "metric": "Number of points",
+      "value": 164.0,
+      "caveat": "All squared distances from each point distinct, including flat cases.",
+      "grid": 100
+    }
+  ],
+  "60": [
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 21.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 7,
+      "quintuples": 20349,
+      "min_abs_det": 2
+    },
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 23.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 8,
+      "quintuples": 33649,
+      "min_abs_det": 2
+    },
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 26.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 9,
+      "quintuples": 65780,
+      "min_abs_det": 2
+    },
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 28.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 10,
+      "quintuples": 98280,
+      "min_abs_det": 2
+    },
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 31.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 11,
+      "quintuples": 169911,
+      "min_abs_det": 2
+    },
+    {
+      "notebook": "experiments/no_5_on_a_sphere/no_5_on_a_sphere.ipynb",
+      "sha256": "0af65a39d7b5d5d55ba078d19b6dae4b410c66c3395101234a09f0223e5af075",
+      "cell_zero_based": 1,
+      "cell_id": "a_F1E07Jb08C",
+      "metric": "Number of points",
+      "value": 33.0,
+      "caveat": "Exact determinant check for every quintuple.",
+      "grid": 12,
+      "quintuples": 237336,
+      "min_abs_det": 2
+    }
+  ],
+  "61": [
+    {
+      "notebook": "experiments/ring_loading_problem/ring_loading_problem.ipynb",
+      "sha256": "360ec04a8fa80654d54f4a32c9c31377ae2b78505444aa454161590dad2f7003",
+      "cell_zero_based": 1,
+      "cell_id": "lRSPCNA4BcFx",
+      "metric": "Minimax discrepancy, all cuts",
+      "value": 1.1190475684692776,
+      "caveat": "Notebook omits final cut. Report both. All sign choices enumerated after notebook normalization.",
+      "notebook_cuts": 1.1190475684692776,
+      "assignments": 32768
+    }
+  ]
+}

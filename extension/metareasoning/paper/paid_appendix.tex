@@ -1,0 +1,73 @@
+\section{Exact optimization over observation prices}\label{app:prices}
+\paragraph{Information contract.}
+An observation request changes no worker state, budget or future randomness. The controller remembers acquired symbols and their times. A symbol that was skipped cannot be bought later. Early termination is always visible. The only information gained without a purchase after initialization is survival of the active trajectory. Given the initial signal, a controller that buys nothing therefore implements a single clock on every surviving path. For paths terminating earlier the remaining columns coincide. This establishes the zero-read baseline $I$, including when the initial signal determines a future commitment. If survival carried other free signals, this reduction could fail.
+
+\paragraph{Calculation.}
+With a finite alphabet and horizon there are finitely many deterministic policies. A randomized policy mixes their values. For either a population or a sample, the optimal net value is a maximum of affine functions. Subtracting $I$ leaves a nonnegative, nonincreasing, convex piecewise linear function of price. Adding the two optimality inequalities for any $c_1<c_2$ shows that the expected number of readings under an optimizer at $c_2$ cannot exceed that at $c_1$. This statement compares optimizers on one distribution. The performance of two policies learned from a different distribution need not follow the same order.
+
+On an empirical table store a sorted list of supported lines $(q,r)$ with total reads $q$ and total reward $r$. Start each terminal node with the sole line $(0,\sum_iY_{iT})$. Walk backward as follows.
+\begin{enumerate}
+\item To maximize over alternatives, pool the lines. For each slope retain only the largest intercept. Sort by decreasing $q$. Insert a line at its crossing with the last retained line. While that crossing is no later than the last line's start, delete the last line and retry. Begin the first surviving line at zero.
+\item To sum child envelopes, start from the sum of the active lines at zero and process the union of their breakpoints in order. At each breakpoint update the sum for every child changing there. Between consecutive breakpoints the active line in every child is unchanged, so this operation computes the exact sum without enumerating combinations.
+\item For a purchase add the active row count to every resulting $q$, except at initialization. For absorption add the common residual reward of the terminated rows to every $r$. Take the upper envelope with the blind alternatives. The root divided by $n$ gives the empirical optimum.
+\end{enumerate}
+For integer rewards all crossings are rational. There are at most $1+n(T-1)$ supported lines at the root since only one intercept per integer read count can matter. Computing them may still require exponentially many observation subsets. Each row can belong to at most $2^{T-1}$ patterns of purchased times, giving $O(n2^T)$ scalar-price work for fixed alphabet with linear grouping at each node. We use short horizons and check the envelope against independent scalar solutions.
+
+\paragraph{Break-even price.}
+With the maximum over an empty collection taken as zero, the smallest price at which the best initial assignment attains the optimum is
+\[
+ c_\star=\max\left\{0,\ \max_{\pi:\E Q_\pi>0}
+       \frac{\E Y_{\tau_\pi}-I}{\E Q_\pi}\right\}.
+\]
+Indeed, the initial value dominates every policy exactly when each positive-read policy's excess reward is at most its expected charge. For any net-optimal $\pi_c$, $c\,\E Q_{\pi_c}\le P(0)-I$, by comparing with the best no-read policy. This specializes the value-of-information argument in \citet{hay}. For illustration, let two successive paid fair bits determine by parity whether the last switch or its fallback pays one. All earlier switches pay zero. Either bit alone leaves a fair choice. Acquiring both pays $1-2c$, strictly better than $1/2$ for $c<1/4$. A calculation permitting only one future read misses this entire opportunity.
+
+\begin{proposition}[Two-sided bound on the value of selective observation]
+Assume independent evaluation rows with fixed strata in their target proportions, reward interval of prespecified width $B$, and at most $m=T-1$ readings. Fix the worker, signal, action and acquisition spaces, and $K$ prices ahead of evaluation. At each price let $L_c$ be a feasible live policy and $A$ a feasible initial assignment, frozen independently of the evaluation rows. Let $\bar R_{L_c}$ denote mean utility net of charges and $\bar Y_A$ the initial rule's mean reward. For $e_c=(2B+mc)\sqrt{\log(2K/\delta)/(2n)}$, with probability at least $1-\delta$ simultaneously at these prices,
+\[
+ \max\{0,\bar R_{L_c}-\widehat I-e_c\}
+ \ \le\ P(c)-I\ \le\ \widehat P(c)-\bar Y_A+e_c.
+\]
+\end{proposition}
+\begin{proof}
+Choose a population-optimal initial rule $A^\star$ and live policy $\pi_c^\star$ independently of evaluation data, with fixed tie breaks. The expected contrast of $L_c$ with $A^\star$ is at most $P(c)-I$, and its empirical contrast is at least $\bar R_{L_c}-\widehat I$. The expected contrast of $\pi_c^\star$ with $A$ is at least $P(c)-I$, while its empirical contrast is at most $\widehat P(c)-\bar Y_A$. Both paired contrasts are in $[-B-mc,B]$. Apply one-sided Hoeffding bounds conditional on development data to the two fixed contrasts, then a union bound over $2K$ events.
+\end{proof}
+The proof has no factor counting policy trees. It can be loose in applications. Between fixed grid points, convexity gives an upper bound by linear interpolation. A lower bound is the larger of the lower limit on the right and the lower limit on the left less $m$ times the distance from the left endpoint. Test-selected breakpoints cannot be treated as fixed grid points in this result. Our experimental lower limits use separate approximate resampling analyses.
+
+\section{Acquisition studies and follow-up designs}\label{app:paid}
+\paragraph{Cap sets.}
+For the primary comparison we used the earlier 4,096 starts as training data. We inspected the training policies before fixing the .01 price for the 8,192-start evaluation. A read indicates whether the current size is at least 37. The supervisor can skip, read, or switch. Exact ties prefer a switch, then blind deferral. A missing branch switches immediately. We used 20,000 paired bootstrap draws and the 95th percentile of the maximum centered error over 73 contrasts. These were 36 net comparisons against initial rules, one net comparison against the repeated threshold, and 36 gross comparisons of that threshold with initial rules. The common width was .02039. The gross threshold gain over the strongest initial rule was .05701 (lower .03662). At later-bit error probabilities .10, .25 and .50 the fitted policy's net gains over the best initial assignment were .02448, .00625 and $-.02196$, with no refitting. We used common independent uniform draws at each start and later time to couple noise levels.
+
+The exact empirical break-even prices were $179/3456$ on the training starts and $175/3457$ on the 8,192 evaluation starts. Retrospective optimization at .01 on the latter favors 1.584 readings per start, above the training rule's 1.054. A smooth-looking value curve can hide appreciable changes in optimal behavior.
+
+\paragraph{Independent follow-up.}
+We selected .01 and .03 after examining the previous cost curve. On the additional 32,768 starts, initial sizes 32 through 39 occurred 5, 235, 3,171, 11,335, 12,730, 4,730, 543 and 19 times. The best assignments in those strata chose clocks 1, 5, 4, 4, 4, 0, 0 and 0. Exact size is a scalar. A controller that can inspect the full initial construction may have other opportunities. Gross means at .01 and .03 were 37.35077 and 37.34476, against 37.35968 for the repeated threshold with 1.574 reads per start. Net values were 37.34027 and 37.31960 for the learned policies. We independently checked all 196,608 terminal constructions in this follow-up.
+
+For each price form paired gains $d_{ij}$ of net utility over switching at $j$ on start $i$. If $N_i$ is the multiplicity of start $i$ in a bootstrap sample, the maximum centered bootstrap error over all maps from initial size $s$ to a clock is
+\[
+  \frac1n\sum_s\max_{j=0,\ldots,5}\sum_{i:s_i=s}(N_i-1)d_{ij}.
+\]
+This identity follows by choosing each stratum's clock independently. For each of the two prices and two comparator families we used the $1-.05/4$ quantile of the appropriate centered error over 20,000 paired resamples, taking the ordinary scalar error for the repeated threshold. The approximate lower limits condition on training and the observed support. Tail strata have very few cases. The design does not test every price jointly.
+
+\paragraph{Cycle product.}
+Using the known target bit at 28 vertices, the transferred policy consumes .813 readings per start and attains 28.63323 net, compared with 28.62854 for the best initial bit assignment and 28.63564 for the repeated threshold. The locally fitted rule scores 28.63469. Permuting later bit paths within each initial bit reduces the two net scores to 28.59929 and 28.60149. The 20,000-draw joint bootstrap width .02359 covers 36 initial assignments for each net policy and for the gross repeated threshold, plus both net comparisons with the repeated threshold. Neither policy establishes a positive advantage over all initial assignments. Both tasks use the same search implementation and task-specific thresholds. Transfer here tests reuse of the timing rule across two finite problems.
+
+\paragraph{Navigation and household games.}
+Each BabyAI level contributes 2,400 training and 800 new evaluation missions, with the original action limit. We break ties toward commitment, then skipping, and use the best remaining training clock at the parent on an unseen branch. The training break-even price across levels is $1/221$ success units per pair, compared with $2/137$ on the new rows. At .005, forced reading until switching uses 2,221 readings and gives 2,103 successes. The selective policy gains .503 net percentage points over that rule (descriptive paired 95\% interval $[.290,.726]$), but trails the training-selected clocks by .406 points $[-1.094,.281]$. Every additional signal in this study is a summary for the supervisor. The navigator always has its native observations. Retrospective optima on the new missions give 2,121 fixed, 2,122 initial, 2,134 history and 2,510 hindsight successes. On the 134 archived household games, the corresponding values at twelve commands are 126, 128, 129 and 130. There are twenty initial assignments tied on the 97 fitting games, scoring between 121 and 128 on unseen layouts. This variation exceeds the entire one-win empirical history gain. No new household trajectories enter this analysis.
+
+\paragraph{Does finer initial information remove an apparent feedback gain?}
+We also use two-block plans with independently selectable actions, so all four plans are measured. For the Crouzeix norm-ratio objective we use positive $3\times3$ weighted shifts with nonnegative quadratic coefficients. The actions are fresh Gaussian draws or local perturbations of the log parameters. For packing 12, 26 or 32 circles in a unit square we move one center at a time. Each radius is the lesser of distance to the boundary and half the nearest-neighbor distance, with a small safety margin. These are restricted instances of problems 25 and 36 in \citet{georgiev}. We retain only improving proposals. At each budget of 12 or 24 proposals, we fit on 512 starts with zero and 240 broad preparation moves and evaluate on 1,024 new starts at 12, 48 and 120 moves. The three intermediate levels share initial states and subsequent random draws within each start.
+
+Within each initial quartile we compare all four plans with the option of buying a binary midpoint reading at price .001 after either first action. The cutoff is the training median conditional on quartile and first action. Only the 12-circle, 24-proposal policy buys readings. The seven others choose no readings even at zero price. On this selected task we repeated the entire design 32 times with 512 training and 256 evaluation starts per repetition. The new rule queries in 31 fits, on 49.58\% of evaluation cases overall. The permutation control computes the exact expectation over reassignments of midpoint decisions within initial quartile and actual preparation level. It preserves action frequencies, first actions and payments. A stronger initial comparator fits one split on the continuous starting score to select any plan per side, requiring at least 32 training rows in each group.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Comparator for paid midpoint rule & Mean net gain & Adjusted interval\\
+\midrule
+Fitted initial quartiles & .005293 & $[.004080,.006506]$\\
+Within-group permutation & .001521 & $[.001250,.001792]$\\
+Fitted continuous score split & $-.001393$ & $[-.002327,-.000458]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Intervals use paired $t$ statistics over 32 independent replication means with Bonferroni adjustment across three contrasts. This test changes initial information across comparators. It leaves open the value of adding midpoint information to the continuous-score controller.

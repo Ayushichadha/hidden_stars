@@ -39,10 +39,9 @@ One "step" is one refinement pass over a batch (HRM's convention); each example 
 1. **Account.** kaggle.com, free. To use a GPU and the internet in a notebook, Kaggle asks you to verify a phone number.
    (I have not signed up for anything. This is for you to do, or to tell me to prepare.)
 2. **New notebook.** Settings: Accelerator = *GPU P100* (or *T4 x2*), Internet = *On*, Persistence = *Files only*.
-3. **Get the code and the raw data** (first cell). The Stage 0 scripts are already in this repo at `stage0/`. Clone this branch (`cursor/stage0-scripts-c699`). After the pull request is merged, clone `main` and skip the checkout.
+3. **Get the code and the raw data** (first cell). The Stage 0 scripts are already in this repo at `stage0/`. Clone the repository into the working directory used by the commands below.
    ```
-   !git clone https://github.com/Ayushichadha/scout /kaggle/working/scout
-   !cd /kaggle/working/scout && git checkout cursor/stage0-scripts-c699
+   !git clone https://github.com/Ayushichadha/hidden_stars /kaggle/working/scout
    !git clone https://github.com/fchollet/ARC-AGI /kaggle/working/raw/ARC-AGI
    !cd /kaggle/working/raw/ARC-AGI && git checkout 3990304
    !git clone https://github.com/victorvikram/ConceptARC /kaggle/working/raw/ConceptARC

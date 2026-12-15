@@ -1,0 +1,78 @@
+\section{Language agents as supervisors and experimenters}\label{app:live}
+
+We tested two places where a language agent can use feedback. A supervisor decides when to ask for a progress reading within a search. An experimenter sees the result of a completed search and can change the next schedule it proposes. We logged the observations presented to each agent, its actions and its short public justifications. The two pilots used separate OpenAI Codex sessions with no preceding conversation. Each session received a task prompt and instructions to use only its assigned interface. The sessions shared a filesystem, so separation relied on instruction following. We lack precise model snapshot, sampling and inference cost records. The replication unit for agent behavior is a session. The many matched worker starts measure the consequences of the decisions made in these particular sessions.
+
+\subsection{Choosing whether to request a score}
+
+Twelve sessions each supervised the same 1,024 new cap-set starts and 1,024 new starts on the strong cube of the 7-cycle. As in the discrete construction study, each worker has five windows of four proposals and can switch once from broad search to repair. We expanded the signal to distinguish sizes below, equal to and above 37 for cap sets or 28 for the cycle. Every reading after initialization costs 0.01 vertices per start. The worker itself always uses its internal scores. Each card displays the task, time, allowed observations and number of starts in the group. An agent either commits that entire group to a legal switch time or requests a reading at a strictly later boundary. In the latter case the worker stays broad until that boundary. We recorded all decisions before computing the full terminal outcome tables and checked the validity of all 12,288 final sets.
+
+\begin{table}[ht]
+\caption{Two sessions per information condition and four algorithmic controls. Each entry is a mean across 1,024 starts. Gross is terminal cardinality. Reads gives the mean number of charged observations. Net subtracts their price. The fitted controls use 4,096 earlier starts per task. The threshold checks at every boundary until the size reaches or exceeds the specified value or the budget expires.}\label{tab:livecards}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & &\multicolumn{3}{c}{Cap sets}&\multicolumn{3}{c}{7-cycle product}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+ID & Information & Gross & Reads & Net & Gross & Reads & Net \\
+\midrule
+A1 & Task only & 37.2158 & 0.000 & 37.2158 & 28.6094 & 0.000 & 28.6094 \\
+A2 &  & 37.2617 & 0.000 & 37.2617 & 28.6094 & 0.000 & 28.6094 \\
+B1 & Starting bin & 37.2168 & 0.000 & 37.2168 & 28.5732 & 0.000 & 28.5732 \\
+B2 &  & 37.2715 & 0.000 & 37.2715 & 28.5732 & 0.000 & 28.5732 \\
+C1 & Latest bin & 37.2168 & 0.831 & 37.2085 & 28.6729 & 0.922 & 28.6636 \\
+C2 &  & 37.3633 & 1.713 & 37.3462 & 28.6885 & 1.007 & 28.6784 \\
+D1 & Queried history & 37.2168 & 0.831 & 37.2085 & 28.6885 & 1.007 & 28.6784 \\
+D2 &  & 37.3633 & 1.559 & 37.3477 & 28.6885 & 1.007 & 28.6784 \\
+E1 & History and failure counts & 37.3633 & 1.559 & 37.3477 & 28.6885 & 1.007 & 28.6784 \\
+E2 &  & 37.3428 & 1.035 & 37.3324 & 28.6572 & 0.801 & 28.6492 \\
+F1 & History, counts and advice & 37.3535 & 1.035 & 37.3432 & 28.6582 & 1.007 & 28.6481 \\
+F2 &  & 37.3535 & 1.035 & 37.3432 & 28.6582 & 1.007 & 28.6481 \\
+\midrule
+ & Fitted clock & 37.2900 & 0.000 & 37.2900 & 28.6094 & 0.000 & 28.6094 \\
+ & Fitted initial assignment & 37.2949 & 0.000 & 37.2949 & 28.6260 & 0.000 & 28.6260 \\
+ & Repeated threshold & 37.3633 & 1.559 & 37.3477 & 28.6885 & 1.007 & 28.6784 \\
+ & Fitted dynamic program & 37.3535 & 1.035 & 37.3432 & 28.6582 & 1.007 & 28.6481 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:livecards}, conditions A and B must commit at initialization. C merges groups with the same current bin at the same task and time. D preserves the entire sequence of requested bins and their times. E additionally sees how often immediate repair lost to continuing broad search on development starts, and vice versa, by initial bin. F also receives a recommendation from a dynamic program fitted to the three-bin training histories at the stated price. Agents can override the advice. Both F sessions followed it on all cards, 48 of 48 across tasks and sessions. They reproduced the fitted program exactly.
+
+\paragraph{A reading that changed no action.}
+On cap sets, D1 immediately switched on the 173 starts at or above 37 and requested a reading after four proposals on the other 851. Of those, 427 remained below 37, 364 reached 37 exactly and 60 exceeded it. D1 prescribed immediate repair for all three groups. C1 made the same decisions. B1 had already committed to those exact switch times at initialization. All three achieved gross mean 37.2168. The two agents that requested the reading each lost $0.01(851/1024)=0.00831$ vertices per start in net value. On the cycle task D1 used the same opportunity differently, requesting another reading for the 192 starts that remained below 28 and switching on the other 560.
+
+The two cap-set sessions with queried histories alone differed by 0.1392 net vertices per start. This within-condition variation makes comparisons across conditions fragile. Moreover, the latest-bin agents retained the aggregate conversation. In D through F only low-bin groups requested subsequent observations, so the agents never faced two different pasts at the same current bin, task and time within a session. These runs cannot isolate a causal effect of memory.
+
+\subsection{Choosing the next experiment}
+
+Four additional sessions proposed search schedules for order-ten sign matrices, a finite instance related to \href{https://teorth.github.io/optimizationproblems/constants/10c.html}{Spencer discrepancy}. For $A\in\{-1,1\}^{10\times10}$ the objective is to maximize
+\[
+ d(A)/\sqrt{10},\qquad d(A)=\min_{x\in\{-1,1\}^{10}}\|Ax\|_\infty .
+\]
+The worker starts from a random matrix and scores eight proposals. It accepts higher discrepancy, breaking ties toward fewer minimizing vectors up to overall sign. We supplied five operations. R proposes an independent random matrix. L flips one random entry and D flips one entry in each of two distinct rows. T samples a minimizing vector and one row attaining its maximum absolute dot product, then selects a flip that increases this magnitude. W counts votes from all minimizing vectors and all their maximizing rows for every such flip, then samples uniformly among the most popular entries. T and W revert to L if necessary. The schedules have equal proposal counts. Access to minimizing vectors and the scan in W entail extra work.
+
+Each session proposed eight distinct length-eight schedules. Two sessions committed their entire list together (batch). Two saw results after each trial and could revise subsequent proposals (sequential). Every trial used the same 128 development starts. We retained each session's highest mean score, resolving ties by fewer mean minimizers and then earlier proposal order. All four lists began with eight W moves. On 1,024 new starts, this simple reference achieved a higher sample mean than any retained schedule (Table~\ref{tab:liveplans}). For example, the second sequential session found that replacing the first W with T raised the number of development matrices attaining $d(A)\ge4$ from 99 to 108. On fresh starts the count fell from 815 to 804. The small sample differences from repeated W remain uncertain for both sequential choices.
+
+\begin{table}[ht]
+\caption{Search schedules on 1,024 common fresh matrices. The final column gives unadjusted 95\% paired percentile bootstrap intervals for the score difference from eight W moves, conditional on the selected schedules (20,000 draws). These intervals quantify variation across matrices. Each mode of experiment selection was tried in only two sessions.}\label{tab:liveplans}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Source & Schedule & Mean score & $d(A)\ge4$ & Difference & Interval\\
+\midrule
+Voting & \texttt{WWWWWWWW} & 1.1358 & 815 & --- & --- \\
+Single witness & \texttt{TTTTTTTT} & 0.8919 & 420 & $-0.2440$ & $[-0.2662,-0.2211]$ \\
+Two rows & \texttt{DDDDDDDD} & 0.7066 & 120 & $-0.4293$ & $[-0.4484,-0.4095]$ \\
+One entry & \texttt{LLLLLLLL} & 0.6973 & 105 & $-0.4385$ & $[-0.4570,-0.4200]$ \\
+Restart & \texttt{RRRRRRRR} & 0.6837 & 83 & $-0.4521$ & $[-0.4700,-0.4336]$ \\
+Restart then local & \texttt{RRLLLLLL} & 0.7165 & 136 & $-0.4194$ & $[-0.4391,-0.3996]$ \\
+\midrule
+Batch 1 & \texttt{RRRWWWWW} & 1.1099 & 773 & $-0.0259$ & $[-0.0476,-0.0043]$ \\
+Batch 2 & \texttt{WWTWWTWW} & 1.1080 & 770 & $-0.0278$ & $[-0.0432,-0.0124]$ \\
+Sequential 1 & \texttt{WWWWWWWT} & 1.1309 & 807 & $-0.0049$ & $[-0.0130,0.0031]$ \\
+Sequential 2 & \texttt{TWWWWWWW} & 1.1290 & 804 & $-0.0068$ & $[-0.0253,0.0124]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We checked all 10,240 terminal matrices by enumerating all 1,024 sign vectors and by running the \href{https://github.com/vinid/einstein-arena/blob/5baf6361a3e0e2123edb98f676ef44f7ab081ad6/web/src/lib/problems/spencer-discrepancy.ts}{pinned EinsteinArena verifier} locally. The public task carried an active-review warning. These data concern finite search performance. The large difference from restart followed by local search reflects the stronger operations available to the experimenters. The comparison against repeated W asks whether the schedules exploit those operations more effectively. With two sessions per mode and uncontrolled inference effort, the pilot leaves the effect of sequential experimentation open.

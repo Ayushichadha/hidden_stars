@@ -1,0 +1,140 @@
+{
+  "inputs/fresh_fit.npz": [
+    {
+      "level": "GoToObjMazeS4",
+      "n": 2400,
+      "clock": 2049,
+      "initial": 2049,
+      "history": 2051,
+      "hindsight": 2261,
+      "max_extra_per_read": 0.004524886877828055,
+      "numerator": 1,
+      "denominator": 221
+    },
+    {
+      "level": "GoToObjMazeS6",
+      "n": 2400,
+      "clock": 1410,
+      "initial": 1412,
+      "history": 1413,
+      "hindsight": 1753,
+      "max_extra_per_read": 0.0012077294685990338,
+      "numerator": 1,
+      "denominator": 828
+    },
+    {
+      "level": "GoToOpen",
+      "n": 2400,
+      "clock": 1527,
+      "initial": 1527,
+      "history": 1527,
+      "hindsight": 1833,
+      "max_extra_per_read": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "level": "GoTo",
+      "n": 2400,
+      "clock": 1404,
+      "initial": 1404,
+      "history": 1404,
+      "hindsight": 1665,
+      "max_extra_per_read": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    }
+  ],
+  "heldout.npz": [
+    {
+      "level": "GoToObjMazeS4",
+      "n": 800,
+      "clock": 658,
+      "initial": 658,
+      "history": 661,
+      "hindsight": 751,
+      "max_extra_per_read": 0.014598540145985401,
+      "numerator": 2,
+      "denominator": 137
+    },
+    {
+      "level": "GoToObjMazeS6",
+      "n": 800,
+      "clock": 497,
+      "initial": 498,
+      "history": 500,
+      "hindsight": 596,
+      "max_extra_per_read": 0.0030441400304414,
+      "numerator": 2,
+      "denominator": 657
+    },
+    {
+      "level": "GoToOpen",
+      "n": 800,
+      "clock": 500,
+      "initial": 500,
+      "history": 500,
+      "hindsight": 593,
+      "max_extra_per_read": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "level": "GoTo",
+      "n": 800,
+      "clock": 466,
+      "initial": 466,
+      "history": 473,
+      "hindsight": 570,
+      "max_extra_per_read": 0.008421052631578947,
+      "numerator": 4,
+      "denominator": 475
+    }
+  ],
+  "inputs/fresh_test.npz": [
+    {
+      "level": "GoToObjMazeS4",
+      "n": 2000,
+      "clock": 1660,
+      "initial": 1660,
+      "history": 1664,
+      "hindsight": 1873,
+      "max_extra_per_read": 0.00909090909090909,
+      "numerator": 4,
+      "denominator": 440
+    },
+    {
+      "level": "GoToObjMazeS6",
+      "n": 2000,
+      "clock": 1160,
+      "initial": 1160,
+      "history": 1160,
+      "hindsight": 1436,
+      "max_extra_per_read": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "level": "GoToOpen",
+      "n": 2000,
+      "clock": 1263,
+      "initial": 1269,
+      "history": 1269,
+      "hindsight": 1496,
+      "max_extra_per_read": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "level": "GoTo",
+      "n": 2000,
+      "clock": 1160,
+      "initial": 1162,
+      "history": 1173,
+      "hindsight": 1393,
+      "max_extra_per_read": 0.007797270955165692,
+      "numerator": 8,
+      "denominator": 1026
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+\section{When to request another score}
+A supervisor that can decline a reading faces a different decision from one that has already seen the score. Suppose the first symbol is free. Each further reading costs $c$ units of reward. Skipping a reading leaves the worker running and the symbol expires. The worker can still evaluate its own candidates. Let $Q$ count readings purchased before commitment. We optimize mean terminal utility less $cQ$. We treat $c$ as a design parameter throughout. Wall time, tokens and worker proposals are distinct resources.
+
+\subsection{Optimizing a policy across prices}
+At time $t$, let $S$ be a set of active rows indistinguishable given the readings already acquired and their times. Write $S_z$ for the subset with current symbol $z$. Define $U_t$ before buying and $D_t$ when no further reading is allowed \emph{at this time}. On active rows,
+\begin{align}
+ D_t(S)&=\max\left\{\sum_{i\in S}Y_{it},\,U_{t+1}(S)\right\},\nonumber\\
+ U_t(S)&=\max\left\{D_t(S),\,\sum_zD_t(S_z)-c|S|\right\}.
+ \label{eq:price}
+\end{align}
+Use the partition for free at zero and sum the last column at $T$. Remove absorbed rows before charging, adding their common remaining rewards. If we skip the observation the rows remain together. Buying it permits different decisions in the child groups. Applying this argument recursively proves empirical optimality. We fit on development rows and traverse the chosen branches on new starts.
+
+Let $P(c)$ be the optimal population net value and $I$ the best initial assignment. The difference $G(c)=P(c)-I$ quantifies what waiting to acquire information is worth. The empirical analogue is particularly simple. A policy with total reward $r$ and total reads $q$ supplies a line $r-cq$. Taking maxima and adding child envelopes in Equation~\ref{eq:price} gives the entire empirical optimum across all nonnegative prices. One can recover the smallest price above which additional readings cannot improve the objective, even when the identity of the optimal policy changes repeatedly. Appendix~\ref{app:prices} gives the algorithm and a two-sided population bound on a fixed price grid.

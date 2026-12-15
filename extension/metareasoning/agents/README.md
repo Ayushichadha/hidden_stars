@@ -1,0 +1,18 @@
+# Decision and design sessions
+
+Each of the twelve supervisory sessions received prompt.txt in a fresh Codex conversation and an assigned ID. The short task instruction specified which command to use, whether queries were available, the information condition, and the form of the response. A and B could only commit, C could query the latest bin, D the sequence of queried bins, E also saw development failure counts, F also saw conditional dynamic-programming recommendations. Session labels end in 1 or 2. A session made one choice per cohort card. The two tasks shared a session, and the two repetitions used the same starts. A clock K0 through K5 commits to the number of broad windows before repair. Q1 through Q4 requests a specific later reading, staying broad until then. Decisions in each JSON are in card order. Each card gives task, time, acquired bins, group size, and for F, the recommendation. L, E and H denote below, equal to and above the threshold. A dash records a skipped time. X means no reading. The initial failure panel is in panel.json.
+
+To review a transcript, read e.g. D1.json. Do not use the action interface on archived sessions. For a new live run, copy session.py, worker.py, prompt.txt and the two training arrays cap5.json.gz and cycle7.json.gz into a clean directory, leaving all prior actions behind. The training arrays are compact extractions of earlier trajectories using prep.py. Run python session.py D1 and then python session.py D1 followed by a comma-separated action list and a short justification as two shell arguments. Repeat until COMPLETE. Changing actions invalidates the old sealed manifest. The scoring script first checks the supplied manifests, so new sessions need their own action manifest. For exact regeneration of terminal labels in a copy containing the original action files and manifests without either *_test.json.gz, run python evaluate.py --generate. The default offline replay uses the provided terminal sets, reconstructs only histories reachable by each session and checks each displayed group size and action. Worker seeds are common across conditions. The program counts reads per case. It does not charge for model tokens.
+
+The independent schedule-design pilot in ../spencer also used one new conversation per ID. B1 and B2 ran trial.py in batch mode once each with eight schedule and justification pairs. S1 and S2 submitted one pair at a time over eight calls, seeing all preceding results in their session. Their common instructions are in ../spencer/prompt.txt. For the full regeneration with the reviewed local EinsteinArena scorer, run the following commands from spencer in a fresh working copy.
+
+~~~sh
+git clone https://github.com/vinid/einstein-arena.git /tmp/arena-study
+git -C /tmp/arena-study checkout --detach 5baf6361a3e0e2123edb98f676ef44f7ab081ad6
+python test_schedules.py /tmp/arena-study
+python -m unittest test_schedules
+~~~
+
+The script checks the SHA-256 of the specific public Python scoring block before executing it. The offline test additionally enumerates all 1,024 sign vectors for every retained test matrix. The public problem carries a review warning. The supplied W and T operations can inspect more information than random flips. No external evaluation requests were made.
+
+There was no explicit model override. Precise snapshots, randomness, inference effort and token accounting were unavailable. The live agents were instructed to use only the supplied interface. They shared storage, with no separate access-control boundary. The pilot tests what the recorded sessions did. It cannot identify a general model effect or the causal effect of memory.

@@ -1,0 +1,7 @@
+# Frozen replication v1
+
+Before collecting any new outcomes we fixed one additional cohort of 2,048 starts per task, sequential seeds 28000000–28002047 for cap5 and 28010000–28012047 for cycle7. We retain the exact original search code, training samples, ridge penalty 1, threshold 37 and clock 2 for cap5, threshold 28 and clock 3 for cycle7. Neither tuning nor refitting on replication data is allowed. Fit coefficients are deterministically reconstructed from the original training partition.
+
+The primary contrasts are threshold and learned policy minus the original selected clock for each task. Report all four with paired 95% percentile bootstrap intervals, 10,000 draws seeded 2727, and Bonferroni 98.75% intervals across four tests. Report all six means, state oracle and frequency/matching decompositions. As secondary analyses compare each policy to all six clocks jointly with a centered max absolute bootstrap band per task and policy. Compare threshold and learned policy directly. No additional cohort or stopping rule.
+
+The first step writes a hash of the planned inputs, analysis script and protocol. The second step records actions from the shared restart prefix with no prospective terminal labels, exiting immediately on a switch per policy. This sealed action file is hashed before generating all six counterfactual constructions. This is an internal procedural safeguard, with deterministic seeds and no external timestamp or human blinding. It does not prevent someone with filesystem access from regenerating outcomes.

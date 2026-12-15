@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.91in,headheight=16pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,amsmath,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{teal}{HTML}{006A63}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={A Score Is Not a Policy | When does a search need another observation?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}\textsc{A Score Is Not a Policy}}\rhead{\small\color{teal}Mathematical search \quad / \quad 15 December 2026}
+\lfoot{\small\color{ink}Experimental addendum \quad $\cdot$ \quad Hidden Stars}\rfoot{\small\color{teal}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[2]{{\bfseries\small\color{teal}#1\par}\vspace{1pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{teal!7}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\par\endgroup}
+\begin{document}
+\topic{01 \quad RESEARCH QUESTION}{When does a search need another observation?}
+A search algorithm can use a score in two different ways. It can choose a strategy at the start, or it can revise that strategy as results come in. The distinction matters for an agent paying to run experiments. How much does it gain by waiting for new evidence?
+
+\boxtext{\textbf{A concrete example.} On a restricted version of Crouzeix's problem, a single initial threshold improved the mean objective from 1.6373 to 1.6796 over the stronger of two pure tactics. When we allowed a switch halfway through, the fitted rule always started with fresh draws and finished with local refinement. Its second decision ignored the new score.}
+
+\sub{What would count as evidence?}
+Let $Y(p)$ be terminal utility from plan $p$ on a random start, with sign chosen so larger is better. Let $S_0$ denote the initial signal and $H_t$ the observed history at decision $t$. For a fixed action set and budget, define
+\[
+ V_{\rm fixed}=\max_p \mathbb E[Y(p)],\qquad
+ V_{\rm initial}=\max_g \mathbb E[Y(g(S_0))],\qquad
+ V_{\rm live}=\max_\pi \mathbb E[Y(P_\pi)].
+\]
+Here $g$ commits to an entire plan. A live policy $\pi$ chooses each next action from $H_t$, generating a path $P_\pi$. If the classes are nested, the differences between adjacent values are nonnegative. A fitted rule can lose on new starts. Choosing the winning path after seeing every outcome gives a separate hindsight benchmark.
+
+A comparison with one fixed plan can combine two gains. The first comes from matching a plan to a start. The second comes from information revealed during search. We isolate the second by giving the initial rule the same starting information and access to every plan in a small, enumerable class.
+
+\sub{What we ran}
+\textbf{Breadth.} We implemented two tactics on each of 67 problems from the \href{https://github.com/google-deepmind/alphaevolve_repository_of_problems}{AlphaEvolve collection}. We screened every problem, retested all eleven shortlisted decisions on fresh starts and examined a second observation on seven related workers.
+
+\textbf{Depth.} We measured all 16 four-round plans on eight objectives. We trained feedback controllers and ran an automated loop that proposes and evaluates edits to decision rules. A matched experiment on circle packing then varied how much search had already occurred.
+
+\textbf{Independent checks.} We screened 145 entries in the optimization constants table, exercised 27 public Arena evaluators locally and ran two further switching experiments.
+
+\note{The unit of replication is a random start or a matched pair within a problem. All studies use restricted search algorithms. No mathematical records were targeted, and no results were submitted externally.}
+\newpage
+\topic{02 \quad ALL 67 PROBLEMS}{Which initial scores can choose a tactic?}
+Five paired trials per problem established feasibility. Of the 67 workers, 60 evaluate a mathematical objective on a restricted family, two use sufficient constructions for bounds and five use proxy objectives. We independently rescored 63 public examples across 22 problems. This scope is narrower than reproducing the published AlphaEvolve runs.
+
+On each problem we used 40 further starts to choose the better constant tactic and fit a one-split rule on the initial score. Each side required eight observations. On 80 held-out starts, both tactics won at least once on 62 problems. The fitted rules improved the mean on 16, tied on 42 and lost on nine. None cleared the correction spanning all 67 tasks and both constants.
+
+\sub{A fresh test of every shortlisted rule}
+Eleven rules had a positive lower endpoint in a nominal paired 95\% interval against the development-selected constant. We froze them and evaluated 512 new starts per rule. The table shows signed gain over the stronger test constant and the smaller of the two adjusted lower limits. Each row retains its own units. A dagger denotes a proxy.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlcrrr@{}}
+\toprule
+ID & Objective & Goal & Rule mean & Gain & Lower limit \\
+\midrule
+11 & Uncertainty principle & min & 0.447316 & 0.001043 & 0.000735\\
+13 & Linear programming bound & min & 0.489868 & 0.000151 & $-0.000441$\\
+14 & Hausdorff--Young & max & 0.936670 & 0.000009 & 0.000007\\
+15 & Gagliardo--Nirenberg & max & 0.749944 & 0.000944 & 0.000266\\
+17 & Young's convolution inequality & max & 0.876977 & 0.000044 & 0.000024\\
+18 & Hardy--Littlewood maximal & max & 1.261105 & 0.009445 & 0.005653\\
+19 & Ovals$^\dagger$ & min & 1.009812 & 0.003000 & 0.002137\\
+25 & Crouzeix norm ratio & max & 1.679584 & 0.042327 & 0.010244\\
+53 & Equidistant points$^\dagger$ & min & 2.301368 & 0.022408 & 0.007688\\
+55 & Squares in a square & max & 1.909180 & 0.037363 & 0.022930\\
+64 & Three-dimensional sofa & max & 0.652953 & 0.028286 & 0.013086\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Approximate paired percentile bootstrap with 50,000 draws per task, one-sided lower tail $0.05/22$ for 11 rules against two constants. Fits are held fixed. ID 13 is inconclusive. The eight direct and two proxy successes concern a selected subset. The rate does not estimate performance on unseen problems.}
+
+\sub{Why the average moved on problem 25}
+For a positive $3\times3$ weighted shift and nonnegative quadratic coefficients, use 24 fresh draws when the starting norm ratio is at most 1.02479, otherwise make 24 local perturbations. Against always refining, the rule won 139 times, lost 153 and tied 220. Its wins were larger. Randomly reassigning its tactic frequencies would cost 0.03137 on average. Matching the choices to starts added 0.07370 relative to that random assignment, giving the net gain of 0.04233. This decomposition uses the paired outcomes of both tactics.
+
+\newpage
+\topic{03 \quad TESTING THE VALUE OF FEEDBACK}{A second observation can be redundant}
+We revisited IDs 14--19 and 25 using two rounds of twelve proposals. Tactic A redraws parameters and B perturbs the incumbent. Both keep strict improvements. For each start we evaluated AA, AB, BA and BB with matched Gaussian noise. The first signal says whether initial utility exceeds its training median. The second compares current utility with the pooled median after round one.
+
+For each task we solved the two-decision training problem by backward induction on 256 starts. On 512 fresh starts we compared the fitted rule with \textbf{all 16 assignments} of the four plans to the two possible initial observations. Every learned rule chose B in round two for both values of the new bit. Six tied the best initial assignment. The seventh, the ovals proxy, trailed by 0.000272 in signed utility.
+
+\boxtext{\textbf{Was the learner at fault?} We also optimized both policy classes on the completed test samples, as a diagnostic. Their empirical optima were identical on all seven tasks. Given these bits, even retrospective optimization found no extra value from waiting. Richer signals, other workers or larger samples could change the result.}
+
+\textbf{A stronger initial rule.} On the same 512 Crouzeix starts, the original two-tactic rule scored 1.6717. Both fixed AB and the live binary rule scored 1.7695. A threshold learned on the full initial score to choose among all four schedules scored 1.7849. It chose AB at or below a cutoff and BB above it. This descriptive check shows what a coarse initial bit can miss.
+
+\sub{A controlled explanation in circle packing}
+A high score may reveal how long the search has already run. We paired each random initialization with a copy that received 240 wide proposals. Both siblings then received the same 24-proposal budget and shared randomness. In a comparison across eight objectives, circle packing alone showed an adjusted gain from choosing a plan by starting stage over every common plan. We repeated it on fresh starts at three sizes.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Circles & Best fixed & Stage known & Initial score & Live + stage & Score gain & Lower limit\\
+\midrule
+12 & 1.17923 & 1.19666 & 1.19685 & 1.19613 & 0.01762 & 0.01124\\
+26 & 1.64134 & 1.66373 & 1.66374 & 1.66202 & 0.02240 & 0.01630\\
+32 & 1.80903 & 1.83025 & 1.83028 & 1.83010 & 0.02125 & 0.01528\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Mean sum of radii on 512 fresh pairs per size, siblings weighted equally. The score gain compares with the best of 16 fixed plans. Lower limits use 20,000 paired bootstrap draws, a simultaneous centered maximum across plans and Bonferroni adjustment over nine tests. Each size used 128 calibration pairs.}
+
+Choose wide moves throughout on a fresh start and fine moves throughout on a prepared start. The initial score alone recovered the stage on 1,009, 1,021 and 1,022 of 1,024 cases respectively, using the nearest training mean at each size. The stage-aware feedback trees had slightly lower means than this simple known-stage rule at every size.
+
+The equal mixture deliberately makes stage informative. Preparation costs extra and changes the construction itself. These results concern how to spend the next 24 evaluations. They leave open the best way to spend the total budget from scratch.
+
+\newpage
+\topic{04 \quad AUTOMATED EXPERIMENTS}{What did the research loop learn?}
+We built a small automated search over four-instruction programs. Each instruction chooses wide or fine mutations for six proposals. A program may test the score, progress, recent acceptance count or dispersion. The loop edits a program, evaluates its terminal utility on stored training trajectories, keeps improvements and repeats. All 2,560 edits include the parent, trial, score change and decision.
+
+Eight tasks cover two convolutions, Thomson energy, Tammes distance, circle packing, beat-the-average, convex hull volume and ring loading. Each ran from fresh and prepared starts, with 128 training, 64 validation and 256 test starts per condition. The reference plan maximizes validation performance among all 16 fixed schedules. The counts below compare held-out means across the 16 task and starting-stage combinations.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Controller & Higher & Equal & Lower\\
+\midrule
+Backward induction with regression trees & 3 & 6 & 7\\
+Switch after a stall & 0 & 0 & 16\\
+Codex rule designed from development results & 1 & 5 & 10\\
+Automated edits & 2 & 2 & 12\\
+Automated edits with a history of trials & 2 & 1 & 13\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{These are descriptive counts. No positive tree gain cleared the eight-task adjustment within either regime. Codex designed one frozen rule before testing. No live model chose actions during deployment. Enumerating all paths and training the rules incurred extra offline computation.}
+
+\textbf{Memory improved coverage.} Without the archive, 354 of 1,280 proposed programs repeated earlier trials. With it, none repeated. Compared directly with the unassisted edit search, the archive raised six test means, tied eight and lowered two. Avoiding duplicate work has a clear benefit even when a stronger final policy is uncertain.
+
+\sub{Two further tests from the public collections}
+We used \href{https://teorth.github.io/optimizationproblems/}{Optimization Constants in Mathematics} and \href{https://einsteinarena.com/api/problems}{EinsteinArena} to select two finite problems. Local verifier code and independent checks scored 3,520 final constructions. Each pilot had 96 tuning and 256 held-out starts. Both public evaluators carried review warnings.
+
+On a $75\times75$ no-three-in-line grid the repeated rule switched immediately on 254 starts. The mean gain over a tuned switch time was 0.0117 points (paired 95\% interval $[0,0.0313]$). On order-ten Spencer discrepancy the rule changed 166 decisions. Of these, 144 left the objective unchanged. Its mean gain was $-0.00494$ ($[-0.02718,0.01729]$).
+
+\boxtext{\textbf{Implication for the paper.} Keep the earlier cap-set result as the positive case for repeated observation. Pair it with the seven exact comparisons here. Use packing to show why a strong initial signal can make a fixed schedule look weak even when later feedback adds little.}
+\note{Sources and reproduction details are in the accompanying README. The problem numbering follows \href{https://arxiv.org/abs/2511.02864}{Georgiev, G\'omez-Serrano, Tao and Wagner (2025)}.}
+\end{document}

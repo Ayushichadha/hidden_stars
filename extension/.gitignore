@@ -1,0 +1,21 @@
+# Machine-specific environments, test caches and TeX build intermediates
+.venv/
+__pycache__/
+.pytest_cache/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.log
+*.out
+# Keep editing notes and venue-specific builds local
+/REVIEW.md
+/icml2027/
+/metareasoning/paper/main.*
+/metareasoning/paper/*.bst
+/metareasoning/paper/*.sty
+/metareasoning/agent_appendix.tex
+/benchmarks/paper/
+/metareasoning/paper/appendix.tex

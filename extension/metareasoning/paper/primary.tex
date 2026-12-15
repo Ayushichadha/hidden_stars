@@ -1,0 +1,41 @@
+\section{Can fewer observations suffice?}
+\subsection{An initial competitor that sees more}
+We turn the 4,096 cap-set starts into training data for Equation~\ref{eq:price}. At a price of .01 vertex per reading the learned policy immediately repairs a set of size at least 37. Otherwise it skips the first opportunity to check again. After eight broad proposals it buys the bit. If the threshold has been reached it switches. If still below, it checks once more after twelve proposals. A second miss leads to broad search until the end.
+
+On 8,192 fresh starts this policy makes 1.054 paid readings on average, against 1.584 for the repeated threshold. Net of charges it gains .0388 vertices over all 36 initial assignments (simultaneous one-sided 95\% bootstrap lower limit .0184). Its net value trails the repeated threshold by .0024. Flipping half of later bits independently reduces its gain over initial assignment to $-.0220$.
+
+\begin{table}[t]
+\caption{Independent cap-set follow-up on 32,768 starts. Gains are net vertices per start against the best assignment by exact initial size and the repeatedly checked threshold. Parentheses give approximate simultaneous one-sided 95\% lower limits.}
+\label{tab:paid}
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+Price & Reads & vs.\ exact initial & vs.\ repeated\\
+\midrule
+.01 &1.050& $+.0309\;(.0161)$ & $-.0037\;(-.0067)$\\
+.03 &0.839& $+.0102\;(-.0043)$ & $+.0071\;(.0035)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Could a more informative initial score explain this result? After examining the first evaluation, we fixed two prices and compared the same trained policies with \emph{every} assignment from the exact initial set size to a clock. The supervisor still receives only the threshold bit. On 32,768 further starts we observed eight initial sizes. The initial comparator can choose one of $6^8$ assignments after seeing all outcomes. Its mean is 37.3094. At .01 the learned rule clears this stronger comparator (Table~\ref{tab:paid}). At .03 it reads only after eight broad proposals when the initial bit is low. Here it clears the repeated threshold but the gain over exact initial assignment is uncertain. The evidence favors different comparisons at the two prices.
+
+On 8,192 new cycle starts, applying the cap policy to the previously chosen cycle bit gives a net gain of .0047 at .01 over the best initial bit assignment. Refitting on the earlier cycle cohort yields .0062. Both lower limits are negative. Appendix~\ref{app:paid} details the inference and sensitivity to price.
+
+\subsection{Where reading adds little}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\textwidth]{price.png}
+\caption{Exact empirical gain over the best initial assignment at each price. Each curve reoptimizes on its own rows, including the evaluation curve. Cap sets use 4,096 training and 8,192 evaluation starts. BabyAI uses 9,600 and 3,200 missions. Differences between curves reflect changes in the empirical opportunity, which can be especially unstable when only a few cases benefit.}
+\label{fig:prices}
+\end{figure*}
+We fit the same acquisition procedure on the five pooled sets of BabyAI training missions, separately by level. At a price of .005 success units per pair of bits the policy selects no further readings. This is predictable from its training frontier (Figure~\ref{fig:prices}). On 3,200 additional missions it matches the initial rule at 2,108 successes, compared with 2,121 for the training-selected clocks. Even at zero price, the learned selective rule uses 456 further readings to rescue three missions and lose five relative to initial assignment.
+
+In circle packing, a later observation can help yet lose to a better initial score representation. We allow two blocks of twelve proposals, each using wide or fine perturbations. The supervisor knows the starting score quartile and may buy one bit after the first block. For twelve circles we repeated training and evaluation 32 times on new starts. Net of .001 radius units per reading, the rule gains .00529 over a fitted quartile assignment and .00152 over permuting the later bit within quartile and search stage. A rule using a single fitted split on the continuous starting score beats the paid policy by .00139. All three adjusted intervals exclude zero (Appendix~\ref{app:paid}). Changing the information available at the start can change the conclusion about whether a supervisor is worth deploying.
+
+\section{Observations that change no decisions}
+We asked twelve fresh Codex contexts to manage groups of 1,024 starts per construction task in a pilot with six information conditions. They could commit to a switch time or, when permitted, request a later reading for the active group. Two contexts each purchased 851 cap-set readings and then chose the same repair time for every newly revealed bin. Both exactly reproduced the paths of a context that committed at initialization. Two contexts given recommendations followed all 48 recommendations. The unit of agent replication is the context.
+
+For example, one agent waited four proposals on every low-scoring cap set. When the requested scores arrived, 427 sets remained below the threshold, 364 reached it exactly and 60 exceeded it. The agent switched to local repair in all three groups. The same agent continued to request new readings for low-scoring cycle instances. On cap sets its request incurred the full charge without changing even one path relative to the corresponding initial commitment.
+
+In a separate pilot, four contexts proposed eight search schedules each for sign-matrix discrepancy. Two saw results after each experiment and two submitted batches. On fresh starts the sequential choices outperformed the batch choices, but all four trailed repeating one supplied move. The strongest supplied move used all minimizing sign vectors to vote for a matrix entry to flip, which adds computation within each proposal. All four contexts tried repeating this move first. Choosing another schedule on development evidence failed to improve its test mean. These pilots illustrate how to audit information use. They cannot isolate a model-level effect of feedback or memory. Appendix~\ref{app:live} reports the protocols and limitations. Appendix~\ref{app:other} covers additional geometric, household and recurrent-worker controls.

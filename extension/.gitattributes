@@ -1,0 +1,22 @@
+# Keep archived inputs byte-identical on checkouts with autocrlf enabled.
+*.py text eol=lf
+*.sh text eol=lf
+*.cpp text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.sha256 text eol=lf
+*.json text eol=lf
+*.csv -text whitespace=cr-at-eol linguist-generated=true
+*.npz binary linguist-generated=true
+*.npy binary linguist-generated=true
+*.gz binary linguist-generated=true
+*.jsonl -text linguist-generated=true
+*.pdf binary
+*.png binary
+autoresearch/data/** linguist-generated=true
+autoresearch/explorer.html linguist-generated=true
+metareasoning/explore.html linguist-generated=true
+# The internal protocol retains its original line ending spaces for design.sha256.
+queens/protocol.md whitespace=-blank-at-eol

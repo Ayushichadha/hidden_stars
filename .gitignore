@@ -37,3 +37,6 @@ analysis/reference_trm_check.json
 analysis/tool_revision_replications.json
 papers/trust4rsi/EXPERIMENT_STATUS.md
 papers/trust4rsi/*.pdf
+
+# Python environments for local reproduction
+.venv/

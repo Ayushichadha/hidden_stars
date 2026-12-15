@@ -1,0 +1,1543 @@
+[
+  {
+    "id": 1,
+    "fixed": 1,
+    "rule": {
+      "threshold": 21.0,
+      "low": 1
+    },
+    "fixed_mean": 16.8625,
+    "router_mean": 16.8125,
+    "gain": 0.05,
+    "ci": [
+      -0.125,
+      0.225
+    ],
+    "min_gain": 0.05,
+    "lower": -0.28750000000000003,
+    "changed": 33,
+    "wins": 12,
+    "losses": 9,
+    "distinct": 9,
+    "a_wins": 21,
+    "b_wins": 35
+  },
+  {
+    "id": 2,
+    "fixed": 0,
+    "rule": {
+      "threshold": 2.0984421096216552,
+      "low": 1
+    },
+    "fixed_mean": 1.932315741373794,
+    "router_mean": 1.9297768048061072,
+    "gain": 0.0025389365676862564,
+    "ci": [
+      -0.005013908303557444,
+      0.010356252201420738
+    ],
+    "min_gain": 0.0025389365676862564,
+    "lower": -0.021465773962965704,
+    "changed": 28,
+    "wins": 16,
+    "losses": 12,
+    "distinct": 80,
+    "a_wins": 35,
+    "b_wins": 45
+  },
+  {
+    "id": 3,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.7091559967977747,
+    "router_mean": 0.7091559967977747,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.01022630078382238,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 38,
+    "b_wins": 42
+  },
+  {
+    "id": 4,
+    "fixed": 1,
+    "rule": {
+      "threshold": 3.8147732735138598,
+      "low": 1
+    },
+    "fixed_mean": 2.497254225185264,
+    "router_mean": 2.5006413910601575,
+    "gain": -0.003387165874893583,
+    "ci": [
+      -0.0415371925174355,
+      0.028461247028728324
+    ],
+    "min_gain": -0.003387165874893583,
+    "lower": -0.07907282814400185,
+    "changed": 10,
+    "wins": 6,
+    "losses": 4,
+    "distinct": 80,
+    "a_wins": 38,
+    "b_wins": 41
+  },
+  {
+    "id": 5,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.468021484375,
+    "router_mean": 0.468021484375,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.006745845965485043,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 70,
+    "a_wins": 56,
+    "b_wins": 22
+  },
+  {
+    "id": 6,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.2877033983723735,
+    "router_mean": 0.2877033983723735,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.00626351926613349,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 51,
+    "b_wins": 28
+  },
+  {
+    "id": 7,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 4.896527777777777,
+    "router_mean": 4.896527777777777,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.5877386504975122,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 21,
+    "a_wins": 0,
+    "b_wins": 67
+  },
+  {
+    "id": 8,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 51.0375,
+    "router_mean": 51.0375,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.9375,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 12,
+    "a_wins": 4,
+    "b_wins": 70
+  },
+  {
+    "id": 9,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.27586757114955357,
+    "router_mean": 0.27586757114955357,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.007727947221551291,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 64,
+    "b_wins": 16
+  },
+  {
+    "id": 10,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.7090883608217593,
+    "router_mean": 0.7090883608217593,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.025816400041891247,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 62,
+    "b_wins": 18
+  },
+  {
+    "id": 11,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.4645043143700691,
+      "low": 1
+    },
+    "fixed_mean": 0.44887521240500716,
+    "router_mean": 0.4479350244625895,
+    "gain": 0.0009401879424177119,
+    "ci": [
+      0.0005006171675847144,
+      0.0014146618051429363
+    ],
+    "min_gain": 0.0009401879424177119,
+    "lower": -0.0009563701131097887,
+    "changed": 29,
+    "wins": 23,
+    "losses": 6,
+    "distinct": 80,
+    "a_wins": 42,
+    "b_wins": 38
+  },
+  {
+    "id": 12,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.41887902047863906,
+      "low": 1
+    },
+    "fixed_mean": 0.6038866142441348,
+    "router_mean": 0.5961926805572548,
+    "gain": -0.0076939336868799444,
+    "ci": [
+      -0.019240113452663583,
+      0.0036223797573873484
+    ],
+    "min_gain": -0.007693933686879946,
+    "lower": -0.026131298338868666,
+    "changed": 42,
+    "wins": 17,
+    "losses": 22,
+    "distinct": 59,
+    "a_wins": 34,
+    "b_wins": 42
+  },
+  {
+    "id": 13,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.5163807480121958,
+      "low": 1
+    },
+    "fixed_mean": 0.4909964128983755,
+    "router_mean": 0.4899485986247402,
+    "gain": 0.00104781427363528,
+    "ci": [
+      5.492973985274923e-05,
+      0.0021029089303604346
+    ],
+    "min_gain": 0.00104781427363528,
+    "lower": -0.008773087656222419,
+    "changed": 18,
+    "wins": 13,
+    "losses": 5,
+    "distinct": 80,
+    "a_wins": 49,
+    "b_wins": 31
+  },
+  {
+    "id": 14,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.9360573119332027,
+      "low": 0
+    },
+    "fixed_mean": 0.9366485388452528,
+    "router_mean": 0.9366748894942564,
+    "gain": 2.6350649003656355e-05,
+    "ci": [
+      1.303397507473384e-05,
+      4.122511075394512e-05
+    ],
+    "min_gain": 1.2907118586615029e-05,
+    "lower": -1.3271692596747151e-05,
+    "changed": 32,
+    "wins": 22,
+    "losses": 10,
+    "distinct": 80,
+    "a_wins": 27,
+    "b_wins": 53
+  },
+  {
+    "id": 15,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.6702941331610485,
+      "low": 0
+    },
+    "fixed_mean": 0.7479990961238001,
+    "router_mean": 0.7504606779787071,
+    "gain": 0.0024615818549069924,
+    "ci": [
+      0.0009346471269848495,
+      0.004306859793418563
+    ],
+    "min_gain": 0.0024615818549069924,
+    "lower": -0.0006927239833939038,
+    "changed": 19,
+    "wins": 15,
+    "losses": 4,
+    "distinct": 80,
+    "a_wins": 27,
+    "b_wins": 53
+  },
+  {
+    "id": 16,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.10868844525165093,
+      "low": 0
+    },
+    "fixed_mean": 0.11054898403666442,
+    "router_mean": 0.11054087070682447,
+    "gain": -8.11332983995227e-06,
+    "ci": [
+      -7.212443238038085e-05,
+      4.914827025546339e-05
+    ],
+    "min_gain": -8.11332983995227e-06,
+    "lower": -0.0003334395343253614,
+    "changed": 30,
+    "wins": 18,
+    "losses": 12,
+    "distinct": 80,
+    "a_wins": 45,
+    "b_wins": 35
+  },
+  {
+    "id": 17,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.8755685750116889,
+      "low": 0
+    },
+    "fixed_mean": 0.8769321790005833,
+    "router_mean": 0.8769670670234699,
+    "gain": 3.488802288657278e-05,
+    "ci": [
+      5.595201271664935e-06,
+      6.692809698693273e-05
+    ],
+    "min_gain": 3.488802288657278e-05,
+    "lower": -0.0001825206583542771,
+    "changed": 16,
+    "wins": 12,
+    "losses": 4,
+    "distinct": 80,
+    "a_wins": 40,
+    "b_wins": 40
+  },
+  {
+    "id": 18,
+    "fixed": 0,
+    "rule": {
+      "threshold": 1.1462861115460998,
+      "low": 0
+    },
+    "fixed_mean": 1.2513834762310219,
+    "router_mean": 1.2578685606160105,
+    "gain": 0.006485084384988668,
+    "ci": [
+      0.0008669537753125324,
+      0.012412887840756278
+    ],
+    "min_gain": 0.006485084384988668,
+    "lower": -0.011820750141901076,
+    "changed": 30,
+    "wins": 22,
+    "losses": 8,
+    "distinct": 80,
+    "a_wins": 44,
+    "b_wins": 36
+  },
+  {
+    "id": 19,
+    "fixed": 0,
+    "rule": {
+      "threshold": 1.0569568723449023,
+      "low": 1
+    },
+    "fixed_mean": 1.013701843646333,
+    "router_mean": 1.0105213148330179,
+    "gain": 0.0031805288133148453,
+    "ci": [
+      0.0018375496755657218,
+      0.00466386512872055
+    ],
+    "min_gain": 0.0031805288133148453,
+    "lower": -0.002916962483259013,
+    "changed": 33,
+    "wins": 27,
+    "losses": 6,
+    "distinct": 80,
+    "a_wins": 38,
+    "b_wins": 42
+  },
+  {
+    "id": 20,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.15677383275935658,
+      "low": 0
+    },
+    "fixed_mean": 0.37490194824060075,
+    "router_mean": 0.38048454666790865,
+    "gain": 0.005582598427307918,
+    "ci": [
+      -0.002305360586156166,
+      0.014353855395381017
+    ],
+    "min_gain": 0.005582598427307917,
+    "lower": -0.019993718601954535,
+    "changed": 14,
+    "wins": 8,
+    "losses": 6,
+    "distinct": 80,
+    "a_wins": 30,
+    "b_wins": 50
+  },
+  {
+    "id": 21,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.6426451508289586,
+    "router_mean": 0.6426451508289586,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.01598178891157518,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 28,
+    "b_wins": 52
+  },
+  {
+    "id": 22,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.16879338851657594,
+      "low": 0
+    },
+    "fixed_mean": 0.34125541264659354,
+    "router_mean": 0.33835890357888593,
+    "gain": -0.00289650906770764,
+    "ci": [
+      -0.009650981149060158,
+      0.0034249689847069857
+    ],
+    "min_gain": -0.00289650906770764,
+    "lower": -0.02568954867307924,
+    "changed": 12,
+    "wins": 4,
+    "losses": 8,
+    "distinct": 80,
+    "a_wins": 32,
+    "b_wins": 48
+  },
+  {
+    "id": 23,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.563097472426691,
+      "low": 1
+    },
+    "fixed_mean": 0.65444613156791,
+    "router_mean": 0.6505177391523983,
+    "gain": -0.003928392415511732,
+    "ci": [
+      -0.008932401559537152,
+      0.0003020010887933718
+    ],
+    "min_gain": -0.003928392415511732,
+    "lower": -0.02103936675462576,
+    "changed": 11,
+    "wins": 2,
+    "losses": 9,
+    "distinct": 80,
+    "a_wins": 33,
+    "b_wins": 47
+  },
+  {
+    "id": 24,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.06455586358498226,
+    "router_mean": 0.06455586358498226,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.007039844250456458,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 22,
+    "b_wins": 58
+  },
+  {
+    "id": 25,
+    "fixed": 1,
+    "rule": {
+      "threshold": 1.0247933398674862,
+      "low": 0
+    },
+    "fixed_mean": 1.5913901655231921,
+    "router_mean": 1.6520464668967652,
+    "gain": 0.06065630137357281,
+    "ci": [
+      0.0037282319555648406,
+      0.12128386982031737
+    ],
+    "min_gain": 0.06065630137357281,
+    "lower": -0.038712346162584496,
+    "changed": 45,
+    "wins": 23,
+    "losses": 22,
+    "distinct": 80,
+    "a_wins": 26,
+    "b_wins": 54
+  },
+  {
+    "id": 26,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": -0.3488909106337396,
+    "router_mean": -0.3488909106337396,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": -0.015432768952734311,
+    "lower": -0.03651923313388776,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 25,
+    "b_wins": 53
+  },
+  {
+    "id": 27,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.4851913847178529,
+    "router_mean": 0.4851913847178529,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.038162035057290995,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 2,
+    "b_wins": 78
+  },
+  {
+    "id": 28,
+    "fixed": 1,
+    "rule": {
+      "threshold": 1.6599819198976065,
+      "low": 0
+    },
+    "fixed_mean": 1.449270306441449,
+    "router_mean": 1.4573460345469569,
+    "gain": -0.008075728105507898,
+    "ci": [
+      -0.01760088976197923,
+      -0.0003808167420816581
+    ],
+    "min_gain": -0.008075728105507898,
+    "lower": -0.03901699197838987,
+    "changed": 11,
+    "wins": 3,
+    "losses": 8,
+    "distinct": 72,
+    "a_wins": 30,
+    "b_wins": 50
+  },
+  {
+    "id": 29,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 1.5097239378167167,
+    "router_mean": 1.5097239378167167,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.0479510232664307,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 2,
+    "b_wins": 78
+  },
+  {
+    "id": 30,
+    "fixed": 0,
+    "rule": {
+      "threshold": 1.2413447038534984,
+      "low": 0
+    },
+    "fixed_mean": 1.5032068922482524,
+    "router_mean": 1.5029685768764711,
+    "gain": -0.00023831537178133354,
+    "ci": [
+      -0.009016599731858232,
+      0.008946082669397669
+    ],
+    "min_gain": -0.00023831537178133354,
+    "lower": -0.015172297175258169,
+    "changed": 66,
+    "wins": 30,
+    "losses": 31,
+    "distinct": 32,
+    "a_wins": 41,
+    "b_wins": 34
+  },
+  {
+    "id": 31,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 6.9625,
+    "router_mean": 6.9625,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.175,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 2,
+    "a_wins": 27,
+    "b_wins": 1
+  },
+  {
+    "id": 32,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 6.0,
+    "router_mean": 6.0,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -1.9499999999999993,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 1,
+    "a_wins": 0,
+    "b_wins": 71
+  },
+  {
+    "id": 33,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 230.40404209234947,
+    "router_mean": 230.40404209234947,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -1.0346378600390198,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 12,
+    "b_wins": 68
+  },
+  {
+    "id": 34,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.4778833728256517,
+    "router_mean": 0.4778833728256517,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.021406936037801305,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 0,
+    "b_wins": 80
+  },
+  {
+    "id": 35,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 3.616054156829354,
+    "router_mean": 3.616054156829354,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.18389530234497953,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 1,
+    "b_wins": 79
+  },
+  {
+    "id": 36,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 1.743297774112159,
+    "router_mean": 1.743297774112159,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.04230742524207424,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 56,
+    "b_wins": 24
+  },
+  {
+    "id": 37,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.42315,
+    "router_mean": 0.42315,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.002250000000000002,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 8,
+    "a_wins": 4,
+    "b_wins": 53
+  },
+  {
+    "id": 38,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 7.325,
+    "router_mean": 7.325,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.21250000000000013,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 3,
+    "a_wins": 72,
+    "b_wins": 0
+  },
+  {
+    "id": 39,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.33222988471388815,
+    "router_mean": 0.33222988471388815,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.002604930773933427,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 0,
+    "b_wins": 80
+  },
+  {
+    "id": 40,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 34.5625,
+    "router_mean": 34.5625,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -4.133591417910429,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 12,
+    "a_wins": 5,
+    "b_wins": 73
+  },
+  {
+    "id": 41,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 1.8218227931862032,
+    "router_mean": 1.8218227931862032,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.08739860630544326,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 73,
+    "b_wins": 7
+  },
+  {
+    "id": 42,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.9371090880481143,
+    "router_mean": 0.9371090880481143,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.01449078209037322,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 36,
+    "a_wins": 31,
+    "b_wins": 43
+  },
+  {
+    "id": 43,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 1.0996541787414045,
+    "router_mean": 1.0996541787414045,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.0031611098066267346,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 36,
+    "a_wins": 20,
+    "b_wins": 55
+  },
+  {
+    "id": 44,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 1.0872560529298525,
+    "router_mean": 1.0872560529298525,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.002812809051441188,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 70,
+    "a_wins": 22,
+    "b_wins": 58
+  },
+  {
+    "id": 45,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 42.0875,
+    "router_mean": 42.0875,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.7,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 9,
+    "a_wins": 21,
+    "b_wins": 47
+  },
+  {
+    "id": 46,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 0.21471111111111113,
+    "router_mean": 0.21471111111111113,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.0022,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 21,
+    "a_wins": 12,
+    "b_wins": 63
+  },
+  {
+    "id": 47,
+    "fixed": 0,
+    "rule": {
+      "threshold": 1.9716018000282602,
+      "low": 1
+    },
+    "fixed_mean": 1.3455294515617504,
+    "router_mean": 1.3444417932746966,
+    "gain": 0.0010876582870539303,
+    "ci": [
+      -0.01425592348507616,
+      0.01646916655553744
+    ],
+    "min_gain": 0.0010876582870539303,
+    "lower": -0.45963843018670447,
+    "changed": 18,
+    "wins": 10,
+    "losses": 8,
+    "distinct": 80,
+    "a_wins": 63,
+    "b_wins": 17
+  },
+  {
+    "id": 48,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 0.0028188654990823924,
+    "router_mean": 0.0028188654990823924,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.0005188402449510753,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 45,
+    "b_wins": 34
+  },
+  {
+    "id": 49,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.000760327708416088,
+      "low": 0
+    },
+    "fixed_mean": 0.0031296912683995287,
+    "router_mean": 0.002905885489608884,
+    "gain": -0.00022380577879064486,
+    "ci": [
+      -0.0004243104820568254,
+      -5.2589745832243175e-05
+    ],
+    "min_gain": -0.00022380577879064492,
+    "lower": -0.000781075926900674,
+    "changed": 18,
+    "wins": 3,
+    "losses": 15,
+    "distinct": 80,
+    "a_wins": 58,
+    "b_wins": 22
+  },
+  {
+    "id": 50,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 13.51315990208776,
+    "router_mean": 13.51315990208776,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -7.612069464534026,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 68,
+    "b_wins": 11
+  },
+  {
+    "id": 51,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 7.3375,
+    "router_mean": 7.3375,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -1.0125,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 10,
+    "a_wins": 19,
+    "b_wins": 26
+  },
+  {
+    "id": 52,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 22.9375,
+    "router_mean": 22.9375,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.475,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 10,
+    "a_wins": 23,
+    "b_wins": 38
+  },
+  {
+    "id": 53,
+    "fixed": 0,
+    "rule": {
+      "threshold": 2.8322351912820154,
+      "low": 1
+    },
+    "fixed_mean": 2.3236537833713236,
+    "router_mean": 2.285520724787,
+    "gain": 0.03813305858432347,
+    "ci": [
+      0.015561060446723387,
+      0.06176860352079679
+    ],
+    "min_gain": 0.014144170572227726,
+    "lower": -0.04945750528330261,
+    "changed": 29,
+    "wins": 22,
+    "losses": 6,
+    "distinct": 80,
+    "a_wins": 33,
+    "b_wins": 46
+  },
+  {
+    "id": 54,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 16.95025901926108,
+    "router_mean": 16.95025901926108,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -1.8311588671661978,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 69,
+    "b_wins": 11
+  },
+  {
+    "id": 55,
+    "fixed": 0,
+    "rule": {
+      "threshold": 1.42,
+      "low": 0
+    },
+    "fixed_mean": 1.85875,
+    "router_mean": 1.888875,
+    "gain": 0.030125000000000006,
+    "ci": [
+      0.012875000000000001,
+      0.04862500000000003
+    ],
+    "min_gain": 0.030125000000000006,
+    "lower": -0.05487499999999996,
+    "changed": 21,
+    "wins": 17,
+    "losses": 4,
+    "distinct": 49,
+    "a_wins": 42,
+    "b_wins": 36
+  },
+  {
+    "id": 56,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 131.675,
+    "router_mean": 131.675,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.9875,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 12,
+    "a_wins": 22,
+    "b_wins": 51
+  },
+  {
+    "id": 57,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 1.348244647727973,
+    "router_mean": 1.348244647727973,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.007297740229990024,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 80,
+    "a_wins": 7,
+    "b_wins": 73
+  },
+  {
+    "id": 58,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 7.1,
+    "router_mean": 7.1,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": -0.125,
+    "lower": -0.3375,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 4,
+    "a_wins": 19,
+    "b_wins": 10
+  },
+  {
+    "id": 59,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 51.2875,
+    "router_mean": 51.2875,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.6124999999999998,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 10,
+    "a_wins": 1,
+    "b_wins": 79
+  },
+  {
+    "id": 60,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 9.3375,
+    "router_mean": 9.3375,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.225,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 4,
+    "a_wins": 15,
+    "b_wins": 17
+  },
+  {
+    "id": 61,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.75,
+      "low": 0
+    },
+    "fixed_mean": 0.994140625,
+    "router_mean": 0.994140625,
+    "gain": 0.0,
+    "ci": [
+      -0.003125,
+      0.003515625
+    ],
+    "min_gain": 0.0,
+    "lower": -0.005859375,
+    "changed": 24,
+    "wins": 5,
+    "losses": 7,
+    "distinct": 15,
+    "a_wins": 9,
+    "b_wins": 16
+  },
+  {
+    "id": 62,
+    "fixed": 0,
+    "rule": {
+      "threshold": null,
+      "low": 0
+    },
+    "fixed_mean": 1.5429477350495628,
+    "router_mean": 1.5429477350495628,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.07829113912632953,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 78,
+    "a_wins": 74,
+    "b_wins": 3
+  },
+  {
+    "id": 63,
+    "fixed": 0,
+    "rule": {
+      "threshold": 0.424,
+      "low": 0
+    },
+    "fixed_mean": 0.9039837500000001,
+    "router_mean": 0.90983625,
+    "gain": 0.005852499999999997,
+    "ci": [
+      -0.0026676562500000003,
+      0.014331281249999994
+    ],
+    "min_gain": 0.005852499999999997,
+    "lower": -0.05974865018656701,
+    "changed": 22,
+    "wins": 18,
+    "losses": 4,
+    "distinct": 80,
+    "a_wins": 47,
+    "b_wins": 33
+  },
+  {
+    "id": 64,
+    "fixed": 1,
+    "rule": {
+      "threshold": 0.039312,
+      "low": 0
+    },
+    "fixed_mean": 0.6094185624999999,
+    "router_mean": 0.6352399999999999,
+    "gain": 0.0258214375,
+    "ci": [
+      0.0016470093750000057,
+      0.052912439375
+    ],
+    "min_gain": 0.0258214375,
+    "lower": -0.02624320512126863,
+    "changed": 24,
+    "wins": 14,
+    "losses": 10,
+    "distinct": 80,
+    "a_wins": 33,
+    "b_wins": 47
+  },
+  {
+    "id": 65,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 18.5625,
+    "router_mean": 18.5625,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -0.3875,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 2,
+    "a_wins": 24,
+    "b_wins": 26
+  },
+  {
+    "id": 66,
+    "fixed": 1,
+    "rule": {
+      "threshold": null,
+      "low": 1
+    },
+    "fixed_mean": 892.1035714285714,
+    "router_mean": 892.1035714285714,
+    "gain": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "min_gain": 0.0,
+    "lower": -70.51301616915427,
+    "changed": 0,
+    "wins": 0,
+    "losses": 0,
+    "distinct": 27,
+    "a_wins": 18,
+    "b_wins": 46
+  },
+  {
+    "id": 67,
+    "fixed": 0,
+    "rule": {
+      "threshold": 81.66666666666667,
+      "low": 0
+    },
+    "fixed_mean": 89.24305555555556,
+    "router_mean": 88.79166666666667,
+    "gain": -0.45138888888888856,
+    "ci": [
+      -1.2777777777777772,
+      0.38211805555555356
+    ],
+    "min_gain": -0.45138888888888856,
+    "lower": -1.8658841210613486,
+    "changed": 37,
+    "wins": 14,
+    "losses": 15,
+    "distinct": 13,
+    "a_wins": 32,
+    "b_wins": 37
+  }
+]
