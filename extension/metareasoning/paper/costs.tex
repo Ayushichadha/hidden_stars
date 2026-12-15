@@ -1,0 +1,96 @@
+\clearpage
+\section{Which observations actually save computation?}\label{app:costs}
+A supervisor can pay for an extra reading, stop a worker, or use a completed run to design its next experiment. These decisions incur different costs. We timed the first two in single-threaded Python processes pinned to a logical CPU on a Xeon Platinum 8573C. We measured the third in a randomized study of live language agents. The implementation used Python 3.12 and NumPy 2.3.5. All CPU comparisons below are within experiments. Machine load and clock speed can change across experiments.
+
+\subsection{When the worker already knows the answer}
+A cap-set worker needs the size of its incumbent to compare proposals. Releasing the bit that the size has reached 37 requires one comparison. A separate verifier might instead have to establish feasibility before releasing the bit. We implemented both interfaces. The latter repeats the integer check even for an unchanged incumbent, an intentionally costly sensitivity analysis. Everyone receives the first bit directly and pays for final verification.
+
+We ran four frozen controllers under both interfaces on each of the original 8,192 test starts, with one trajectory per run. We randomized the order of starts and the eight jobs within each start after 32 warmups. The clock covers initialization, 21 constructions, supervision and final verification. Every trajectory matched the archived choices and terminal set. These are new timings on known outcomes. They provide no independent evidence about generalization of the fitted policy.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Vertices & Later reads & Direct CPU (ms) & Checked CPU (ms)\\
+\midrule
+Initial map & 37.30676 & 0 & 2.680 & 2.676\\
+Repeated threshold & 37.36755 & 1.584 & 2.716 & 3.578\\
+Learned at .01 & 37.35986 & 1.054 & 2.704 & 3.270\\
+Learned at .03 & 37.35327 & 0.844 & 2.689 & 3.154\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compared with repeated checking, the policy learned at .01 requests 33.45\% fewer later readings and returns 0.00769 fewer vertices on average. With direct access, mean CPU changes by $-0.012$ ms (95\% range $[-0.026,0.002]$). With fresh verification it changes by $-0.308$ ms $[-0.351,-0.267]$, an 8.6\% reduction. We resampled 128 contiguous blocks of 64 starts 10,000 times, preserving pairs. A change in access requirements can therefore change the practical importance of the same reduction in reads.
+
+\subsection{A score that certifies completion}
+Consider the sign-matrix worker of Appendix~\ref{app:live}. Write $D(A)=\min_{x\in\{-1,1\}^{10}}\|Ax\|_\infty$ for the unscaled discrepancy. In a first timing experiment we saw only two and four as terminal values. We then tested a controller that stops on reaching four. After timing, we recognized that an existing covering bound certifies this rule.
+
+\begin{proposition}
+For every $10\times10$ sign matrix, $D(A)\leq4$. The bound is attained. Stopping at the first incumbent with $D(A)=4$ preserves the final primary score of any search that retains its best incumbent.
+\end{proposition}
+\begin{proof}
+Encode signs by bits. A row $r$ has inner product $10-2d(r,x)$ with $x$, using Hamming distance $d$. If $D(A)\geq6$, the ten rows and their negatives cover the binary cube by at most twenty balls of radius two. The minimum size of such a covering is at least 24 \citep{habsieger2000,keri2009}. All row sums are even. For attainment, take the eight rows with all possible first three signs and seven trailing positive signs, followed by any two rows. The last seven coordinates of $x$ have odd sum. Choose the first three signs so that all three products agree in sign with this sum. The absolute row sum is at least four. Once the incumbent reaches four, no suffix can improve its primary score.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{costs.png}
+\caption{Different uses of feedback. Left, each circle times a fixed length from one to nine evaluations, with segments joining consecutive lengths. Diamonds stop at the certified ceiling. Right, each small point compares two sessions within a block on held-out matrices, with a vertical offset for visibility. Large points and bars show means and 95\% block bootstrap ranges. The overall contrast averages over both dictionaries.}
+\label{fig:costs}
+\end{figure}
+
+\paragraph{Where the saving comes from.}
+The W move scans all minimizing signings and the T move samples one. When an incumbent reaches four, many vectors may now attain this larger minimum. W can spend much of the remaining time ranking flips for a tie-break. The rule avoids that work. It still spends the full budget on starts that never reach four. The independent finite check in the accompanying code also verifies the ceiling by counting unions of antipodal balls.
+
+We randomized full and stopped runs of each tactic within 4,096 fresh starts. W used 5.353 evaluations on average instead of nine and mean CPU fell from 2.635 to 0.833 ms, a 68.4\% reduction. Mean normalized discrepancy was 1.1363 in both runs. T used 7.669 evaluations and CPU fell from 0.920 to 0.801 ms at score 0.9084. Stopping left more minimizing signings on 1,754 starts for W and 746 for T. A user who values this secondary objective faces a different decision.
+
+\paragraph{What could an independent clock buy with the same CPU?}
+On 2,048 additional starts we timed each fixed length separately, including initialization. We randomized the order of 18 fixed and two stopped runs per start. For each adaptive policy with observed mean process time $B$, let $(c_j,v_j)$ be the measured mean CPU and score of fixed option $j$. We give the comparator the evaluation data and solve
+\[
+ \max_{p\geq0}\ \sum_j p_jv_j
+ \quad\text{subject to}\quad
+ \sum_j p_j=1,\qquad \sum_j p_jc_j\leq B .
+\]
+An extreme point has support at most two. We enumerate feasible single options and pairs whose mixture saturates the budget. Choice of length and tactic is independent of the start. We ignore the cost of sampling the mixture. The constraint is on mean CPU across starts. An individual run can exceed it.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rule & CPU ($\mu$s) & Score & Best own tactic & Best of both tactics\\
+\midrule
+W stop & 513.6 & 1.1321 & 0.9321 & 0.9321\\
+T stop & 486.5 & 0.9166 & 0.8861 & 0.9174\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For W, the best mixture chooses four evaluations or, with probability .0485, five. The gain over this control is 0.2001 $[0.1800,0.2232]$. For T, the gain over a T-only clock is 0.0305, but allowing the clock to use W gives $-0.0008$ $[-0.0289,0.0231]$. We refit both the budget and the best mixture in each of 5,000 paired bootstrap draws of 64 contiguous blocks. These ranges describe the sensitivity of the empirical optima. They omit cross-machine variability. For example, full W took 1.507 ms in this experiment. The fixed alternatives exclude mixed move sequences and initial features.
+
+\subsection{Feedback between experiments}\label{app:astra3}
+In the earlier four-session pilot a sequential experimenter received more opportunities to interact than a batch experimenter. We held the number of interactions fixed in a follow-up. Forty fresh Codex contexts each proposed four distinct eight-move programs, one at a time. We call this experimenter role ASTRA. The agent sees move definitions and a five-letter alphabet. In each of ten blocks we permuted the mapping from letters to moves. Two agents received the dictionary and two had to work without it. Within each pair we randomized which agent would see the development score and mean number of minimizing signings after every proposal. The other received an acknowledgment. Both knew their feedback conditions.
+
+All trials in a block used the same 64 development starts. The same selector always retained the highest mean score, then preferred fewer minimizers and finally the earliest proposal. After sealing the proposals, we scored the retained programs on 256 new starts per block. We checked all terminal matrices by enumerating 1,024 signings. The estimand is the effect of offering numerical outcomes during proposal design, with final selection held fixed. Session separation relied on fresh contexts and instructions to use only the assigned interface. Timing could convey clues in the masked condition.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Dictionary & Replies & Test score & Tried pure W & CPU (ms) & Elapsed (s)\\
+\midrule
+Disclosed & Numerical & 1.1359 & 10/10 & 1,076 & 18.06\\
+Disclosed & Masked & 1.1283 & 10/10 & 1,003 & 17.23\\
+Opaque & Numerical & 1.0940 & 7/10 & 869 & 18.46\\
+Opaque & Masked & 1.0584 & 1/10 & 774 & 20.66\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Behavior and performance.}
+The primary contrast averages the twenty paired differences. The agent receiving numbers won ten pairs, tied five and lost five. Its mean gain was 0.0216, with a 95\% percentile range $[-0.0101,0.0506]$ from 20,000 whole-block resamples. The two-sided exact test over $2^{20}$ label swaps gives $p=0.176$ under the sharp null and no interference. The 2,560 distinct test starts evaluate the programs chosen by these agents. They do not increase the number of agent pairs. The data leave the benefit of feedback unresolved.
+
+All twenty informed agents proposed pure W first. Deploying it directly scored 1.1394, above every group mean. With opaque letters, agents receiving numbers tried pure W more often. The gain was 0.0356, compared with 0.0077 for disclosed mappings. The difference between these gains is uncertain (disclosed minus opaque $-0.0279$, range $[-0.0793,0.0252]$). W mapped to D five times, E three times and A twice. Testing pure A through D scored 1.0764, while testing four distinct random programs scored 0.9692. These comparisons depend on the realized label assignments.
+
+\paragraph{Cost of designing the programs.}
+Every session used 2,304 matrix evaluations. Development rollouts consumed 37.22 process CPU seconds in total. The table reports mean process CPU during these rollouts and elapsed seconds from instructions ready to the last trial, including scheduling and tool delays. CPU can sum over threads and the live processes had no thread cap. To isolate worker cost, we interleaved four replays of each list on one warmed thread. The numerical group used 228.0 ms per list versus 196.3 ms for masking, a difference of 31.7 ms $[18.7,45.0]$ under block resampling. Choosing more expensive operations changes cost even at equal trial counts. The visible interface carried 62.9 extra reference tokens per numerical session on average. This counts the task, submitted programs and replies separately under \texttt{o200k\_base}. Model inference tokens, accelerator time, billing and energy were unavailable. The results describe one service, one task and ten blocks.

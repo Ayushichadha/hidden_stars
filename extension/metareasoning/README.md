@@ -1,6 +1,6 @@
 # When is feedback worth acquiring?
 
-[Research draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Study index](../README.md)
+[Research draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Measured costs and ASTRA](../costs/) · [Study index](../README.md)
 
 This directory holds the selective observation experiments. The unit of evidence is a paired change in the terminal outcome of a fixed worker. Reading a signal incurs an assumed price, in the same units as that outcome. The worker still uses its internal observations to operate. No total-compute or record claim follows.
 
