@@ -1,0 +1,146 @@
+[
+  {
+    "plan": "WWWWWWWW",
+    "hypothesis": "Consistent majority voting will eliminate the largest groups of minimizers.",
+    "score": 1.121620357590972,
+    "minimizers": 102.734375,
+    "high": 99,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.46875,
+      3.546875
+    ]
+  },
+  {
+    "plan": "TTWWWWWW",
+    "hypothesis": "Early targeted flips will diversify the initial matrix before voting.",
+    "score": 1.1018561222149197,
+    "minimizers": 96.875,
+    "high": 95,
+    "trajectory": [
+      2.015625,
+      2.09375,
+      2.171875,
+      2.359375,
+      2.796875,
+      3.09375,
+      3.25,
+      3.390625,
+      3.484375
+    ]
+  },
+  {
+    "plan": "WWTWWTWW",
+    "hypothesis": "Periodic targeted flips will escape stalls in voting.",
+    "score": 1.1364435341230112,
+    "minimizers": 105.78125,
+    "high": 102,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.796875,
+      3.046875,
+      3.1875,
+      3.359375,
+      3.5,
+      3.59375
+    ]
+  },
+  {
+    "plan": "WWWWTWWW",
+    "hypothesis": "A single targeted flip midway will break a voting plateau.",
+    "score": 1.0919740045268935,
+    "minimizers": 94.890625,
+    "high": 93,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.234375,
+      3.34375,
+      3.390625,
+      3.453125
+    ]
+  },
+  {
+    "plan": "DWWWWWWW",
+    "hypothesis": "An initial two-row change will give voting a better starting matrix.",
+    "score": 1.126561416434985,
+    "minimizers": 106.09375,
+    "high": 100,
+    "trajectory": [
+      2.015625,
+      2.03125,
+      2.25,
+      2.625,
+      2.875,
+      3.15625,
+      3.28125,
+      3.390625,
+      3.5625
+    ]
+  },
+  {
+    "plan": "WWWDWWWW",
+    "hypothesis": "A two-row flip after three votes will reach improvements unavailable to single flips.",
+    "score": 1.1067971810589328,
+    "minimizers": 100.453125,
+    "high": 96,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      2.9375,
+      3.046875,
+      3.265625,
+      3.40625,
+      3.5
+    ]
+  },
+  {
+    "plan": "WWWWWWTT",
+    "hypothesis": "Late targeted flips will remove isolated remaining minimizers.",
+    "score": 1.1315024752789982,
+    "minimizers": 105.25,
+    "high": 101,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.40625,
+      3.578125
+    ]
+  },
+  {
+    "plan": "WTWTWTWW",
+    "hypothesis": "Alternating consensus and individual targeting will prevent repeated unproductive votes.",
+    "score": 1.116679298746959,
+    "minimizers": 98.9453125,
+    "high": 98,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.453125,
+      2.734375,
+      2.96875,
+      3.25,
+      3.4375,
+      3.515625,
+      3.53125
+    ]
+  }
+]

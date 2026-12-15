@@ -1,0 +1,23 @@
+[
+  {
+    "cards": [
+      [
+        "cap5",
+        0,
+        "X",
+        1024
+      ],
+      [
+        "cycle7",
+        0,
+        "X",
+        1024
+      ]
+    ],
+    "actions": [
+      "K1",
+      "K2"
+    ],
+    "reason": "Start both tasks with broad sampling, allowing an extra window for the cycle before using the remaining windows for repair."
+  }
+]

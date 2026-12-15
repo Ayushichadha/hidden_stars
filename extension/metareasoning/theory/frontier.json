@@ -1,0 +1,193 @@
+{
+  "cap_train": {
+    "n": 4096,
+    "break_even": "179/3456",
+    "segments": [
+      {
+        "from_price": "0",
+        "total_reads": 6144,
+        "total_reward": 153031,
+        "mean_reads": 1.5,
+        "mean_reward": 37.361083984375
+      },
+      {
+        "from_price": "6/1771",
+        "total_reads": 4373,
+        "total_reward": 153025,
+        "mean_reads": 1.067626953125,
+        "mean_reward": 37.359619140625
+      },
+      {
+        "from_price": "20/917",
+        "total_reads": 3456,
+        "total_reward": 153005,
+        "mean_reads": 0.84375,
+        "mean_reward": 37.354736328125
+      },
+      {
+        "from_price": "179/3456",
+        "total_reads": 0,
+        "total_reward": 152826,
+        "mean_reads": 0.0,
+        "mean_reward": 37.31103515625
+      }
+    ]
+  },
+  "cap_heldout": {
+    "n": 8192,
+    "break_even": "175/3457",
+    "segments": [
+      {
+        "from_price": "0",
+        "total_reads": 12975,
+        "total_reward": 306115,
+        "mean_reads": 1.5838623046875,
+        "mean_reward": 37.3675537109375
+      },
+      {
+        "from_price": "41/3457",
+        "total_reads": 9518,
+        "total_reward": 306074,
+        "mean_reads": 1.161865234375,
+        "mean_reward": 37.362548828125
+      },
+      {
+        "from_price": "22/883",
+        "total_reads": 8635,
+        "total_reward": 306052,
+        "mean_reads": 1.0540771484375,
+        "mean_reward": 37.35986328125
+      },
+      {
+        "from_price": "54/1721",
+        "total_reads": 6914,
+        "total_reward": 305998,
+        "mean_reads": 0.843994140625,
+        "mean_reward": 37.353271484375
+      },
+      {
+        "from_price": "175/3457",
+        "total_reads": 0,
+        "total_reward": 305648,
+        "mean_reads": 0.0,
+        "mean_reward": 37.310546875
+      }
+    ]
+  },
+  "baby_train": {
+    "n": 9600,
+    "break_even": "1/221",
+    "segments": [
+      {
+        "from_price": "0",
+        "total_reads": 1346,
+        "total_reward": 6395,
+        "mean_reads": 0.14020833333333332,
+        "mean_reward": 0.6661458333333333
+      },
+      {
+        "from_price": "1/828",
+        "total_reads": 518,
+        "total_reward": 6394,
+        "mean_reads": 0.05395833333333333,
+        "mean_reward": 0.6660416666666666
+      },
+      {
+        "from_price": "1/297",
+        "total_reads": 221,
+        "total_reward": 6393,
+        "mean_reads": 0.023020833333333334,
+        "mean_reward": 0.6659375
+      },
+      {
+        "from_price": "1/221",
+        "total_reads": 0,
+        "total_reward": 6392,
+        "mean_reads": 0.0,
+        "mean_reward": 0.6658333333333334
+      }
+    ]
+  },
+  "baby_archive": {
+    "n": 8000,
+    "break_even": "1/110",
+    "segments": [
+      {
+        "from_price": "0",
+        "total_reads": 1981,
+        "total_reward": 5266,
+        "mean_reads": 0.247625,
+        "mean_reward": 0.65825
+      },
+      {
+        "from_price": "3/515",
+        "total_reads": 1466,
+        "total_reward": 5263,
+        "mean_reads": 0.18325,
+        "mean_reward": 0.657875
+      },
+      {
+        "from_price": "4/513",
+        "total_reads": 440,
+        "total_reward": 5255,
+        "mean_reads": 0.055,
+        "mean_reward": 0.656875
+      },
+      {
+        "from_price": "1/110",
+        "total_reads": 0,
+        "total_reward": 5251,
+        "mean_reads": 0.0,
+        "mean_reward": 0.656375
+      }
+    ]
+  },
+  "baby_heldout": {
+    "n": 3200,
+    "break_even": "2/137",
+    "segments": [
+      {
+        "from_price": "0",
+        "total_reads": 2479,
+        "total_reward": 2134,
+        "mean_reads": 0.7746875,
+        "mean_reward": 0.666875
+      },
+      {
+        "from_price": "1/707",
+        "total_reads": 1772,
+        "total_reward": 2133,
+        "mean_reads": 0.55375,
+        "mean_reward": 0.6665625
+      },
+      {
+        "from_price": "2/657",
+        "total_reads": 1115,
+        "total_reward": 2131,
+        "mean_reads": 0.3484375,
+        "mean_reward": 0.6659375
+      },
+      {
+        "from_price": "3/503",
+        "total_reads": 612,
+        "total_reward": 2128,
+        "mean_reads": 0.19125,
+        "mean_reward": 0.665
+      },
+      {
+        "from_price": "4/475",
+        "total_reads": 137,
+        "total_reward": 2124,
+        "mean_reads": 0.0428125,
+        "mean_reward": 0.66375
+      },
+      {
+        "from_price": "2/137",
+        "total_reads": 0,
+        "total_reward": 2122,
+        "mean_reads": 0.0,
+        "mean_reward": 0.663125
+      }
+    ]
+  }
+}

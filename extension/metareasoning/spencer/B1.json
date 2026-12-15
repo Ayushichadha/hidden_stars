@@ -1,0 +1,146 @@
+[
+  {
+    "plan": "WWWWWWWW",
+    "hypothesis": "Repeated consensus flips may eliminate many minimizers at each step.",
+    "score": 1.121620357590972,
+    "minimizers": 102.734375,
+    "high": 99,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.46875,
+      3.546875
+    ]
+  },
+  {
+    "plan": "TTTTTTTT",
+    "hypothesis": "Random targeted flips may escape repeated consensus choices.",
+    "score": 0.9239780038304483,
+    "minimizers": 64.6171875,
+    "high": 59,
+    "trajectory": [
+      2.015625,
+      2.09375,
+      2.171875,
+      2.28125,
+      2.453125,
+      2.59375,
+      2.734375,
+      2.84375,
+      2.921875
+    ]
+  },
+  {
+    "plan": "WTWTWTWT",
+    "hypothesis": "Alternating consensus and targeted flips may preserve progress while diversifying moves.",
+    "score": 1.121620357590972,
+    "minimizers": 101.7578125,
+    "high": 99,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.453125,
+      2.734375,
+      2.96875,
+      3.25,
+      3.4375,
+      3.515625,
+      3.546875
+    ]
+  },
+  {
+    "plan": "DDDWWWWW",
+    "hypothesis": "Two-row moves may improve the starting point for consensus refinement.",
+    "score": 1.0820918868388671,
+    "minimizers": 94.828125,
+    "high": 91,
+    "trajectory": [
+      2.015625,
+      2.03125,
+      2.03125,
+      2.0625,
+      2.390625,
+      2.796875,
+      3.0625,
+      3.25,
+      3.421875
+    ]
+  },
+  {
+    "plan": "RRRWWWWW",
+    "hypothesis": "Restarts may find a stronger starting matrix for consensus refinement.",
+    "score": 1.121620357590972,
+    "minimizers": 100.71875,
+    "high": 99,
+    "trajectory": [
+      2.015625,
+      2.078125,
+      2.09375,
+      2.09375,
+      2.546875,
+      2.84375,
+      3.171875,
+      3.375,
+      3.546875
+    ]
+  },
+  {
+    "plan": "WWDWWDWW",
+    "hypothesis": "Periodic two-row flips may break consensus plateaus.",
+    "score": 1.1117382399029458,
+    "minimizers": 99.921875,
+    "high": 97,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.671875,
+      2.953125,
+      3.15625,
+      3.203125,
+      3.421875,
+      3.515625
+    ]
+  },
+  {
+    "plan": "WWWTWWTW",
+    "hypothesis": "Occasional targeted moves may unblock a mostly consensus search.",
+    "score": 1.1117382399029458,
+    "minimizers": 101.34375,
+    "high": 97,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      2.96875,
+      3.078125,
+      3.265625,
+      3.375,
+      3.515625
+    ]
+  },
+  {
+    "plan": "WWLWWLWW",
+    "hypothesis": "Random single flips may unlock new consensus improvements.",
+    "score": 1.116679298746959,
+    "minimizers": 100.859375,
+    "high": 98,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.6875,
+      3.03125,
+      3.21875,
+      3.28125,
+      3.453125,
+      3.53125
+    ]
+  }
+]

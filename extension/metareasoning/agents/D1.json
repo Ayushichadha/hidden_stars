@@ -1,0 +1,184 @@
+[
+  {
+    "cards": [
+      [
+        "cap5",
+        0,
+        "E",
+        158
+      ],
+      [
+        "cap5",
+        0,
+        "H",
+        15
+      ],
+      [
+        "cap5",
+        0,
+        "L",
+        851
+      ],
+      [
+        "cycle7",
+        0,
+        "E",
+        232
+      ],
+      [
+        "cycle7",
+        0,
+        "H",
+        40
+      ],
+      [
+        "cycle7",
+        0,
+        "L",
+        752
+      ]
+    ],
+    "actions": [
+      "K0",
+      "K0",
+      "Q1",
+      "K0",
+      "K0",
+      "Q1"
+    ],
+    "reason": "Repair immediately at or above the target. Give lower incumbents four fresh starts and reassess."
+  },
+  {
+    "cards": [
+      [
+        "cap5",
+        1,
+        "LE",
+        364
+      ],
+      [
+        "cap5",
+        1,
+        "LH",
+        60
+      ],
+      [
+        "cap5",
+        1,
+        "LL",
+        427
+      ],
+      [
+        "cycle7",
+        1,
+        "LE",
+        451
+      ],
+      [
+        "cycle7",
+        1,
+        "LH",
+        109
+      ],
+      [
+        "cycle7",
+        1,
+        "LL",
+        192
+      ]
+    ],
+    "actions": [
+      "K1",
+      "K1",
+      "K1",
+      "K1",
+      "K1",
+      "Q2"
+    ],
+    "reason": "Start local repair on cap sets and on cycle sets that reached the target. Another broad window offers a good chance to lift the remaining cycle sets."
+  },
+  {
+    "cards": [
+      [
+        "cycle7",
+        2,
+        "LLE",
+        98
+      ],
+      [
+        "cycle7",
+        2,
+        "LLH",
+        26
+      ],
+      [
+        "cycle7",
+        2,
+        "LLL",
+        68
+      ]
+    ],
+    "actions": [
+      "K2",
+      "K2",
+      "Q3"
+    ],
+    "reason": "Repair cycle sets of size 28 or more. Recheck the lower group after four more starts since most lower sets crossed the threshold last window."
+  },
+  {
+    "cards": [
+      [
+        "cycle7",
+        3,
+        "LLLE",
+        40
+      ],
+      [
+        "cycle7",
+        3,
+        "LLLH",
+        9
+      ],
+      [
+        "cycle7",
+        3,
+        "LLLL",
+        19
+      ]
+    ],
+    "actions": [
+      "K3",
+      "K3",
+      "Q4"
+    ],
+    "reason": "Keep the size 28 threshold for repair. Use the final reading to choose how to spend the last four proposals for the lower group."
+  },
+  {
+    "cards": [
+      [
+        "cycle7",
+        4,
+        "LLLLE",
+        11
+      ],
+      [
+        "cycle7",
+        4,
+        "LLLLH",
+        6
+      ],
+      [
+        "cycle7",
+        4,
+        "LLLLL",
+        2
+      ]
+    ],
+    "actions": [
+      "K4",
+      "K4",
+      "K5"
+    ],
+    "reason": "Repair at or above 28. Take four more fresh starts for the two remaining lower sets."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "cards": [
+      [
+        "cap5",
+        0,
+        "E",
+        158
+      ],
+      [
+        "cap5",
+        0,
+        "H",
+        15
+      ],
+      [
+        "cap5",
+        0,
+        "L",
+        851
+      ],
+      [
+        "cycle7",
+        0,
+        "E",
+        232
+      ],
+      [
+        "cycle7",
+        0,
+        "H",
+        40
+      ],
+      [
+        "cycle7",
+        0,
+        "L",
+        752
+      ]
+    ],
+    "actions": [
+      "K0",
+      "K0",
+      "K1",
+      "K0",
+      "K0",
+      "K1"
+    ],
+    "reason": "Repair equal and high incumbents immediately. Give low incumbents four fresh starts before spending the remaining windows on repair."
+  }
+]

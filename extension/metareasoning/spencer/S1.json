@@ -1,0 +1,146 @@
+[
+  {
+    "plan": "WWWWWWWW",
+    "hypothesis": "Repeated majority votes should eliminate many minimizing vectors per step.",
+    "score": 1.121620357590972,
+    "minimizers": 102.734375,
+    "high": 99,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.46875,
+      3.546875
+    ]
+  },
+  {
+    "plan": "WWWWTTTT",
+    "hypothesis": "Random targeting after the first four votes may prevent late stagnation.",
+    "score": 1.0870329456828802,
+    "minimizers": 98.0703125,
+    "high": 92,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.234375,
+      3.296875,
+      3.359375,
+      3.4375
+    ]
+  },
+  {
+    "plan": "WWWWTWWW",
+    "hypothesis": "Retain the strong fifth targeted step and restore voting for the finish.",
+    "score": 1.0919740045268935,
+    "minimizers": 94.890625,
+    "high": 93,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.234375,
+      3.34375,
+      3.390625,
+      3.453125
+    ]
+  },
+  {
+    "plan": "WWWWWWWD",
+    "hypothesis": "A final two-row flip may escape local optima after seven strong votes.",
+    "score": 1.0969150633709066,
+    "minimizers": 98.0234375,
+    "high": 94,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.46875,
+      3.46875
+    ]
+  },
+  {
+    "plan": "WWWWWWWT",
+    "hypothesis": "A directed single flip may convert more remaining matrices than the final two-row flip.",
+    "score": 1.1364435341230112,
+    "minimizers": 106.0390625,
+    "high": 102,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.46875,
+      3.59375
+    ]
+  },
+  {
+    "plan": "WWWWWWTT",
+    "hypothesis": "Two final targeted flips may extend the advantage of one.",
+    "score": 1.1315024752789982,
+    "minimizers": 105.25,
+    "high": 101,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.328125,
+      3.40625,
+      3.578125
+    ]
+  },
+  {
+    "plan": "WWWWWTWT",
+    "hypothesis": "Spacing the two targeted flips may preserve the strong seventh vote.",
+    "score": 1.1067971810589328,
+    "minimizers": 99.8671875,
+    "high": 96,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.125,
+      3.3125,
+      3.421875,
+      3.5
+    ]
+  },
+  {
+    "plan": "WWWWTWWT",
+    "hypothesis": "Combine the strongest observed fifth and eighth moves with two intervening votes.",
+    "score": 1.1067971810589328,
+    "minimizers": 99.484375,
+    "high": 96,
+    "trajectory": [
+      2.015625,
+      2.296875,
+      2.65625,
+      2.875,
+      3.046875,
+      3.234375,
+      3.34375,
+      3.390625,
+      3.5
+    ]
+  }
+]
