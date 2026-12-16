@@ -1,0 +1,26 @@
+\section{Can the race decide when to reuse cases?}\label{sec:reuse}
+The comparison of common and independent cases suggests an adaptive design. For two programs with gains $X$ and $Y$, sharing a case reduces the variance of their difference by $2\operatorname{Cov}(X,Y)$ relative to independent cases with the same marginal distributions. If the covariance is negative, independent cases can be preferable. A researcher must estimate the sign from the trials available so far. We test whether the resulting decision improves the recommendation.
+
+\subsection{A matched comparison on new campaigns}
+We kept the eight candidates and all 32 trials of the original race. We varied assignment of cases at each of the three elimination rounds. A paired round (P) uses common cases across all active programs. A fresh round (F) assigns a separate stream to each. In addition to all eight predetermined sequences, we tested a policy that begins with two shared trials for each candidate. Before each subsequent round it estimates the sample covariance of the gains for every surviving pair on the shared observations available to that pair. It chooses P when the mean of these estimates is nonnegative and F otherwise. We also evaluated both assignments under the uniform four-trials-per-candidate design.
+
+We generated 16 independent campaigns at each of four preparation ages on each of the original eight mathematical tasks. This gives 512 matched blocks and 5,632 searches across eleven designs. All use the same initial menu. Each policy sees only the results it requests. Identical program and case requests across designs share cached computations. We sealed the recommendations before evaluating them on 16 further starts per block, for 8,192 distinct evaluation starts. Scores use the original normalization. Each design has the same number of program evaluations. Preparing different numbers of starts can still change the total cost.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=.93\textwidth]{../reuse/reuse.pdf}
+\caption{New matched campaigns. P and F indicate paired and fresh rounds. Higher is better on each axis. All predetermined sequences use the same menu, allocation and selection rules. The adaptive design estimates the sign of the covariance after eliminating candidates.}
+\label{fig:reuse}
+\end{figure*}
+
+\subsection{The effect of estimating a covariance from two trials}
+The adaptive race scored 0.46339 in normalized improvement against 0.46767 for always sharing cases. The prespecified difference was $-0.00428$, with a 95\% paired percentile interval of $[-0.00712,-0.00184]$ from 20,000 bootstrap draws within task and age. The direction favored always sharing in seven of eight tasks. The adaptive procedure changed the recommendation in 32 blocks, improving eight and losing 24. It used an average of 8.91 distinct development starts against eight for the paired race.
+
+The adaptive rule selected PPP in 450 blocks, PPF in ten, PFP in 24 and PFF in 28. We subsequently estimated the same average covariance on the sixteen held-out cases for each set of survivors. All 52 decisions to use independent cases in round two and all 38 such decisions in round three had positive held-out covariance. The estimates on sixteen cases are themselves noisy. The mismatch shows that the negative development estimates were poor guides to the covariance on new cases. Selection of the surviving programs further complicates interpretation of estimates computed on the selection trials.
+
+The highest mean among the fixed sequences came from PPP. FFF scored 0.43764 for the final recommendation but obtained a larger best trial, 1.23609 versus 1.02990. Uniform allocation scored 0.46487 under pairing and 0.43324 under independent cases. These secondary comparisons replicate the contrast between discovery and deployment while holding the menu fixed. They do not establish that a race is consistently superior to uniform allocation.
+
+\subsection{What would a larger live study require?}
+We used the existing live records for a planning calculation. In circle packing, the standard deviation of the paired difference, pooling within preparation strata, was 0.00835. In the separate sign-matrix feedback experiment we averaged the two dictionary conditions within each of ten blocks. The standard deviation of these block contrasts was 0.05249. The experiments have distinct endpoints and sampling units.
+
+Under a two-sided normal approximation with 5\% size and 80\% power, a target difference $\delta$ and estimated standard deviation $s$ require roughly $(1.96+0.842)^2s^2/\delta^2$ independent blocks. For a circle-packing difference of 0.002 this gives 138 pairs, or 276 sessions. For a sign-matrix difference of 0.02 it gives 55 four-session blocks, or 220 sessions. The targets are illustrative. Resampling the pilot blocks gives wide 10th to 90th percentile ranges of 54--210 pairs and 27--70 four-session blocks. These calculations describe uncertainty in future designs. They supply no new live responses and cannot substitute for independent replication.

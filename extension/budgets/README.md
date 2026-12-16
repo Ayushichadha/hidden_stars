@@ -4,6 +4,12 @@
 
 A research agent has a finite number of trials. Should it compare new ideas on the same cases or evaluate each on fresh ones? The earlier study asked when to intervene within a run. Here we vary what an experimenter learns across runs and measure the quality of its final recommendation. All results concern restricted programs and offline benchmarks.
 
+## Adaptive case reuse
+
+[New matched study](reuse/) · [5,632 recommendations](reuse/outcomes.csv) · [Recorded decisions](reuse/data/) · [Live study planning calculations](reuse/diagnostics.json)
+
+A race that decides whether to reuse cases from estimated covariance performed worse than always pairing in 512 fresh blocks. The estimated difference in normalized improvement was −0.00428 with a 95% paired interval of −0.00712 to −0.00184. The eight fixed schedules and two uniform designs use the same candidate menu as the adaptive race. The power calculations use earlier live session records.
+
 ## Follow a campaign
 
 From the directory containing budgets/ and autoresearch/, run the following with Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. In the repository, this directory is extension/.

@@ -59,7 +59,7 @@ for name in ('policy.tex','opening.tex','audit.tex','joint.tex'):
     shutil.copy(HERE/name, OUT)
 for directory, names in [(M,'architecture.pdf observable.png fits.png price.png decisions.pdf costs.png'),
                          (B,'loop.pdf example.pdf outcomes.pdf'), (B.parent/'allocation','allocation.pdf'),
-                         (H,'timing.pdf scout.pdf contrast.pdf replication.pdf'), (J,'joint.pdf')]:
+                         (H,'timing.pdf scout.pdf contrast.pdf replication.pdf'), (J,'joint.pdf'), (M.parent/'inspection','inspection.pdf'), (B.parent/'reuse','reuse.pdf')]:
     for f in names.split():
         shutil.copy(directory/f, OUT)
 pre, old, app, camp = M/'preprint.tex', H/'score.tex', M/'public_appendix.tex', B/'budgets.tex'
@@ -71,6 +71,7 @@ emit('framework', section(pre,46,61)+section(HERE/'contributions.tex')+section(p
      +section(HERE/'context.tex')+section(pre,65,145).replace(r'\input{method}', section(M/'method.tex')))
 emit('scout', section(old,109,257)+r'\subsection{What does waiting buy?}'+'\n'+section(old,379,395))
 emit('navigation',section(pre,146,241)+section(M/'primary.tex',1,24))
+emit('inspection',section(HERE/'inspection.tex').replace('%INSPECTION_ROWS',section(M.parent/'inspection/values.tex').strip()))
 emit('controls',section(M/'primary.tex',25,35)+section(app,206,250))
 emit('restarts',r'\section{A choice among search operators}'+'\n'+section(old,258,361))
 rep = section(E/'autoresearch/report.tex',43).split(r'\boxtext{\textbf{Implication')[0]
@@ -83,7 +84,7 @@ emit('screen',section(HERE/'coverage.tex')+rep)
 emit('household',section(old,362,376)+section(app,251,279)+section(M/'primary.tex',36))
 emit('agents',section(M/'agent_appendix.tex'))
 emit('costs',section(M/'costs.tex'))
-emit('campaigns',section(camp,46,281).replace(r'\section{Introduction}',r'\section{Choosing experiments for a future recommendation}')
+emit('campaigns',section(camp,46,281).replace(r'\input{reuse}',section(B/'reuse.tex').replace('../reuse/reuse.pdf','reuse.pdf')).replace(r'\section{Introduction}',r'\section{Choosing experiments for a future recommendation}')
      .replace(r'\section{Discussion}',r'\section{Limits of paired experimentation}')
      .replace(r'\input{related}',section(B/'related.tex').replace(r'\section{Related work}',r'\section{Connections to algorithm configuration}')))
 emit('discussion',section(HERE/'synthesis.tex')+section(pre,259,261)+section(HERE/'conclusion.tex'))
