@@ -1,19 +1,23 @@
 # When is feedback worth acquiring?
 
-[Research draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Measured costs and ASTRA](../costs/) · [Study index](../README.md)
+[Neural inspection study](inspection/) · [Extended PDF](../preprint/score-policy.pdf) · [Single-price study](joint/) · [Shorter draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Measured costs and ASTRA](../costs/) · [Study index](../README.md)
 
 This directory holds the selective observation experiments. The unit of evidence is a paired change in the terminal outcome of a fixed worker. Reading a signal incurs an assumed price, in the same units as that outcome. The worker still uses its internal observations to operate. No total-compute or record claim follows.
 
+## Check the manuscript
+
+From the repository root run `python extension/metareasoning/paper/check_tables.py extension` to verify 467 printed quantities against the research data. The table checker reconstructs the navigation optima and exact-size comparator. Some other checks compare against earlier summaries. Use `latexmk -pdf -halt-on-error preprint.tex` from paper/ for the signed draft. The scripts architecture.py and decisions.py render the new diagram and the cap-set confirmation plot. Use Matplotlib 3.10.8 for these figures.
+
 ## Offline verification
 
-Use Python 3.12 on Linux with NumPy 2.3.5 and SciPy 1.17.0. From this directory in a fresh working copy run
+Use Python 3.12 on Linux with dependencies from [requirements.txt](../requirements.txt). From this directory in a fresh working copy run
 
 ~~~sh
 python -m pip install numpy==2.3.5 scipy==1.17.0
 bash verify.sh
 ~~~
 
-The script verifies local design and evidence digests and runs 28 tests. The sibling autoresearch directory supplies two scalar workers for testing the vectorized geometry and inequality implementations. No model or network service is used for the checks. The [earlier benchmark series](../benchmarks/) has a separate environment and verification script. Internal hashes document consistency, without a trusted timestamp or external registration.
+The script verifies local design and evidence digests and runs 41 tests. The sibling autoresearch directory supplies two scalar workers for testing the vectorized geometry and inequality implementations. No model or network service is used for the checks. The [earlier benchmark series](../benchmarks/) has a separate environment and verification script. Internal hashes document consistency, without a trusted timestamp or external registration.
 
 ## Results and reproduction map
 

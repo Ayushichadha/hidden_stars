@@ -8,9 +8,45 @@ Ayushi Chadha’s research on revising a strategy while a worker is still solvin
 a problem. The original Scout experiments study a hierarchical reasoner. The new
 study tests the same decision in navigation, mathematical search and live agent sessions.
 
+## Extended preprint
+
+[**A Score Is Not a Policy — full PDF**](extension/preprint/score-policy.pdf) ·
+[LaTeX and build instructions](extension/preprint/) ·
+[New experiment](extension/metareasoning/joint/) ·
+[Research priorities](extension/NEXT.md)
+
+On 65,536 fresh cap-set starts at 0.025 vertex per reading, one frozen rule gained
+**0.017389 net vertices per start** over initial assignment by exact size and
+**0.005352** over repeated checking. The best retrospective rule with just one
+later reading came within 0.000016. The price is hypothetical.
+Run `python extension/metareasoning/joint/check.py` to recover both gains from the printed totals.
+
+**New neural inspection experiment** · [Design, data and code](extension/metareasoning/inspection/)
+
+In a controlled neural decoding task, a confidence-dependent inspection policy
+gained 0.00154 net units per message over the best retrospective calendar on
+3,145,728 fresh messages. The effect shrank after a change in noise and did
+not recur on optical digits. Section 15 of the extended paper gives the
+finite-sample test and measured CPU comparison.
+
+## Autonomous Research Under Computational Budgets
+
+[Read the second paper](extension/budgets/paper/budgets.pdf) ·
+[Reproduce the experiments](extension/budgets/README.md) ·
+[Explore the 48 ASTRA sessions](extension/budgets/live/explore.html)
+
+An agent can seek an exceptional trial or recommend a program for future use.
+In eight mathematical tasks, those goals favor different ways to allocate
+experiments. The follow-up tests 4,608 mathematical searches, 384 navigation
+searches, 48 live program designers and 1,728 automatic editing runs.
+
+A [further 512 matched campaigns](extension/budgets/reuse/) tested when to
+reuse cases under identical candidate menus. Acting on early covariance
+estimates reduced recommendation quality relative to always sharing cases.
+
 ## A Score Is Not a Policy
 
-[Read the research draft](extension/metareasoning/paper/preprint.pdf) ·
+[Read the shorter research draft](extension/metareasoning/paper/preprint.pdf) ·
 [Browse the experiments](extension/README.md) ·
 [Inspect the algorithm](extension/metareasoning/theory/frontier.py) ·
 [See the agent decisions](extension/metareasoning/agents/) ·

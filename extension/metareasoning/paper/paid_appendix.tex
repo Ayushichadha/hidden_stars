@@ -42,6 +42,16 @@ The exact empirical break-even prices were $179/3456$ on the training starts and
 \paragraph{Independent follow-up.}
 We selected .01 and .03 after examining the previous cost curve. On the additional 32,768 starts, initial sizes 32 through 39 occurred 5, 235, 3,171, 11,335, 12,730, 4,730, 543 and 19 times. The best assignments in those strata chose clocks 1, 5, 4, 4, 4, 0, 0 and 0. Exact size is a scalar. A controller that can inspect the full initial construction may have other opportunities. Gross means at .01 and .03 were 37.35077 and 37.34476, against 37.35968 for the repeated threshold with 1.574 reads per start. Net values were 37.34027 and 37.31960 for the learned policies. We independently checked all 196,608 terminal constructions in this follow-up.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{decisions.pdf}
+\caption{The 32,768-start cap-set confirmation. The left panel counts proposals before repair. The right panel decomposes the net difference from the best exact-size assignment. Each bar is the total difference for one initial size divided by the full cohort size and multiplied by 1,000. Bars of one color therefore sum to the overall gain per 1,000 starts.}
+\label{fig:decisions}
+\end{figure}
+
+\paragraph{Which decisions account for the improvement?}
+Both learned policies repair immediately on 5,292 starts and begin repair after eight proposals on 20,555 more. The policies differ on the remaining 6,921 starts. At .03 all continue broad search. At .01 a further reading leads 3,477 to begin repair after twelve proposals, leaving 3,444 in broad search. Initial sizes 35 and 36 together account for 26.73 of the 30.92 additional net vertices per 1,000 starts at .01 (Figure~\ref{fig:decisions}). At sizes 37 through 39 the exact-size comparator and both learned rules coincide. The small negative contribution at size 32 comes from just five starts.
+
 For each price form paired gains $d_{ij}$ of net utility over switching at $j$ on start $i$. If $N_i$ is the multiplicity of start $i$ in a bootstrap sample, the maximum centered bootstrap error over all maps from initial size $s$ to a clock is
 \[
   \frac1n\sum_s\max_{j=0,\ldots,5}\sum_{i:s_i=s}(N_i-1)d_{ij}.

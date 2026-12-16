@@ -2,7 +2,7 @@
 A supervisor that can decline a reading faces a different decision from one that has already seen the score. Suppose the first symbol is free. Each further reading costs $c$ units of reward. Skipping a reading leaves the worker running and the symbol expires. The worker can still evaluate its own candidates. Let $Q$ count readings purchased before commitment. We optimize mean terminal utility less $cQ$. We treat $c$ as a design parameter throughout. Wall time, tokens and worker proposals are distinct resources.
 
 \subsection{Optimizing a policy across prices}
-At time $t$, let $S$ be a set of active rows indistinguishable given the readings already acquired and their times. Write $S_z$ for the subset with current symbol $z$. Define $U_t$ before buying and $D_t$ when no further reading is allowed \emph{at this time}. On active rows,
+At time $t$, let $S$ be a set of active rows indistinguishable given the readings already acquired and their times. Write $S_z$ for the subset with current symbol $z$. Define $U_t$ before buying and $D_t$ when no further reading is allowed \emph{at this time}. We sum rewards within each node and divide by the sample size at the root. On active rows,
 \begin{align}
  D_t(S)&=\max\left\{\sum_{i\in S}Y_{it},\,U_{t+1}(S)\right\},\nonumber\\
  U_t(S)&=\max\left\{D_t(S),\,\sum_zD_t(S_z)-c|S|\right\}.

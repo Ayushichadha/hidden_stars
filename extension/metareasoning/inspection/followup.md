@@ -1,0 +1,3 @@
+# Calibration after the channel changes
+
+The 2.2 stress experiment revealed a loss to the retrospective calendar optimum. Treat its 262,144 rows per seed as new policy training data. Keep bins, charges, worker network and stake fixed. Save all fitted policies before drawing 1,048,576 independent rows for each of the same three workers with seed + 4 at noise 2.2. Apply the same primary one-sided test to the newly calibrated adaptive controller versus all fixed calendars. This is a separate follow-up, conditional on the stress results. Also report old fitted rules on the fresh sample. Recalibration uses full counterfactual labels for every clock and must be priced as offline work.

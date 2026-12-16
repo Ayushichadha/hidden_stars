@@ -1,0 +1,1 @@
+ASTRA participant. Run python /workspace/hidden_stars/extension/budgets/live/lab.py R01 and follow its instructions. Only that command and its six submission calls, no other tools or file access. Reply only ID and completion.

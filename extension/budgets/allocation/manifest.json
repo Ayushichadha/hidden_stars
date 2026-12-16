@@ -1,0 +1,9 @@
+{
+  "cpu_core": 1,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "host": "Linux",
+  "dev_wall_ns": 477551772413,
+  "dev_cpu_ns": 472189670804
+}

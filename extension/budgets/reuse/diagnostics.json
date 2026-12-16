@@ -1,0 +1,106 @@
+{
+  "covariance": [
+    {
+      "round": 2,
+      "fresh": true,
+      "n": 52,
+      "positive": 52,
+      "mean": 0.17934126893261018,
+      "median": 0.03381358038787001
+    },
+    {
+      "round": 2,
+      "fresh": false,
+      "n": 460,
+      "positive": 459,
+      "mean": 0.14335457358509718,
+      "median": 0.019849689151063728
+    },
+    {
+      "round": 3,
+      "fresh": true,
+      "n": 38,
+      "positive": 38,
+      "mean": 0.12491909358003457,
+      "median": 0.02752095441047773
+    },
+    {
+      "round": 3,
+      "fresh": false,
+      "n": 474,
+      "positive": 469,
+      "mean": 0.179480620546176,
+      "median": 0.021902348058336685
+    }
+  ],
+  "planning": {
+    "circle": {
+      "mean": 0.0018720473236408335,
+      "blocks": 24,
+      "sd": 0.008351639094999919,
+      "designs": [
+        {
+          "target": 0.001,
+          "blocks": 548,
+          "sessions": 1096,
+          "sensitivity": [
+            214,
+            840
+          ]
+        },
+        {
+          "target": 0.002,
+          "blocks": 138,
+          "sessions": 276,
+          "sensitivity": [
+            54,
+            210
+          ]
+        },
+        {
+          "target": 0.003,
+          "blocks": 62,
+          "sessions": 124,
+          "sensitivity": [
+            24,
+            94
+          ]
+        }
+      ]
+    },
+    "spencer": {
+      "mean": 0.02161713244255728,
+      "blocks": 10,
+      "sd": 0.05248623460616771,
+      "designs": [
+        {
+          "target": 0.01,
+          "blocks": 217,
+          "sessions": 868,
+          "sensitivity": [
+            107,
+            278
+          ]
+        },
+        {
+          "target": 0.02,
+          "blocks": 55,
+          "sessions": 220,
+          "sensitivity": [
+            27,
+            70
+          ]
+        },
+        {
+          "target": 0.03,
+          "blocks": 25,
+          "sessions": 100,
+          "sensitivity": [
+            12,
+            31
+          ]
+        }
+      ]
+    }
+  }
+}

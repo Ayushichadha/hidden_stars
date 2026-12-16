@@ -1,0 +1,88 @@
+\section{Choosing the next inspection in a neural decoder}\label{sec:inspection}
+The preceding example separates two policy classes by construction. We next ask whether a similar distinction matters when the signal is a learned confidence estimate. A decoder can request another transmission before reporting a message. Even after several consistent transmissions, one contradictory measurement can lower its confidence. Starting from very low confidence, it can be economical to collect two measurements before running the network again. With intermediate confidence the next measurement alone might settle the decision.
+
+\subsection{Repeated transmission and early decisions}
+Each message consists of four independent fair bits. We use a binary Hamming code \citep{hamming}, mapping each message $m$ to one of sixteen vectors $v_m$ in $\{-1,1\}^7$. For a row vector of bits, multiply modulo two by $[I_4\mid P]$, where $P$ has rows $110,101,011,111$, then map zero to $-1$. The minimum Hamming distance is three. At each of six rounds the receiver obtains
+\[
+ X_t=v_m+\sigma\varepsilon_t,\qquad \varepsilon_t\sim \mathcal N(0,I_7)
+\]
+independently conditional on the message. A network with one hidden layer of 32 rectified linear units and a 16-class softmax reads the running sum. Its prediction is the class with highest probability. An inspection reveals only the bin of that probability, with cutoffs $0.55,0.86,0.97$. These are confidence estimates and need not be calibrated.
+
+At round one the supervisor sees the bin for free. It then either commits to a final prediction at any remaining round, including the current one, or specifies when next to inspect. Round six is terminal. For prediction round $\tau$ and $Q$ later inspections the utility is
+\[
+ R=\ind\{\widehat m_\tau=m\}-0.07(\tau-1)-0.025Q.
+\]
+The delay and inspection penalties express preferences in correct-message units. The supervisor cannot see the raw samples, message identity, logits or correctness. We precompute every clock for evaluation. The online implementation evaluates the network only for inspection and prediction, reusing the logits when both coincide.
+
+We used a separate development model to explore penalties and cutoffs. The selected setting had the largest in-sample difference on a grid of eight quantizations, six delay penalties and five inspection prices. The experimental question is consequently whether an effect identified in development replicates in that setting. For each of three new neural workers, we train on 49,152 simulated examples at uniformly sampled rounds. We fit policies on 262,144 separate paths per worker. The network weights, policies, charge and test were frozen in revision \texttt{bb4d184} before generating 1,048,576 new messages per worker at $\sigma=1.9$. Each worker has its own independent training and evaluation streams. All comparisons condition on these three workers.
+
+\subsection{The strongest fixed calendar for this interface}
+An initial calendar chooses any subset of rounds two through five after seeing the free bin. Each of the four starting bins may use a different subset. After a scheduled reading the supervisor may commit to \emph{any} remaining terminal round, canceling all remaining readings. Otherwise it must inspect at the next listed time. The adaptive class can choose the next time conditional on the result of each inspection. Both classes can therefore vary the final prediction time and stop purchasing observations early. Only the second class may bypass a scheduled reading while retaining later options.
+
+For an acquired history $h$ ending at $t$, let $S_h$ denote its matching rows and let $u_i(j,q)$ be the utility assigned to terminal round $j$ after $q$ purchases. Let $\mathcal J(h)$ contain the allowable next inspection times. The optimal total at the node is
+\begin{equation}
+ V(h,q)=\max\left\{
+ \max_{j\ge t}\sum_{i\in S_h}u_i(j,q),\
+ \max_{r\in\mathcal J(h)}\sum_b V(h\mathbin{\|}(r,b),q+1)
+ \right\}.
+ \label{eq:inspect}
+\end{equation}
+Here $h\mathbin{\|}(r,b)$ appends a reading at round $r$ returning bin $b$. The second maximum is omitted if there is no next inspection. Every permitted first action is represented, and observing a bin partitions the possible continuations. Induction therefore gives the optimal value for any additive terminal utility. For a fixed calendar, $\mathcal J$ contains only the next listed time, if any. We evaluate all sixteen subsets per initial bin and maximize separately within each bin. For adaptive inspection, $\mathcal J$ contains all later nonterminal rounds. We store the full histogram of $4^5$ possible signal paths crossed with $2^6$ possible correctness patterns. Grouping identical rows preserves every sum in Equation~\ref{eq:inspect}.
+
+\subsection{A finite-sample comparison with the entire calendar class}
+An advantage over a fitted calendar could reflect poor estimation of its responses. Even the best retrospective calendar on a sample leaves uncertainty about the population comparison. We use a one-sided test based on multiplicative betting for bounded means \citep{betting}. The key computation is a second run of Equation~\ref{eq:inspect} with transformed utilities.
+
+\begin{proposition}[Composite comparison by minimization]\label{prop:bet}
+Let $D_i(C)$ denote the paired utility of a frozen policy less that of a candidate calendar $C$ on independent rows. A calendar may have a separate policy in each prespecified worker stratum. Assume a finite class and choose $\lambda>0$ independently of evaluation such that $1+\lambda(D_i(C)-g)>0$ on the entire support. Under the null that the frozen policy's mean advantage over the best population calendar is at most $g$,
+\[
+ \Pr\left\{\min_C\sum_i\log\big(1+\lambda(D_i(C)-g)\big)
+             \ge \log(1/\alpha)\right\}\le \alpha .
+\]
+The means weight each stratum by its fixed sample fraction.
+\end{proposition}
+\begin{proof}
+Fix a population-optimal calendar $C^*$ independently of evaluation. Under the null the average of its expected factors is at most one. Independence makes the expectation of their product the product of their expectations, which is at most one by the arithmetic--geometric mean inequality. The event in the display implies that this particular product is at least $1/\alpha$. Markov's inequality gives the result.
+\end{proof}
+For each candidate prediction round and read count, set $u_i$ to the negative logarithm of the corresponding factor. Maximizing its total recovers the negative of the minimum in the proposition. The frozen rule's utility is fixed for each row throughout this calculation. The comparator that minimizes log evidence may differ from the one that maximizes reward. The comparison needs no union bound over calendars. It does require a fixed policy, evaluation design and stake. We used $\lambda=0.018$, $\alpha=0.05$ and inverted the monotone statistic on $[-0.05,0.05]$. Each utility lies in $[-0.45,1]$, ensuring positive factors throughout. A separate implementation aggregates prefixes from the bottom up for every calendar to check both optimizations.
+
+\subsection{Results and measured computation}
+\begin{table}[htbp]
+\caption{Neural decoding on 3,145,728 new messages. Accuracy requires the whole message. Rounds and paid readings are means. The last column gives median per-message process CPU in nanoseconds across a separate set of 96 timed batches per policy.}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Accuracy (\%) & Rounds & Readings & Net utility & CPU (ns)\\\midrule
+%INSPECTION_ROWS
+\bottomrule
+\end{tabular}
+\label{tab:decode}
+\end{table}
+
+The adaptive policy gains 0.001600 relative to the fitted calendar. It changes the terminal round on 306,306 messages, correcting 6,020 errors and introducing 3,149. The difference decomposes into approximately 0.000913 in accuracy, 0.000283 from shorter delays and 0.000404 from fewer readings. In the first fitted tree, an initial confidence below 0.55 leads to an inspection in round three. If confidence is still below 0.55, the controller next inspects in round five. If it is between 0.55 and 0.86, the controller instead checks in round four. Higher values trigger immediate prediction. This branch illustrates the distinction from a fixed calendar with early commitment.
+
+Even the retrospective calendar optimum reaches only 0.620981. The empirical advantage against this stronger comparator is 0.001541. The three worker-specific gaps are 0.001584, 0.001542 and 0.001498. The minimized log statistic at zero is 85.612, exceeding $\log(20)=2.996$. Inverting gives a one-sided 95\% lower bound of 0.001459 net units per message, conditional on the three fits and the independent simulation model. These estimates support a small scheduling benefit at the selected operating point.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{inspection.pdf}
+\caption{Neural decoding. Panel A separates measured CPU from the preference-weighted utility. In panel B each dot is a worker and each horizontal segment is the mean advantage over the best retrospective calendar. Only the inspection policies are recalibrated in the last column.}
+\end{figure}
+
+\paragraph{Cost of serving a decision.}
+A C++ implementation processes one message at a time from prerecorded measurements. It accumulates samples up to each requested round, computes logits, quantizes the confidence when needed and dispatches the next action. We compared every prediction, inspection count and terminal time with the full NumPy replay. We randomized the order of six policies within each batch, using 32 measured batches of 8,192 messages per worker after warm-up. Compilation used GCC 14.2 with optimization level three and floating-point contraction disabled on a Xeon Platinum 8573C. Measurements include dispatch and local neural inference. They exclude generating the signals, physical transmission and training.
+
+The adaptive policy averaged 3.100 network calls per message, compared with 3.166 for the fitted calendar. The median paired CPU difference was $-22.6$ ns. An exploratory 95\% percentile range from 20,000 resamples of batches within worker was $[-49.3,12.7]$ ns. Timing can vary with host load. We cannot establish a reliable CPU advantage over this calendar. A single inspection was faster and achieved lower net utility.
+
+\subsection{Noise shift, recalibration and a known-channel comparator}
+At $\sigma=2.2$ the frozen controller still beat its frozen calendar by 0.001983 on 786,432 new messages. It trailed the best retrospective calendar by 0.001664. The distinction matters because two policies trained on the original distribution can both make poor use of a changed signal.
+
+We then treated the stress sample as training data for new inspection rules, froze them in revision \texttt{82b6a97} and drew 3,145,728 further messages at the higher noise level. The recalibrated adaptive policy scored 0.528325, compared with 0.526483 for the original adaptive policy on the same messages. The best retrospective calendar reached 0.528246. The remaining difference was just 0.000079. The separate follow-up log statistic was 4.166 at zero, above the same threshold of 2.996. This is a second, conditional test without a joint error guarantee across studies. The improvement from recalibrating the rule was much larger than the remaining advantage from flexible timing.
+
+\paragraph{A stronger worker.}
+For equal-norm codewords and a uniform prior the exact posterior is proportional to
+$\exp(v_m^\top\sum_{s\le t} X_s/\sigma^2)$. In a post hoc check, we substituted this posterior for the network outputs on the same streams and refit the policies under the same binning. At the original noise level the adaptive and fitted-calendar values were 0.625808 and 0.624271. At the higher noise level a single reading, the fitted calendar and adaptive inspection all attained 0.526007. The posterior is optimal for fixed-round classification. Quantizing it for a stopping decision can discard information, so that guarantee does not order the net values of these controllers.
+
+\subsection{Transfer to optical digits}
+We applied the same procedure to the 1,797 optical digit images distributed with scikit-learn \citep{digits}. Each observation adds independent Gaussian noise of standard deviation 1.3 to the same $8\times8$ image scaled to $[0,1]$. These repeated views are simulated. We trained a 64-unit hidden layer on 65,536 noisy examples from the first 900 images. Training reached its 24-epoch limit before convergence. The next 300 images supplied policy data. The final 597 images were held out, with 512 independent noise paths per image. The split separates images. We cannot verify writer independence.
+
+At the original price 0.025, both fitted controllers chose no later inspection, yielding 0.417938. Literal transfer of the first codeword policy raised accuracy from 60.43\% to 70.50\% but reduced net utility to 0.371016. After the development result we also fixed a price of 0.005 before testing. Both refitted controllers attained 0.445429 with 2.034 paid readings on average. Their paired differences were identically zero at both prices, including under whole-image resampling. At the lower price later information helped relative to initial commitment. Adapting the inspection schedule added nothing detectable. The positive decoding result therefore cannot be generalized to all confidence-based stopping problems.

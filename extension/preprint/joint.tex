@@ -1,0 +1,104 @@
+\section{A joint test against both alternatives at one price}\label{sec:joint}
+The two prices in Table~\ref{tab:paid} leave an ambiguity. An initial commitment avoids charges. An attentive supervisor sees more of the trajectory. The same intermediate price must justify both the information acquired and the inspections forgone if it is to favor a selective policy over both alternatives.
+
+\subsection{Design and estimands}
+After inspecting the two earlier evaluations, we repriced the existing policies on the 32,768-start sample. At 0.025, the policy fitted at 0.01 attained 37.32453 net vertices, compared with 37.32379 for the policy fitted at 0.03. We therefore treated this sample as development evidence for the new question. We fixed the policy fitted at 0.01, its deployment charge, both comparisons, the sample size and the resampling procedure before simulating 65,536 further starts. The design was recorded locally in revision \texttt{5d94426}. This sequence provides an internal record of study design without external registration.
+
+We used consecutive seeds 734000000 through 734065535. Each generates a greedy start and twenty subsequent vertex orders. An independent integer implementation checked all 393,216 final sets for duplicate vertices and prohibited triples. Let $s_i$ be the exact initial cardinality, $x_{it}$ the indicator that the incumbent has at least 37 vertices, $t_i$ the frozen rule's clock and $q_i$ its paid count. Its reward is $R_i=Y_{i,t_i}-q_i/40$. Write $a_i,b_i$ for the clock and count of the repeated threshold. Our paired statistics are
+\begin{align}
+ \widehat\Delta_{\rm initial}
+ &=\frac{1}{n}\left(\sum_i R_i-\sum_s \max_{0\leq j\leq5}
+          \sum_{i:s_i=s}Y_{ij}\right),\\
+ \widehat\Delta_{\rm repeated}
+ &=\frac{1}{n}\sum_i(R_i-Y_{i,a_i}+b_i/40).
+\end{align}
+The first maximization chooses a different clock for each observed size using the evaluation outcomes. This is a demanding sample benchmark. The second rule checks at the first four later boundaries while active and stops checking when it switches. Both rules receive their initial information for free. Integer arithmetic in fortieths preserves exact ties.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A single deployment price on 65,536 fresh starts. Gross and net scores are means. Counts include only paid readings. Gain subtracts each alternative from the frozen policy. Lower limits apply to the first two comparisons only. The final two rows optimize on these outcomes.}
+\label{tab:joint}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Gross & Readings & Net & Gain & Lower limit\\\midrule
+\input{jointvalues}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Uncertainty.}
+Let $N_i$ be the multiplicity of start $i$ in an ordinary paired bootstrap. For each draw we compute
+\[
+ E_{\rm initial}=\frac1n\sum_s\max_j\sum_{i:s_i=s}(N_i-1)(R_i-Y_{ij}).
+\]
+The maximum is over centered errors. Maximizing separately within each size is exact because the decisions in distinct groups can be assigned independently. For the repeated threshold we take the centered weighted mean of the scalar paired differences. The lower limits in Table~\ref{tab:joint} subtract the respective 97.5th percentiles over 20,000 draws with seed 734099800. This Bonferroni allocation targets approximate one-sided 95\% simultaneous coverage under independent starts. It conditions on the training record and empirical support. There are nine observed sizes and $6^9$ initial assignments. One size occurs only once. Bootstrap resampling cannot represent unseen sizes or reliably estimate the variation of such rare groups.
+
+\subsection{Why both comparisons favor the frozen rule}
+The frozen policy obtains 2,447,856 vertices. Relative to the exact-size assignment it adds 2,862 vertices and pays for 68,896 observations. The gross outcome improves on 7,109 starts, ties on 53,974 and falls on 4,453. Only 7,109 starts improve in net value, whereas 47,926 lose. The positive mean reflects the magnitude of the changes. Many small losses are payment for an observation that leaves the terminal size unchanged.
+
+Against the repeated threshold the mechanism differs. The policy sacrifices 512 vertices and saves 34,511 readings. At the stated price the saving is worth 862.775 vertices. The switch time changes on 30,986 starts, although the terminal size changes on only 3,300. The frozen rule wins 1,401 gross comparisons and loses 1,899. Accounting for payments it wins 28,500 and loses 1,899. A change in strategy, a change in outcome and a change in net value are three different events.
+
+\begin{table}[htbp]
+\caption{Schedule counts at the same price. Column $j$ means $4j$ broad proposals before repair. The final column leaves the worker in broad search throughout. Ties in the empirical control favor the earliest clock.}
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Rule & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+\input{jointclocks}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How much can a single later inspection explain?}
+For a group $S$ with the same initial observation, allow the supervisor to commit immediately or choose one later time $u$ to inspect. It then commits to a clock indexed by that bit. The optimal empirical total is
+\[
+\max\left\{\max_j\sum_{i\in S}Y_{ij},\
+\max_{1\le u\le4}\left[\sum_{b=0}^1\max_{j\ge u}
+ \sum_{\substack{i\in S\\ x_{iu}=b}}Y_{ij}-c|S|\right]\right\}.
+\]
+No further information arrives before the chosen inspection. Every deterministic one-inspection rule therefore has one of these forms. The inner maximizations allow delayed repair after either response.
+
+With exact initial size the difference from this retrospective optimum is just 1.025 net vertices over the entire cohort. With only the initial bit the best one-inspection rule repairs immediately on a high bit. Otherwise it checks after eight proposals, repairs if high and continues broad search to completion if low. This is also the simple behavior of the earlier higher-price fit. The extra reading in the frozen rule is purchased on 13,861 starts. It changes the intervention time on 6,924, improves gross size on 994 and reduces it on 667. The 349 extra vertices cost 346.525 in charges. The resulting difference is 2.475 vertices in total. The second inspection breaks even at $349/13861\simeq 0.02518$ on this sample. In an exploratory comparison with the fixed window-two rule, the incremental mean is 0.000038. A nominal paired normal interval, computed as the mean plus or minus 1.96 sample standard errors, is $[-0.001241,0.001317]$. This diagnostic makes no adjustment for selecting a comparison after examining the data. These secondary comparisons do not establish superiority over one inspection.
+
+Holding both primary controls and the frozen rule fixed, the two empirical gains change sign at $512/34511\simeq0.01484$ and $2862/68896\simeq0.04154$. The first crossing reflects the value of the saved readings relative to the repeated rule. The second reflects the price at which all the extra vertices over the initial assignment would be spent on observations. These are descriptive sensitivity calculations on the same rows. Only the price 0.025 was designated for the joint test.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{joint.pdf}
+\caption{Value of a later observation. Panel A shows the advantage over the best initial exact-size assignment. Only the one-inspection envelope reoptimizes as the charge varies. The vertical line marks the single price used for inference. Panel B compares the frozen rule with a single inspection after eight proposals, using the initial bit in both cases. The charge nearly exhausts the gain.}
+\end{figure}
+
+\Needspace{14\baselineskip}
+\subsection{A structural limit on adaptive inspection}
+\begin{proposition}[Inspection times for an absorbing bit]\label{prop:calendar}
+Suppose the sole signal is a binary process with nondecreasing paths. Time and purchased signals are the only information available before commitment. Readings are passive and have nonnegative cost. For a finite horizon, there exists an optimal policy that fixes an inspection calendar at initialization, cancels remaining readings upon the first observed high bit and then commits to a clock determined by the time of that observation. The calendar may terminate with a prespecified fallback if every bit observed is low.
+\end{proposition}
+\begin{proof}
+It suffices to consider a deterministic optimal rule, since randomization averages the values of deterministic rules. Conditional on the initial observation, trace its choices along a hypothetical history in which all subsequent readings before commitment are low. This defines a fixed list of inspection times and a fallback clock. Any actual history follows the list until a high bit is observed or the fallback is reached. On observing a high bit, every future bit is known to be high. Simulate the remainder of the rule on that known continuation, omit its purchases and commit to the resulting clock. This preserves the intervention and weakly decreases the cost on every path. The argument includes the case of an initially high bit.
+\end{proof}
+The greedy worker retains only improvements, so its threshold bit is absorbing. On every recorded start the learned policy is reproduced by inspections after eight and twelve proposals while still low, immediate repair on a high reading and otherwise no repair. The defensible conclusion is that later information matters for this worker. The study cannot establish a need to choose dynamically among several informative future inspection times. A signal that can rise and fall, or a second signal identifying different modes of failure, would permit such a test.
+
+\subsection{A case where scheduling itself has value}
+Consider a supervisor with an uninformative initial score and three later signals $G,A,B$, in that order. They are independent fair bits. Intervention at time four predicts zero and intervention at time five predicts one. The correct answer is $A$ if $G=0$ and $B$ if $G=1$. Correct predictions earn one, other actions earn zero and each observation costs $1/10$. A supervisor may commit to either final clock at any earlier point, which cancels all remaining inspections. A fixed calendar must otherwise take its scheduled readings. Skipping a scheduled inspection while retaining the option to read again would be an adaptive scheduling decision.
+
+\begin{proposition}
+In this decision problem the optimal adaptive value is $4/5$ and the best fixed calendar attains $3/4$, even with early commitment.
+\end{proposition}
+\begin{proof}
+Read $G$ and buy only the signal it identifies. The prediction is certain and the cost is $2/10$. Conditional on $G$, failing to inspect the designated bit leaves success probability $1/2$, so reading that bit is optimal. Without $G$, even access to both other bits yields success probability only $3/4$. They coincide half the time and disagree otherwise. Thus a rule omitting $G$ cannot improve the adaptive optimum.
+
+A calendar with all three readings can commit after $A$ if $G=0$. If $G=1$ it must also buy $B$ to obtain certainty. On either branch the additional cost after learning $G$ is smaller than the gain of $1/2$, so the optimal expected number of readings is $5/2$. Omitting either $A$ or $B$ limits success to at most $3/4$ even with $G$. Omitting $G$ gives the same upper bound. This exhausts the possibilities.
+\end{proof}
+
+\begin{center}\small
+\captionof{table}{Exact net rewards on the eight equiprobable rows. The calendar specifies all readings while the decision remains open. Independent enumeration uses rational arithmetic.}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Calendar & None & $G$ & $A$ & $B$ & $GA$ & $GB$ & $AB$ & $GAB$\\
+\midrule
+Value & .50 & .50 & .65 & .65 & .60 & .60 & .65 & .75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first bit has no value on its own. It becomes useful because it tells the supervisor which later bit to buy. This is a constructive separation of policy classes, independent of the empirical results. A practical benchmark for adaptive inspection would need to exhibit a comparable dependence between earlier evidence and the value of later measurements.

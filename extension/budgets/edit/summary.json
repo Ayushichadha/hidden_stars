@@ -1,0 +1,62 @@
+{
+  "scores": {
+    "incumbent_common": 1.1118950675144077,
+    "incumbent_confirm": 1.1118345446625364,
+    "incumbent_fresh": 1.1090936776858733,
+    "incumbent_pooled": 1.111536445890402,
+    "last_common": 1.1100723499458347,
+    "last_confirm": 1.1096602633687862,
+    "last_fresh": 1.108336600564747,
+    "last_pooled": 1.1101986553177665,
+    "random_common": 1.111447548758782,
+    "random_confirm": 1.1113441826027997,
+    "random_fresh": 1.109643857062842,
+    "random_pooled": 1.112240396913518
+  },
+  "mean_cpu_ms": {
+    "incumbent_common": 16.081225364583332,
+    "incumbent_confirm": 17.848365572916666,
+    "incumbent_fresh": 15.767296255208331,
+    "incumbent_pooled": 17.848365572916666,
+    "last_common": 15.412904661458333,
+    "last_confirm": 17.519412989583333,
+    "last_fresh": 15.438959130208332,
+    "last_pooled": 17.519412989583333,
+    "random_common": 16.151330994791667,
+    "random_confirm": 18.193856244791665,
+    "random_fresh": 15.336297640625,
+    "random_pooled": 18.193856244791665
+  },
+  "differences": {
+    "incumbent_pooled vs incumbent_common": [
+      -0.0003586216240054994,
+      -0.002296927602597021,
+      0.0016135476971434316
+    ],
+    "incumbent_common vs last_common": [
+      0.0018227175685728125,
+      -0.00011521424573883917,
+      0.0037740523074154333
+    ],
+    "incumbent_common vs incumbent_fresh": [
+      0.0028013898285342864,
+      0.0009674165800761391,
+      0.004674409236298603
+    ],
+    "incumbent_common vs random_common": [
+      0.00044751875562548785,
+      -0.0019467667574657609,
+      0.002843135798302772
+    ],
+    "incumbent_pooled vs incumbent_confirm": [
+      -0.00029809877213439993,
+      -0.0007992188563490168,
+      0.00013157098628820968
+    ],
+    "random_common vs random_fresh": [
+      0.0018036916959402645,
+      0.00014737886631254894,
+      0.0035053805951957557
+    ]
+  }
+}

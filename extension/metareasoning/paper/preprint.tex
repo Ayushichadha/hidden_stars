@@ -1,53 +1,72 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.94in,bottom=.93in,headheight=15pt,headsep=17pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{mathpazo,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage{mathptmx,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{titlesec,caption,needspace}
 \usepackage[round,authoryear]{natbib}
-\definecolor{ink}{HTML}{16394D}
-\definecolor{sea}{HTML}{006A60}
-\usepackage[colorlinks,allcolors=sea,pdftitle={A Score Is Not a Policy: When Is Feedback Worth Acquiring?},pdfauthor={Ayushi Chadha}]{hyperref}
+\definecolor{ink}{HTML}{123349}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Ayushi Chadha}]{hyperref}
+\setlength{\columnsep}{.26in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period}
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\thesection}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{sea}}{\thesubsection}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.5em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}A Score Is Not a Policy}
-\fancyhead[R]{\small\color{sea}Research draft \quad December 2026}
-\fancyfoot[C]{\thepage}
+\fancyhead[L]{\small\sffamily\color{ink}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{sea}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\small\sffamily\thepage}
 \newtheorem{proposition}{Proposition}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\obs}{\widehat P}
 \newcommand{\fixed}{\widehat C}
 \newcommand{\oracle}{\widehat O}
-\title{\color{ink}\textbf{A Score Is Not a Policy}\\[4pt]\large When Is Feedback Worth Acquiring?}
-\author{Ayushi Chadha}
-\date{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\newcommand{\frontmatter}[2]{\twocolumn[{\centering
+{\color{sea}\rule{\linewidth}{1.4pt}}\par\vspace{10pt}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}
+\vspace{5pt}{\sffamily\large\color{sea}#2\par}
+\vspace{10pt}{\large Ayushi Chadha\par}\vspace{7pt}
+{\color{ink}\rule{\linewidth}{.6pt}}\par\vspace{13pt}}]\thispagestyle{plain}}
+\newcommand{\shorttitle}{A Score Is Not a Policy}
+\hypersetup{pdftitle={A Score Is Not a Policy: When Is Feedback Worth Acquiring?}}
 \begin{document}
-\maketitle
+\frontmatter{A Score Is Not a Policy}{When Is Feedback Worth Acquiring?}
 \begin{abstract}
-When should a supervisor ask for another progress score before revising a strategy? We measure how much later observations add beyond choosing a complete schedule from the initial signal. For a single irreversible switch, matched trajectories let us optimize over policies that can skip or purchase observations and compute the exact empirical value at every price. On 32,768 fresh cap-set searches, a policy that can request a binary threshold signal gains 0.031 net vertices over every schedule assignment based on the exact starting size at a charge of 0.01 vertex per later reading (approximate simultaneous 95\% lower limit 0.016). On 3,200 BabyAI missions a fitted controller requests no further information at a charge of 0.005 success units per reading, and even with free observations the best empirical use of two bits per decision adds only twelve successes over initial assignment. In circle packing a later reading helps relative to an initial quartile, yet a single split on the continuous initial score performs better.
+A progress score can predict failure without telling a supervisor when to change strategy. We ask how much a supervisor gains by requesting fresh evidence after seeing the initial score. For a worker that can switch strategies once, we run every switch time from matched starts. Backward induction then gives the best attainable performance on these trials for each information budget. We use this calculation to separate the value of feedback from the value of choosing a schedule at the start. On 32,768 new cap-set searches, a controller pays 0.01 vertex per reading of a single bit. It gains 0.0309 net vertices per start over the best assignment based on exact initial size (approximate simultaneous 95\% lower limit 0.0161). Repeated checking performs slightly better at this price. On 3,200 BabyAI missions, even the best retrospective use of two progress bits adds only twelve successes beyond initial assignment. In circle packing, a single cutoff on the initial score beats a controller with coarser initial information and later feedback. These comparisons identify when to improve a decision rule and when to reconsider what it can observe.
 \end{abstract}
 
 \section{Introduction}
-A navigator has spent eight actions exploring a room. It can continue toward the nearest unexplored part of its map or start seeking doors it has yet to cross. Its planner has found a route to a door and that its map has stopped growing. Would changing course help? If it waits, it gets another observation and has fewer actions left to exploit it.
+Imagine a navigator exploring a maze. After eight steps it can continue toward the nearest unexplored area or start favoring doors it has yet to cross. Its map has stopped growing and a door is within reach. Should it switch now? Waiting gives it more evidence but less time to act.
 
-There is an appealing way to estimate the size of this opportunity. Run every switch time on the same missions and ask how many additional missions could have been solved by picking the best time for each. On one of our BabyAI levels this calculation suggests 276 more successes in 2,000 trials. Yet \emph{no} rule restricted to the history of the two signals above can gain even one success over the best fixed time on these trials. To choose an early switch, the rule must treat missions with the same early evidence identically. A later observation that would distinguish them arrives too late.
+One way to assess the opportunity is to run every switch time on each mission. On one BabyAI level, choosing the best time separately for each mission would solve 276 more missions than the best common time in 2,000 trials. Yet no supervisor using the history of those two signals can gain even one success on the same trials. To make an early switch, it must treat missions with identical evidence alike. A later observation that distinguishes them can arrive too late.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.73\linewidth]{observable.png}
-\caption{How much of the gap from the best fixed schedule to perfect hindsight survives a restriction on information? Each bar gives the best empirical gain with the signal history, divided by the hindsight gap on that task. The dark segment uses the initial signal alone. Signals are two navigation bits or one threshold indicator in search. All maxima use evaluation outcomes.}
-\label{fig:gap}
+\includegraphics[width=.998\linewidth]{architecture.pdf}
+\caption{The supervisor learns from complete outcomes. In deployment it sees only the current time and the readings it has requested. The example follows a cap-set search that skips one reading, buys two, then switches to repair.}
+\label{fig:architecture}
 \end{figure}
 
-Our motivating case is a recurrent reasoner (Appendix~\ref{app:other}). A manager predicts when to replace a latent goal. A critic of local progress appears highly accurate, but a predictor using only the pass number already attains 0.966 area under the ROC curve. Even accurate local comparisons can disagree with the final effect of spending a replacement. An evaluation of adaptive control needs to say which decisions actually change relative to a credible alternative and what those changes buy.
+We extend the study of a recurrent reasoner by \citet{original} with new matched experiments in navigation and search. The earlier study motivates our question (Appendix~\ref{app:other}). A manager predicts when to replace a latent goal. A critic of local progress appears highly accurate, but a predictor using only the pass number already attains 0.966 area under the ROC curve. Even accurate local comparisons can disagree with the final effect of spending a replacement. An evaluation of adaptive control needs to say which decisions actually change relative to a credible alternative and what those changes buy.
 
-We study a restricted intervention that permits unusually direct answers. A frozen worker can change modes once. A supervisor may use the observations available so far to choose when. We execute every fixed switch time from matched starts. These outcomes and the observations under continued execution suffice to evaluate any compatible stopping rule. They also let us optimize over \emph{all} rules for a given signal alphabet on the observed sample. This yields a diagnostic between the best common time and perfect hindsight (Figure~\ref{fig:gap}).
+We study a restricted intervention that permits unusually direct answers. A frozen worker can change modes once. A supervisor may use the observations available so far to choose when. We execute every fixed switch time from matched starts. These outcomes and the observations under continued execution suffice to evaluate any compatible stopping rule. They also let us optimize over \emph{all} rules for a given signal alphabet on the observed sample. Figure~\ref{fig:architecture} shows how the training records determine the decisions available in deployment.
 
-We make three contributions. We separate the value of an initial assignment, the value of later evidence and the advantage of hindsight. We extend this calculation to a supervisor that can pay to acquire observations as the worker advances, giving an exact empirical price curve and population bounds. Finally, we test the distinction on navigation and mathematical search, including an initial competitor with more detailed information than the live controller. In forty language-agent sessions we vary access to experimental outcomes and measure how it affects subsequent proposals and their quality.
+Our analysis has three parts. We separate the value of an initial assignment, the value of later evidence and the advantage of hindsight. We extend this calculation to a supervisor that can pay to acquire observations as the worker advances, giving an exact empirical price curve and population bounds. Finally, we test the distinction on navigation and mathematical search, including an initial competitor with more detailed information than the live controller. We also test whether forty language agents use feedback to design better search programs.
 
+\Needspace{6\baselineskip}
 \section{What a supervisor can know}
 \subsection{One intervention and its alternatives}
 Let $t=0,\ldots,T-1$ index decision boundaries. An intervention at $t$ changes the worker for the rest of the trial. The last column $T$ means continuing to the end, or a compulsory final intervention when the budget requires one. A \emph{clock} commits to one column in advance. We allow separate clocks in prespecified strata such as navigation levels.
 
-For trial $i$, record terminal utility $Y_{it}$ for every clock, with higher values preferred. Record signals $Z_{it}$ up to each decision on the path that has yet to intervene. The supervisor can use $H_{it}=(Z_{i0},\ldots,Z_{it})$ and time. It cannot access the trial index, random seed or future outcomes. The worker may have richer information. After termination all remaining columns must agree and there are no further decisions.
+For trial $i$, record terminal utility $Y_{it}$ for every clock, with higher values preferred. Record signals $Z_{it}$ up to each decision on the path that has yet to intervene. The supervisor can use $H_{it}=(Z_{i0},\ldots,Z_{it})$ and time. It cannot access the trial index, the random seed or future outcomes. The worker may have richer information. After termination all remaining columns must agree and there are no further decisions.
 
 We require consistency under a shared action prefix. Given a start and a tape of random draws, the worker evolves identically until the first intervention regardless of which rule will request it. Hence a stopping rule $\pi$ obtains $Y_{i,\tau_i^\pi}$ by reading the reference signals only up to its chosen time $\tau_i^\pi$. This fails if computing a score changes the worker, if an early decision alters an unrecorded budget, or if later decisions are allowed after the switch. Logged data containing a single outcome per start generally cannot support this calculation.
 
@@ -104,7 +123,7 @@ The argument needs concentration for a single fixed population maximizer. The em
 \input{method}
 \section{From scores to policies}
 \subsection{Three kinds of controller}
-We include a clock selected on separate development trials. When legal, the grid includes immediate switching and never switching. The best fixed time in hindsight measures how much a common schedule could have achieved on the observed sample. The difference between the two clocks reflects sensitivity to schedule selection on that sample.
+We compare each controller with a schedule selected on separate development trials. When legal, the grid includes immediate switching and never switching. The best fixed time in hindsight measures how much a common schedule could have achieved on the observed sample. The difference between the two clocks reflects sensitivity to schedule selection on that sample.
 
 \paragraph{Reactive rules.}
 A threshold can be a strong control when the signal has a direct interpretation. A large incumbent gives a search procedure something worth refining. A stalled map might instead indicate a poor vantage point, a useful door nearby or a long corridor. These signals need not have comparable decision value even if they predict eventual success equally well.
@@ -161,7 +180,7 @@ On the fresh sample, $\widehat q=0.304125$ and the external tuning clocks averag
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.73\linewidth]{fits.png}
+\includegraphics[width=.99\linewidth]{fits.png}
 \caption{Fresh BabyAI results. Dark points average over fits. Lines give paired 95\% intervals conditional on the fits. Small offset dots show the five individual differences. The fit clock uses 480 examples per level and the tuning clock uses 180.}
 \label{fig:fits}
 \end{figure}
@@ -240,7 +259,7 @@ Our strongest claims concern fixed workers, deadlines and signals. We selected t
 \paragraph{Which cost belongs in the decision?}
 The price expresses how much reward a supervisor would exchange for information. Actual savings depend on the interface. On 8,192 cap-set starts, the rule learned at .01 reads 33\% less often than the threshold rule. With direct access to size, the CPU difference is inconclusive. Requiring fresh verification for every later reading reduces mean CPU by 8.6\% for the learned rule relative to the threshold. The learned rule gives up 0.008 vertices per start. In sign-matrix search, a known discrepancy bound certifies when a worker can stop. One tactic saves 68\% of CPU while retaining its primary score, often at the expense of a secondary tie-break.
 
-For a new revision system we recommend recording a legal default and matched endpoints before interpreting the score. Give the comparator the same initial observation, measure what further feedback could buy, and inspect which trials the fitted rule rescues and sacrifices. A supervisor earns its cost through the decisions it improves.
+For a new system, first specify what the worker would do without intervention. Give that alternative the same initial information. Estimate what later evidence could add, then inspect the cases the fitted controller rescues and the cases it loses.
 
 \section*{Impact Statement}
 This work studies the evaluation of automated control. Better tests may reduce unnecessary interventions or misplaced confidence in decision scores. A small positive average can conceal harmful changes on particular tasks. Our synthetic searches and simulated household tasks provide no safety guarantee for deployed agents. Evaluations in consequential settings should measure error costs, subgroup outcomes and the resources used by supervision.
@@ -252,6 +271,7 @@ OpenAI Codex, including multiple agent contexts, contributed substantially to re
 \bibliographystyle{plainnat}
 \newpage
 \appendix
+\onecolumn
 
 \input{public_appendix}
 \input{costs}
