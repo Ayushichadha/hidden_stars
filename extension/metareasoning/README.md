@@ -1,6 +1,6 @@
 # When is feedback worth acquiring?
 
-[Research draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Measured costs and ASTRA](../costs/) · [Study index](../README.md)
+[Extended PDF](../preprint/score-policy.pdf) · [Single-price study](joint/) · [Shorter draft](paper/preprint.pdf) · [Methods](theory/theory.md) · [Cap-set confirmation](confirmation/report.md) · [Live agents](agents/README.md) · [Measured costs and ASTRA](../costs/) · [Study index](../README.md)
 
 This directory holds the selective observation experiments. The unit of evidence is a paired change in the terminal outcome of a fixed worker. Reading a signal incurs an assumed price, in the same units as that outcome. The worker still uses its internal observations to operate. No total-compute or record claim follows.
 
@@ -17,7 +17,7 @@ python -m pip install numpy==2.3.5 scipy==1.17.0
 bash verify.sh
 ~~~
 
-The script verifies local design and evidence digests and runs 28 tests. The sibling autoresearch directory supplies two scalar workers for testing the vectorized geometry and inequality implementations. No model or network service is used for the checks. The [earlier benchmark series](../benchmarks/) has a separate environment and verification script. Internal hashes document consistency, without a trusted timestamp or external registration.
+The script verifies local design and evidence digests and runs 34 tests. The sibling autoresearch directory supplies two scalar workers for testing the vectorized geometry and inequality implementations. No model or network service is used for the checks. The [earlier benchmark series](../benchmarks/) has a separate environment and verification script. Internal hashes document consistency, without a trusted timestamp or external registration.
 
 ## Results and reproduction map
 

@@ -1,0 +1,7 @@
+\section{From public problems to testable decisions}
+We used the \href{https://github.com/google-deepmind/alphaevolve_repository_of_problems}{AlphaEvolve repository of problems} and the numbering of \citet{georgiev}. The question for each entry was whether we could implement two feasible actions, score their consequences from a shared start and identify cases on which their ranking changed. Our operators, budgets and in some cases objectives differ from those of the original mathematical work. The complete inventory appears in the problem catalogue. Each result concerns a specific finite implementation.
+
+\paragraph{Independent collections.}
+The index of \emph{Optimization Constants in Mathematics} \citep{tao} contained 145 entries in the archived snapshot. Four corresponded to finite tests used here. We marked 28 others as plausible finite experiments, 74 as requiring further modeling and 39 as deferred. The classification is a feasibility assessment. In particular, numerical optimization on a discretization cannot by itself certify a bound on a continuous extremum. We retained the source's verification flags.
+
+The EinsteinArena snapshot covered 27 tasks. The local checks comprised 31 supplied examples on 23 tasks, three additional kissing-number inputs and one 16-wire sorting network. All 35 produced finite values. Some evaluators return finite penalties for invalid constructions, so this is only a test of the scoring path. We made no external submissions. The experiments below concern the value of information under constrained search.

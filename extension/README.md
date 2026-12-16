@@ -1,6 +1,6 @@
 # A Score Is Not a Policy
 
-[Research draft](metareasoning/paper/preprint.pdf) · [LaTeX source](metareasoning/paper/preprint.tex) · [Interactive notebook](metareasoning/explore.html) · [Methods audit](metareasoning/review/audit.md)
+[Extended PDF](preprint/score-policy.pdf) · [Build and audit](preprint/) · [Next studies](NEXT.md) · [Shorter draft](metareasoning/paper/preprint.pdf) · [LaTeX source](metareasoning/paper/preprint.tex) · [Interactive notebook](metareasoning/explore.html) · [Methods audit](metareasoning/review/audit.md)
 
 When does a progress score justify changing a strategy? We run the same worker from the same starting state under every permitted switch time. This lets us compare a plan chosen at the start with a supervisor that can request more information as the search runs. An additional reading has a hypothetical price in units of the task reward.
 
@@ -12,7 +12,11 @@ When does a progress score justify changing a strategy? We run the same worker f
 
 The [cost study](costs/) times cap-set controllers, compares stopping rules at matched CPU budgets and tests explicit feedback in 40 fresh Codex sessions. See the [stopping certificate](costs/proof/), [individual sessions](costs/live/results.csv) and [replay commands](costs/verify.sh).
 
-## Check the main result
+## Check the single-price follow-up
+
+[65,536 additional starts](metareasoning/joint/) test one frozen rule against both alternatives. At 0.025 vertex per reading the gains are +0.017389 and +0.005352. One later inspection explains almost all the gain over initial commitment. Run `python extension/metareasoning/joint/check.py` from the repository root for the point estimates.
+
+## Check the earlier two-price result
 
 From the repository root, run this command with Python 3.12. The standard library is sufficient.
 
@@ -56,7 +60,7 @@ python -m pip install -r extension/requirements.txt
 bash extension/verify.sh
 ~~~
 
-This runs the quick check, 28 checks for selective observation and 48 for mathematical search. The tests use stored data and run offline after installation. Experiment directories include their own protocols, random seeds, regeneration scripts and limitations. Keep the recorded data unchanged for verification. Use a separate working copy for regeneration because some scripts rewrite outputs or require empty output paths.
+This runs the quick check, 34 checks for selective observation and 48 for mathematical search. The tests use stored data and run offline after installation. Experiment directories include their own protocols, random seeds, regeneration scripts and limitations. Keep the recorded data unchanged for verification. Use a separate working copy for regeneration because some scripts rewrite outputs or require empty output paths.
 
 | To reproduce more | Start here |
 |---|---|
@@ -65,7 +69,7 @@ This runs the quick check, 28 checks for selective observation and 48 for mathem
 | Mathematical screen, 2,560 rule edits and external pilots | [Source revisions and commands](autoresearch/README.md) |
 | Original archived reasoner, Astrax and queens controls | [Earlier study](HISTORY.md) |
 
-To rebuild the current working paper with TeX Live, Palatino, natbib and latexmk, run the following from the repository root. The figures are included.
+To rebuild the shorter working paper with TeX Live, Palatino, natbib and latexmk, run the following from the repository root. The figures are included.
 
 ~~~sh
 cd extension/metareasoning/paper

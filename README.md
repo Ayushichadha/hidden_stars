@@ -8,6 +8,19 @@ Ayushi Chadha’s research on revising a strategy while a worker is still solvin
 a problem. The original Scout experiments study a hierarchical reasoner. The new
 study tests the same decision in navigation, mathematical search and live agent sessions.
 
+## Extended preprint
+
+[**A Score Is Not a Policy — full PDF**](extension/preprint/score-policy.pdf) ·
+[LaTeX and build instructions](extension/preprint/) ·
+[New experiment](extension/metareasoning/joint/) ·
+[Research priorities](extension/NEXT.md)
+
+On 65,536 fresh cap-set starts at 0.025 vertex per reading, one frozen rule gained
+**0.017389 net vertices per start** over initial assignment by exact size and
+**0.005352** over repeated checking. The best retrospective rule with just one
+later reading came within 0.000016. The price is hypothetical.
+Run `python extension/metareasoning/joint/check.py` to recover both gains from the printed totals.
+
 ## Autonomous Research Under Computational Budgets
 
 [Read the second paper](extension/budgets/paper/budgets.pdf) ·
@@ -21,7 +34,7 @@ searches, 48 live program designers and 1,728 automatic editing runs.
 
 ## A Score Is Not a Policy
 
-[Read the research draft](extension/metareasoning/paper/preprint.pdf) ·
+[Read the shorter research draft](extension/metareasoning/paper/preprint.pdf) ·
 [Browse the experiments](extension/README.md) ·
 [Inspect the algorithm](extension/metareasoning/theory/frontier.py) ·
 [See the agent decisions](extension/metareasoning/agents/) ·
